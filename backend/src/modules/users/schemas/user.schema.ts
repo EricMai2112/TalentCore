@@ -17,14 +17,15 @@ export enum UserStatus {
 
 @Schema({ timestamps: true })
 export class User {
-  @Prop({ required: true })
-  name: string;
 
   @Prop({ required: true, unique: true })
   email: string;
 
-  @Prop({ required: true })
-  phone: string;
+  @Prop({ required: false, default: '' })
+  name?: string;
+
+  @Prop({ required: false, default: '' })
+  phone?: string;
 
   @Prop({ required: true, enum: UserRole, default: UserRole.CANDIDATE })
   role: UserRole;
@@ -35,8 +36,38 @@ export class User {
   @Prop({ required: true })
   password: string;
 
-  @Prop()
+  @Prop({ required: false, default: '' })
+  avatar?: string;
+
+  @Prop({ required: false })
+  googleId?: string;
+
+  @Prop({ required: false, default: 'LOCAL' })
+  authProvider?: string;
+
+  @Prop({ type: Types.ObjectId, ref: 'Department' })
   departmentId?: Types.ObjectId;
+
+  @Prop({ required: false })
+  forgot_password_token?: string;
+
+  @Prop({ required: false })
+  forgot_password_otp?: string;
+
+  @Prop({ required: false, type: Date })
+  forgot_password_otp_expires_at?: Date | null;
+
+  @Prop({ required: false, default: 0 })
+  forgot_password_otp_attempts?: number;
+
+  @Prop({ required: false, type: Date })
+  forgot_password_requested_at?: Date | null;
+
+  @Prop({ required: false, default: 0 })
+  forgot_password_request_count?: number;
+
+  @Prop({ required: false, type: Date })
+  forgot_password_request_window_start?: Date;
 
   createdAt: Date;
 
