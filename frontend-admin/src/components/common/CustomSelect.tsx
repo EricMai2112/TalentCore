@@ -24,6 +24,7 @@ interface CustomSelectProps {
   icon?: React.ReactNode
   size?: 'sm' | 'md' | 'lg'
   align?: 'left' | 'right'
+  centerText?: boolean
   className?: string
 }
 
@@ -41,6 +42,7 @@ export default function CustomSelect({
   icon,
   size = 'lg',
   align = 'left',
+  centerText = false,
   className = ''
 }: CustomSelectProps) {
   const [isOpen, setIsOpen] = useState(false)
@@ -208,7 +210,9 @@ export default function CustomSelect({
           type="button"
           disabled={disabled || isLocked}
           onClick={handleToggle}
-          className={`w-full flex items-center justify-between gap-2 ${sizeClasses[size]} transition-all border shadow-2xs outline-none text-left ${
+          className={`w-full flex items-center justify-between gap-2 ${sizeClasses[size]} transition-all border shadow-2xs outline-none ${
+            centerText ? 'text-center' : 'text-left'
+          } ${
             disabled || isLocked
               ? 'bg-slate-100/70 text-slate-400 border-slate-200/80 cursor-not-allowed opacity-75'
               : isOpen
@@ -216,10 +220,14 @@ export default function CustomSelect({
                 : 'bg-white/80 backdrop-blur-md text-slate-800 border-slate-200/90 hover:bg-white hover:border-[#3B82F6]/60 focus:bg-white'
           } ${error ? 'border-rose-400 ring-4 ring-rose-500/10' : ''} cursor-pointer`}
         >
-          <div className="flex items-center gap-2 min-w-0 flex-1 overflow-hidden">
+          <div
+            className={`flex items-center gap-2 min-w-0 flex-1 overflow-hidden ${
+              centerText ? 'justify-center' : ''
+            }`}
+          >
             {icon && <span className="text-[#3B82F6] shrink-0">{icon}</span>}
             <span
-              className={`block truncate ${
+              className={`block truncate ${centerText ? 'w-full text-center' : ''} ${
                 !selectedOption && placeholder ? 'text-slate-400 font-medium' : 'text-slate-900'
               }`}
             >

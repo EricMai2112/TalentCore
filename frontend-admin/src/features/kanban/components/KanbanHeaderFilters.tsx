@@ -1,12 +1,14 @@
 'use client'
 
 import React from 'react'
-import { Search, Building2, Briefcase, Filter, RotateCcw, UserX } from 'lucide-react'
-import { CustomInput, CustomSelect } from '@/src/components/common'
+import { Building2, Briefcase, Filter, Layers, RotateCcw, UserX, Columns3, Table2 } from 'lucide-react'
+import { CustomSelect } from '@/src/components/common'
+import { KanbanViewMode } from '../utils/kanban.utils'
 import {
   Department,
   JobDescription,
-  JobStatus
+  JobStatus,
+  PipelineStage
 } from '@/src/features/job-description/types/job-description.types'
 import { UserRole } from '@/src/features/users/types/user.types'
 import { useAuth } from '@/src/providers/AuthProvider'
@@ -19,12 +21,17 @@ interface KanbanHeaderFiltersProps {
   selectedJobId: string
   searchQuery: string
   scoreFilter: string
+  stages?: PipelineStage[]
+  selectedStageId?: string
   showRejected?: boolean
+  viewMode?: KanbanViewMode
   onDepartmentChange: (deptId: string) => void
   onJobChange: (jobId: string) => void
   onSearchChange: (query: string) => void
   onScoreFilterChange: (score: string) => void
+  onStageFilterChange?: (stageId: string) => void
   onShowRejectedChange?: (show: boolean) => void
+  onViewModeChange?: (mode: KanbanViewMode) => void
   onResetFilters?: () => void
   rightSection?: React.ReactNode
 }
@@ -37,12 +44,17 @@ export default function KanbanHeaderFilters({
   selectedJobId,
   searchQuery,
   scoreFilter,
+  stages = [],
+  selectedStageId = 'all',
   showRejected = false,
+  viewMode = 'kanban',
   onDepartmentChange,
   onJobChange,
   onSearchChange,
   onScoreFilterChange,
+  onStageFilterChange,
   onShowRejectedChange,
+  onViewModeChange,
   onResetFilters,
   rightSection
 }: KanbanHeaderFiltersProps) {
@@ -116,7 +128,27 @@ export default function KanbanHeaderFilters({
           ]}
         />
 
-        {/* 4. Show Rejected Filter Toggle */}
+        {/* 4. Pipeline Stage Filter (Table View Only — Hidden in Kanban Mode) */}
+        {viewMode === 'table' && onStageFilterChange && (
+          <CustomSelect
+            value={selectedStageId}
+            onChange={(val) => onStageFilterChange(val)}
+            disabled={stages.length === 0}
+            icon={<Layers size={14} />}
+            size="sm"
+            className="w-full sm:w-auto"
+            placeholder="Tất cả giai đoạn"
+            options={[
+              { value: 'all', label: 'Tất cả giai đoạn' },
+              ...stages.map((stage) => ({
+                value: stage._id || stage.name,
+                label: stage.name
+              }))
+            ]}
+          />
+        )}
+
+        {/* 5. Show Rejected Filter Toggle */}
         {onShowRejectedChange && (
           <button
             type="button"
@@ -147,11 +179,48 @@ export default function KanbanHeaderFilters({
         )}
       </div>
 
-      {rightSection && (
-        <div className="flex items-center shrink-0 ml-auto pl-2">
-          {rightSection}
-        </div>
-      )}
+      <div className="flex items-center gap-3 shrink-0 ml-auto pl-2">
+        {rightSection && <div className="flex items-center shrink-0">{rightSection}</div>}
+
+        {onViewModeChange && (
+          <div
+            role="tablist"
+            aria-label="Chế độ hiển thị quy trình tuyển dụng"
+            className="inline-flex items-center p-1 rounded-xl bg-white/60 border border-white/80 shadow-2xs backdrop-blur-sm shrink-0"
+          >
+            <button
+              type="button"
+              role="tab"
+              aria-selected={viewMode === 'kanban'}
+              onClick={() => onViewModeChange('kanban')}
+              className={`px-3 py-1 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
+                viewMode === 'kanban'
+                  ? 'bg-indigo-600 text-white shadow-xs'
+                  : 'text-slate-600 hover:text-indigo-600 hover:bg-white/70'
+              }`}
+              title="Xem dạng bảng Kanban"
+            >
+              <Columns3 size={14} />
+              <span>Kanban</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={viewMode === 'table'}
+              onClick={() => onViewModeChange('table')}
+              className={`px-3 py-1 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
+                viewMode === 'table'
+                  ? 'bg-indigo-600 text-white shadow-xs'
+                  : 'text-slate-600 hover:text-indigo-600 hover:bg-white/70'
+              }`}
+              title="Xem dạng bảng danh sách"
+            >
+              <Table2 size={14} />
+              <span>Bảng</span>
+            </button>
+          </div>
+        )}
+      </div>
     </div>
   )
 }

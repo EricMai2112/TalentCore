@@ -19,6 +19,7 @@ import {
   InterviewResult,
   InterviewConfirmationStatus,
 } from '../../interviews/schemas/interview.schema';
+import { Offer, OfferDocument, OfferStatus } from '../../offers/schemas/offer.schema';
 import { NotificationsService } from '../../notifications/services/notifications.service';
 import { EmailService } from '../../email-template/services/email.service';
 import {
@@ -61,6 +62,9 @@ export class ApplicationService {
     @Optional() private readonly s3StorageService?: S3StorageService,
     @Optional() private readonly awsSqsService?: AwsSqsService,
     @Optional() private readonly eventsGateway?: EventsGateway,
+    @Optional()
+    @InjectModel(Offer.name)
+    private readonly offerModel?: Model<OfferDocument>,
   ) {}
 
   async applyJob(
@@ -389,9 +393,9 @@ export class ApplicationService {
       .lean()
       .exec();
 
-    // Lấy thông tin AI Evaluation & Lịch phỏng vấn gắn vào từng Application
+    // Lấy thông tin AI Evaluation, Lịch phỏng vấn & Offer gắn vào từng Application
     const appIds = applications.map((app) => app._id);
-    const [evaluations, interviews] = await Promise.all([
+    const [evaluations, interviews, offers] = await Promise.all([
       this.aiEvaluationModel
         .find({ applicationId: { $in: appIds } })
         .lean()
@@ -401,6 +405,13 @@ export class ApplicationService {
         .sort({ createdAt: -1 })
         .lean()
         .exec(),
+      this.offerModel
+        ? this.offerModel
+            .find({ applicationId: { $in: appIds } })
+            .sort({ createdAt: -1 })
+            .lean()
+            .exec()
+        : Promise.resolve([]),
     ]);
 
     const evalMap = new Map<string, any>();
@@ -416,9 +427,39 @@ export class ApplicationService {
       }
     });
 
+    const offerMap = new Map<string, any>();
+    offers.forEach((off: any) => {
+      const key = off.applicationId.toString();
+      if (!offerMap.has(key)) {
+        offerMap.set(key, off);
+      }
+    });
+
+    const scheduledConfirmationStatuses = new Set<string>([
+      InterviewConfirmationStatus.WAITING_HR_APPROVAL,
+      InterviewConfirmationStatus.SCHEDULED,
+      InterviewConfirmationStatus.CONFIRMED,
+      InterviewConfirmationStatus.CANCEL_REQUESTED,
+      InterviewConfirmationStatus.RESCHEDULE_REQUESTED,
+    ]);
+
     let filtered = applications.map((app: any) => {
       const aiEval = evalMap.get(app._id.toString());
       const inv = interviewMap.get(app._id.toString());
+      const offer = offerMap.get(app._id.toString());
+      const hasScheduledInterview = Boolean(
+        inv &&
+          inv.status !== InterviewStatus.CANCELLED &&
+          inv.confirmationStatus !== InterviewConfirmationStatus.CANCELLED &&
+          inv.confirmationStatus !== InterviewConfirmationStatus.WAITING_DEPT_SCHEDULE &&
+          (inv.date ||
+            (inv.confirmationStatus &&
+              scheduledConfirmationStatuses.has(inv.confirmationStatus))),
+      );
+      const hasOfferSent = Boolean(
+        offer &&
+          (offer.status === OfferStatus.SENT || offer.status === OfferStatus.ACCEPTED),
+      );
       const job = app.jobDescriptionId as any;
       const pipeline = job?.pipelineTemplateId;
       let currentStage = pipeline?.stages?.find(
@@ -459,6 +500,10 @@ export class ApplicationService {
         interviewStatus: inv?.status || null,
         interviewConfirmationStatus: inv?.confirmationStatus || null,
         interviewCancelReason: inv?.cancelReason || null,
+        interviewDate: inv?.date || null,
+        hasScheduledInterview,
+        offerStatus: offer?.status || null,
+        hasOfferSent,
       };
     });
 

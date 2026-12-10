@@ -127,6 +127,10 @@ export interface KanbanApplication {
   interviewStatus?: string;
   interviewConfirmationStatus?: string;
   interviewCancelReason?: string;
+  interviewDate?: string | null;
+  hasScheduledInterview?: boolean;
+  offerStatus?: string | null;
+  hasOfferSent?: boolean;
 }
 
 export interface KanbanFilterParams {

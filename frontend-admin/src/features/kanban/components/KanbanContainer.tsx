@@ -27,6 +27,14 @@ import dynamic from "next/dynamic";
 import KanbanHeaderFilters from "./KanbanHeaderFilters";
 import KanbanColumn from "./KanbanColumn";
 import CandidateKanbanCard from "./CandidateKanbanCard";
+import KanbanTableView from "./KanbanTableView";
+import {
+  KANBAN_VIEW_MODE_STORAGE_KEY,
+  KanbanViewMode,
+  findHiredStage,
+  isApplicationRejected,
+  sortKanbanApplications,
+} from "../utils/kanban.utils";
 import { RejectCandidateModal } from "@/src/components/common";
 import { useToast } from "@/src/hooks/useToast";
 import Toast from "@/src/components/common/Toast";
@@ -88,7 +96,9 @@ export default function KanbanContainer({
 
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [scoreFilter, setScoreFilter] = useState<string>("all");
+  const [selectedStageFilter, setSelectedStageFilter] = useState<string>("all");
   const [showRejected, setShowRejected] = useState<boolean>(false);
+  const [viewMode, setViewMode] = useState<KanbanViewMode>("kanban");
 
   // Real-time applications state
   const [applications, setApplications] = useState<KanbanApplication[]>(initialApplications);
@@ -167,7 +177,24 @@ export default function KanbanContainer({
 
   useEffect(() => {
     setIsMounted(true);
+    try {
+      const saved = window.localStorage.getItem(KANBAN_VIEW_MODE_STORAGE_KEY);
+      if (saved === "kanban" || saved === "table") {
+        setViewMode(saved);
+      }
+    } catch {
+      // Ignore storage access errors
+    }
   }, []);
+
+  const handleViewModeChange = (mode: KanbanViewMode) => {
+    setViewMode(mode);
+    try {
+      window.localStorage.setItem(KANBAN_VIEW_MODE_STORAGE_KEY, mode);
+    } catch {
+      // Ignore storage access errors
+    }
+  };
 
   // Sync department if user is manager and not set yet
   useEffect(() => {
@@ -369,23 +396,10 @@ export default function KanbanContainer({
     };
   }, [activeApplication, maxCarouselIndex]);
 
-  // Helper to check if an application is rejected
-  const isAppRejected = (app: KanbanApplication) => {
-    return (
-      app.status === "REJECTED" ||
-      (app as any).reviewStatus === "Rejected" ||
-      Boolean(
-        app.stageName &&
-          (app.stageName.toLowerCase().includes("từ chối") ||
-            app.stageName.toLowerCase().includes("reject"))
-      )
-    );
-  };
-
   // Filter applications by score threshold and showRejected status (Strict Mutually Exclusive)
   const filteredApplications = useMemo(() => {
     return applications.filter((app) => {
-      const isRejected = isAppRejected(app);
+      const isRejected = isApplicationRejected(app);
 
       // Mode 1: showRejected is false -> ONLY show active (non-rejected) candidates
       if (!showRejected && isRejected) {
@@ -418,18 +432,8 @@ export default function KanbanContainer({
       let sId = app.currentStageId || firstStageId;
 
       // Nếu ứng viên đã ở trạng thái HIRED, ưu tiên đưa vào cột Hired
-      if (app.status === 'HIRED') {
-        const hiredStage = activeStages.find((stg: any) => {
-          const st = stg.stageType || stg.type;
-          const nameLower = (stg.name || '').trim().toLowerCase();
-          return (
-            st === 'HIRED' ||
-            nameLower.includes('hired') ||
-            nameLower.includes('trúng tuyển') ||
-            nameLower.includes('nhận việc') ||
-            nameLower.includes('đã tuyển')
-          );
-        }) || activeStages[activeStages.length - 1];
+      if (app.status === "HIRED") {
+        const hiredStage = findHiredStage(activeStages);
         if (hiredStage?._id) {
           sId = hiredStage._id;
         }
@@ -445,33 +449,23 @@ export default function KanbanContainer({
       }
     });
 
-    // Sort apps in each column
-    const sortApps = (a: KanbanApplication, b: KanbanApplication) => {
-      const scoreA = a.aiFitScore !== null && a.aiFitScore !== undefined ? a.aiFitScore : -1;
-      const scoreB = b.aiFitScore !== null && b.aiFitScore !== undefined ? b.aiFitScore : -1;
-
-      if (scoreB !== scoreA) {
-        return scoreB - scoreA;
-      }
-
-      const evidenceA = a.evidenceStrengthScore ?? a.aiEvaluation?.evidenceStrengthScore ?? 0;
-      const evidenceB = b.evidenceStrengthScore ?? b.aiEvaluation?.evidenceStrengthScore ?? 0;
-
-      if (evidenceB !== evidenceA) {
-        return evidenceB - evidenceA;
-      }
-
-      const timeA = new Date(a.appliedAt || 0).getTime();
-      const timeB = new Date(b.appliedAt || 0).getTime();
-      return timeB - timeA;
-    };
-
     map.forEach((list) => {
-      list.sort(sortApps);
+      list.sort(sortKanbanApplications);
     });
 
     return map;
   }, [filteredApplications, activeStages]);
+
+  // Derive valid stage filter when switching job positions
+  const effectiveStageFilter = useMemo(() => {
+    if (
+      selectedStageFilter !== "all" &&
+      !activeStages.some((s) => (s._id || s.name) === selectedStageFilter)
+    ) {
+      return "all";
+    }
+    return selectedStageFilter;
+  }, [activeStages, selectedStageFilter]);
 
   // Handle Drag Start
   const handleDragStart = (event: DragStartEvent) => {
@@ -613,6 +607,7 @@ export default function KanbanContainer({
   const handleResetFilters = () => {
     setSearchQuery("");
     setScoreFilter("all");
+    setSelectedStageFilter("all");
     if (!isDeptManager) {
       const defaultDeptId = initialDepartments.length > 0 ? initialDepartments[0]._id : "";
       setSelectedDepartmentId(defaultDeptId);
@@ -629,79 +624,86 @@ export default function KanbanContainer({
   };
 
   return (
-    <div className="w-full space-y-6 pb-12">
-      {/* Header Filters Bar with CustomInput, CustomSelect and Right-Aligned Carousel Controls */}
-      <KanbanHeaderFilters
-        totalCount={filteredApplications.length}
-        departments={initialDepartments}
-        jobs={initialJobs}
-        selectedDepartmentId={selectedDepartmentId}
-        selectedJobId={selectedJobId}
-        searchQuery={searchQuery}
-        scoreFilter={scoreFilter}
-        showRejected={showRejected}
-        onDepartmentChange={handleDepartmentChange}
-        onJobChange={setSelectedJobId}
-        onSearchChange={setSearchQuery}
-        onScoreFilterChange={setScoreFilter}
-        onShowRejectedChange={setShowRejected}
-        onResetFilters={handleResetFilters}
-        rightSection={
-          maxCarouselIndex > 0 ? (
-            <div className="flex items-center gap-3">
-              {/* Dot Page Indicator */}
-              <div className="flex items-center gap-1.5">
-                {Array.from({ length: maxCarouselIndex + 1 }).map((_, idx) => (
+    <div className="w-full h-full flex flex-col gap-3 overflow-hidden">
+      {/* Header Filters Bar with CustomSelect, Stage Filter (Table Mode) and Right-Aligned View Switcher */}
+      <div className="shrink-0">
+        <KanbanHeaderFilters
+          totalCount={filteredApplications.length}
+          departments={initialDepartments}
+          jobs={initialJobs}
+          selectedDepartmentId={selectedDepartmentId}
+          selectedJobId={selectedJobId}
+          searchQuery={searchQuery}
+          scoreFilter={scoreFilter}
+          stages={activeStages}
+          selectedStageId={effectiveStageFilter}
+          showRejected={showRejected}
+          viewMode={viewMode}
+          onDepartmentChange={handleDepartmentChange}
+          onJobChange={setSelectedJobId}
+          onSearchChange={setSearchQuery}
+          onScoreFilterChange={setScoreFilter}
+          onStageFilterChange={setSelectedStageFilter}
+          onShowRejectedChange={setShowRejected}
+          onViewModeChange={handleViewModeChange}
+          onResetFilters={handleResetFilters}
+          rightSection={
+            viewMode === "kanban" && maxCarouselIndex > 0 ? (
+              <div className="flex items-center gap-3">
+                {/* Dot Page Indicator */}
+                <div className="flex items-center gap-1.5">
+                  {Array.from({ length: maxCarouselIndex + 1 }).map((_, idx) => (
+                    <button
+                      key={idx}
+                      type="button"
+                      onClick={() => setCarouselIndex(idx)}
+                      className={`h-2 rounded-full transition-all cursor-pointer ${
+                        carouselIndex === idx
+                          ? "w-6 bg-indigo-600"
+                          : "w-2 bg-slate-300 hover:bg-slate-400"
+                      }`}
+                      title={`Trang ${idx + 1}`}
+                    />
+                  ))}
+                </div>
+
+                {/* Prev / Next Action Buttons */}
+                <div className="flex items-center gap-2">
                   <button
-                    key={idx}
                     type="button"
-                    onClick={() => setCarouselIndex(idx)}
-                    className={`h-2 rounded-full transition-all cursor-pointer ${
-                      carouselIndex === idx
-                        ? "w-6 bg-indigo-600"
-                        : "w-2 bg-slate-300 hover:bg-slate-400"
+                    disabled={carouselIndex === 0}
+                    onClick={handlePrev}
+                    className={`px-3 py-1.5 rounded-xl border text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
+                      carouselIndex === 0
+                        ? "bg-white/40 text-slate-300 border-white/60 cursor-not-allowed"
+                        : "bg-white text-slate-700 border-white/80 hover:bg-white hover:text-indigo-600 shadow-2xs active:scale-95"
                     }`}
-                    title={`Trang ${idx + 1}`}
-                  />
-                ))}
-              </div>
+                    title="Xem các giai đoạn trước"
+                  >
+                    <ChevronLeft size={15} />
+                    <span>Trước</span>
+                  </button>
 
-              {/* Prev / Next Action Buttons */}
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  disabled={carouselIndex === 0}
-                  onClick={handlePrev}
-                  className={`px-3 py-1.5 rounded-xl border text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
-                    carouselIndex === 0
-                      ? "bg-white/40 text-slate-300 border-white/60 cursor-not-allowed"
-                      : "bg-white text-slate-700 border-white/80 hover:bg-white hover:text-indigo-600 shadow-2xs active:scale-95"
-                  }`}
-                  title="Xem các giai đoạn trước"
-                >
-                  <ChevronLeft size={15} />
-                  <span>Trước</span>
-                </button>
-
-                <button
-                  type="button"
-                  disabled={carouselIndex >= maxCarouselIndex}
-                  onClick={handleNext}
-                  className={`px-3 py-1.5 rounded-xl border text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
-                    carouselIndex >= maxCarouselIndex
-                      ? "bg-white/40 text-slate-300 border-white/60 cursor-not-allowed"
-                      : "bg-white text-slate-700 border-white/80 hover:bg-white hover:text-indigo-600 shadow-2xs active:scale-95"
-                  }`}
-                  title="Xem các giai đoạn tiếp theo"
-                >
-                  <span>Tiếp</span>
-                  <ChevronRight size={15} />
-                </button>
+                  <button
+                    type="button"
+                    disabled={carouselIndex >= maxCarouselIndex}
+                    onClick={handleNext}
+                    className={`px-3 py-1.5 rounded-xl border text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
+                      carouselIndex >= maxCarouselIndex
+                        ? "bg-white/40 text-slate-300 border-white/60 cursor-not-allowed"
+                        : "bg-white text-slate-700 border-white/80 hover:bg-white hover:text-indigo-600 shadow-2xs active:scale-95"
+                    }`}
+                    title="Xem các giai đoạn tiếp theo"
+                  >
+                    <span>Tiếp</span>
+                    <ChevronRight size={15} />
+                  </button>
+                </div>
               </div>
-            </div>
-          ) : null
-        }
-      />
+            ) : null
+          }
+        />
+      </div>
 
       {!selectedJobId ? (
         /* Empty State Placeholder when No Position Selected */
@@ -716,6 +718,19 @@ export default function KanbanContainer({
             </p>
           </div>
         </div>
+      ) : viewMode === "table" ? (
+        /* Table View Mode */
+        <KanbanTableView
+          applications={filteredApplications}
+          stages={activeStages}
+          applicationsByStage={applicationsByStage}
+          selectedStageFilter={effectiveStageFilter}
+          onSelectCandidate={setSelectedCandidateApp}
+          onMoveStage={handleMoveStage}
+          onRejectCandidate={(app) => setRejectingKanbanApp(app)}
+          onCreateOffer={(app) => router.push(`/offers/create?applicationId=${app._id}`)}
+          onCreateInterview={handleCreateInterview}
+        />
       ) : isMounted ? (
         /* @dnd-kit DndContext Board */
         <DndContext
@@ -726,8 +741,8 @@ export default function KanbanContainer({
           onDragEnd={handleDragEnd}
         >
 
-          {/* Carousel Viewport Container (No Horizontal Scrollbar, 4 Stages Fitted) */}
-          <div ref={containerRef} className="relative w-full overflow-hidden rounded-3xl pb-2">
+          {/* Carousel Viewport Container (No Horizontal Scrollbar, 4 Stages Fitted, Independent Per-Column Scroll) */}
+          <div ref={containerRef} className="relative w-full flex-1 min-h-0 overflow-hidden rounded-3xl flex flex-col">
             {/* Floating Prev Button (Left) */}
             {maxCarouselIndex > 0 && carouselIndex > 0 && (
               <button
@@ -762,7 +777,7 @@ export default function KanbanContainer({
 
             {/* Sliding Flex Track */}
             <div
-              className="flex items-stretch gap-4 transition-transform duration-300 ease-in-out w-full"
+              className="flex items-stretch gap-4 transition-transform duration-300 ease-in-out w-full flex-1 min-h-0 h-full"
               style={{
                 transform:
                   maxCarouselIndex > 0
@@ -807,8 +822,8 @@ export default function KanbanContainer({
         </DndContext>
       ) : (
         /* Fallback SSR render before client hydration */
-        <div className="relative w-full overflow-hidden rounded-3xl pb-2">
-          <div className="flex items-stretch gap-4 w-full">
+        <div className="relative w-full flex-1 min-h-0 overflow-hidden rounded-3xl flex flex-col">
+          <div className="flex items-stretch gap-4 w-full flex-1 min-h-0 h-full">
             {activeStages.slice(0, 4).map((stage) => (
               <KanbanColumn
                 key={stage._id || stage.name}
