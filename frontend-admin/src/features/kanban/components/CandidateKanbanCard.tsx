@@ -2,12 +2,18 @@
 
 import { useMemo } from "react";
 
-import { Calendar, AlertTriangle, Briefcase, ChevronLeft, ChevronRight, CheckCircle2, UserX, FileText, CalendarPlus } from "lucide-react";
+import { Calendar, AlertTriangle, Briefcase, ChevronLeft, ChevronRight, CheckCircle2, UserX, FileText, CalendarPlus, CalendarCheck2 } from "lucide-react";
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import { KanbanApplication } from "../types/kanban.types";
 import { PipelineStage } from "@/src/features/job-description/types/job-description.types";
 import { CustomSelect } from "@/src/components/common";
+import {
+  formatShortAppliedDate,
+  getCandidateDisplayInfo,
+  getCriteriaSummary,
+  getStageRoleFlags,
+} from "../utils/kanban.utils";
 
 interface CandidateKanbanCardProps {
   application: KanbanApplication;
@@ -34,20 +40,18 @@ export default function CandidateKanbanCard({
   onCreateInterview,
   isOverlay = false,
 }: CandidateKanbanCardProps) {
-  const candidate = application.candidateId;
-  const job = application.jobDescriptionId;
-  const user = candidate?.userId;
-
-  const isRejected = useMemo(() => {
-    return application.status === "REJECTED" || (application as any).reviewStatus === "Rejected";
-  }, [application.status, (application as any).reviewStatus]);
-
-  const isInterviewCancelled = useMemo(() => {
-    return (
-      application.interviewConfirmationStatus === "CANCELLED" ||
-      application.interviewStatus === "CANCELLED"
-    );
-  }, [application.interviewConfirmationStatus, application.interviewStatus]);
+  const {
+    isRejected,
+    isInterviewCancelled,
+    isHired,
+    isOfferStage,
+    isDeptReviewStage,
+    hasScheduledInterview,
+    hasOfferSent,
+  } = useMemo(
+    () => getStageRoleFlags(application, stages, currentColumnStage),
+    [application, stages, currentColumnStage]
+  );
 
   // dnd-kit sortable hook - disabled if rejected or interview cancelled
   const {
@@ -68,29 +72,11 @@ export default function CandidateKanbanCard({
     opacity: isDragging ? 0.35 : 1,
   };
 
-  // Extract display name & initials
-  const name = user?.name || candidate?.fullName || candidate?.profileName || "Ứng viên";
-  const initials = useMemo(() => {
-    const parts = name.trim().split(" ");
-    if (parts.length >= 2) {
-      return `${parts[parts.length - 2][0]}${parts[parts.length - 1][0]}`.toUpperCase();
-    }
-    return name.slice(0, 2).toUpperCase();
-  }, [name]);
-
-  // Deterministic pastel color palette for avatars
-  const avatarBg = useMemo(() => {
-    const colors = [
-      "bg-purple-100 text-purple-700 border-purple-200",
-      "bg-indigo-100 text-indigo-700 border-indigo-200",
-      "bg-blue-100 text-blue-700 border-blue-200",
-      "bg-pink-100 text-pink-700 border-pink-200",
-      "bg-teal-100 text-teal-700 border-teal-200",
-    ];
-    let hash = 0;
-    for (let i = 0; i < name.length; i++) hash += name.charCodeAt(i);
-    return colors[hash % colors.length];
-  }, [name]);
+  // Extract display info & deterministic avatar style
+  const { name, initials, avatarBg, jobTitle } = useMemo(
+    () => getCandidateDisplayInfo(application),
+    [application]
+  );
 
   const hasScore = application.aiFitScore !== null && application.aiFitScore !== undefined;
   const aiScore = application.aiFitScore ?? 0;
@@ -119,72 +105,17 @@ export default function CandidateKanbanCard({
     return stages[currentStageIndex + 1];
   }, [stages, currentStageIndex]);
 
-  // Check if candidate is HIRED or card is in Hired stage
-  const isHired = useMemo(() => {
-    if (application.status === "HIRED") return true;
-    const stage = currentColumnStage || stages.find((s) => s._id === application.currentStageId);
-    const stageName = stage?.name?.toLowerCase().trim() || "";
-    const stageType = (stage as any)?.stageType || (stage as any)?.type;
-    return (
-      stageType === "HIRED" ||
-      stageName.includes("hired") ||
-      stageName.includes("trúng tuyển") ||
-      stageName.includes("đã tuyển") ||
-      stageName === "nhận việc" ||
-      stageName === "đã nhận việc"
-    );
-  }, [application.status, currentColumnStage, stages, application.currentStageId]);
-
-  // Check if current stage is Offer stage (Never true when Hired)
-  const isOfferStage = useMemo(() => {
-    if (isHired || application.status === "HIRED") return false;
-    const stage = currentColumnStage || stages.find((s) => s._id === application.currentStageId);
-    const stageName = stage?.name?.toLowerCase().trim() || "";
-    const stageType = (stage as any)?.stageType || (stage as any)?.type;
-    return (
-      stageType === "OFFER" ||
-      stageName.includes("offer") ||
-      stageName.includes("đề nghị") ||
-      stageName.includes("thư mời")
-    );
-  }, [isHired, application.status, currentColumnStage, stages, application.currentStageId]);
-
-  // Check if current stage is Department Review stage (Never true for other stages)
-  const isDeptReviewStage = useMemo(() => {
-    if (isRejected || isInterviewCancelled || isHired || application.status === "HIRED") return false;
-    const stage = currentColumnStage || stages.find((s) => s._id === application.currentStageId);
-    const stageName = stage?.name?.toLowerCase().trim() || "";
-    const stageType = (stage as any)?.stageType || (stage as any)?.type;
-    return (
-      stageType === "DEPARTMENT_REVIEW" ||
-      stageName.includes("department review") ||
-      stageName.includes("department") ||
-      stageName.includes("đánh giá phòng ban") ||
-      stageName.includes("phòng ban") ||
-      stageName.includes("chuyên môn")
-    );
-  }, [isRejected, isInterviewCancelled, isHired, application.status, currentColumnStage, stages, application.currentStageId]);
-
   // Format applied date
-  const formattedDate = useMemo(() => {
-    if (!application.appliedAt) return "Mới";
-    try {
-      const d = new Date(application.appliedAt);
-      return `${d.getDate().toString().padStart(2, '0')}/${(d.getMonth() + 1).toString().padStart(2, '0')}`;
-    } catch {
-      return "Mới";
-    }
-  }, [application.appliedAt]);
+  const formattedDate = useMemo(
+    () => formatShortAppliedDate(application.appliedAt),
+    [application.appliedAt]
+  );
 
   // Evaluated criteria calculation
-  const evaluatedCriteria = useMemo(() => {
-    return application.aiEvaluation?.evaluatedCriteria || [];
-  }, [application.aiEvaluation]);
-
-  const totalCriteria = evaluatedCriteria.length;
-  const passedCriteria = useMemo(() => {
-    return evaluatedCriteria.filter((c) => c.isPassed).length;
-  }, [evaluatedCriteria]);
+  const { total: totalCriteria, passed: passedCriteria } = useMemo(
+    () => getCriteriaSummary(application),
+    [application]
+  );
 
   return (
     <div
@@ -193,7 +124,7 @@ export default function CandidateKanbanCard({
       {...(isRejected || isInterviewCancelled ? {} : attributes)}
       {...(isRejected || isInterviewCancelled ? {} : listeners)}
       onClick={() => onSelect && onSelect(application)}
-      className={`bg-white/75 border rounded-2xl overflow-hidden transition-all flex flex-col justify-between group select-none relative min-h-[168px] ${
+      className={`bg-white/75 border rounded-2xl overflow-hidden transition-all flex flex-col justify-between group select-none relative min-h-[152px] ${
         isRejected || isInterviewCancelled
           ? "opacity-80 bg-slate-100/70 border-rose-200/90 hover:bg-slate-100/90 shadow-2xs cursor-pointer"
           : isOverlay
@@ -208,7 +139,7 @@ export default function CandidateKanbanCard({
       />
 
       {/* Card Content Body */}
-      <div className="p-4 flex flex-col justify-between flex-1 gap-3">
+      <div className="p-3 flex flex-col justify-between flex-1 gap-2.5">
         {/* Top Row: Avatar (Left) + Candidate Name & Job Title (Center) + Score (Top Right) */}
         <div className="flex items-start justify-between gap-2 min-w-0">
           <div className="flex items-start gap-2.5 min-w-0 flex-1">
@@ -248,29 +179,15 @@ export default function CandidateKanbanCard({
                 <Briefcase size={12} className={isRejected || isInterviewCancelled ? "text-slate-400 shrink-0" : "text-indigo-500 shrink-0"} />
                 <span
                   className="truncate font-semibold text-slate-600 text-[11.5px]"
-                  title={job?.title || "Vị trí tuyển dụng"}
+                  title={jobTitle}
                 >
-                  {job?.title || "Vị trí tuyển dụng"}
+                  {jobTitle}
                 </span>
               </div>
             </div>
           </div>
 
           <div className="flex items-center gap-1.5 shrink-0">
-            {!isRejected && !isInterviewCancelled && onRejectCandidate && (
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onRejectCandidate(application);
-                }}
-                className="w-8 h-8 rounded-xl flex items-center justify-center text-slate-400 hover:text-rose-600 hover:bg-rose-50 border border-transparent hover:border-rose-200/80 transition-all cursor-pointer opacity-0 group-hover:opacity-100 shrink-0"
-                title="Từ chối ứng viên"
-              >
-                <UserX size={15} />
-              </button>
-            )}
-
             {/* Score Circle placed at Top Right */}
             {hasScore ? (
               <div
@@ -332,17 +249,80 @@ export default function CandidateKanbanCard({
           </div>
         </div>
 
-        {/* Middle Row: Applied Date & Total Criteria Passed */}
+        {/* Middle Row: Applied Date (Left) + Compact Action Icons (Center) + Criteria Passed (Right) */}
         <div className="flex items-center justify-between gap-1.5 text-[11.5px] font-medium pt-0.5">
           <div className="flex items-center gap-1.5 font-semibold text-slate-500 shrink-0">
             <Calendar size={12} className="text-gray-400 shrink-0" />
             <span>{formattedDate}</span>
           </div>
 
+          {/* Compact Action Icons Row (Same 24px height as Criteria Badge) */}
           <div className="flex items-center gap-1.5 shrink-0">
+            {isOfferStage && !isRejected && !isHired && (
+              hasOfferSent ? (
+                <div
+                  className="w-6 h-6 rounded-lg bg-amber-50 text-amber-600 border border-amber-300/80 flex items-center justify-center shrink-0 shadow-2xs"
+                  title="Đã gửi Offer"
+                >
+                  <CheckCircle2 size={13} />
+                </div>
+              ) : onCreateOffer ? (
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onCreateOffer(application);
+                  }}
+                  className="w-6 h-6 rounded-lg bg-emerald-50 hover:bg-emerald-600 text-emerald-600 hover:text-white border border-emerald-200/90 hover:border-emerald-600 flex items-center justify-center transition-all shadow-2xs active:scale-90 cursor-pointer shrink-0"
+                  title="Soạn Đề Nghị Nhận Việc (Offer)"
+                >
+                  <FileText size={13} />
+                </button>
+              ) : null
+            )}
+
+            {isDeptReviewStage && !isRejected && !isHired && (
+              hasScheduledInterview ? (
+                <div
+                  className="w-6 h-6 rounded-lg bg-sky-50 text-sky-600 border border-sky-300/80 flex items-center justify-center shrink-0 shadow-2xs"
+                  title="Đã lên lịch phỏng vấn"
+                >
+                  <CalendarCheck2 size={13} />
+                </div>
+              ) : onCreateInterview ? (
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onCreateInterview(application);
+                  }}
+                  className="w-6 h-6 rounded-lg bg-indigo-50 hover:bg-indigo-600 text-indigo-600 hover:text-white border border-indigo-200/90 hover:border-indigo-600 flex items-center justify-center transition-all shadow-2xs active:scale-90 cursor-pointer shrink-0"
+                  title="Tạo Lịch Phỏng Vấn"
+                >
+                  <CalendarPlus size={13} />
+                </button>
+              ) : null
+            )}
+
+            {!isRejected && !isInterviewCancelled && onRejectCandidate && (
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onRejectCandidate(application);
+                }}
+                className="w-6 h-6 rounded-lg bg-rose-50/80 hover:bg-rose-600 text-rose-500 hover:text-white border border-rose-200/80 hover:border-rose-600 flex items-center justify-center transition-all shadow-2xs active:scale-90 cursor-pointer shrink-0"
+                title="Từ chối ứng viên"
+              >
+                <UserX size={13} />
+              </button>
+            )}
+          </div>
+
+          <div className="flex items-center gap-1 shrink-0">
             {totalCriteria > 0 && (
               <div
-                className="flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/90 shadow-2xs transition-colors shrink-0"
+                className="h-6 flex items-center gap-1 px-2 rounded-lg text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/90 shadow-2xs transition-colors shrink-0"
                 title={`${passedCriteria}/${totalCriteria} tiêu chí đạt yêu cầu`}
               >
                 <CheckCircle2
@@ -356,7 +336,7 @@ export default function CandidateKanbanCard({
 
             {application.isMissingMandatory && (
               <div
-                className="p-1 bg-rose-50 border border-rose-200/90 rounded-lg text-rose-600 flex items-center justify-center shadow-2xs shrink-0"
+                className="w-6 h-6 bg-rose-50 border border-rose-200/90 rounded-lg text-rose-600 flex items-center justify-center shadow-2xs shrink-0"
                 title="Thiếu tiêu chí Bắt buộc"
               >
                 <AlertTriangle size={12} />
@@ -365,39 +345,9 @@ export default function CandidateKanbanCard({
           </div>
         </div>
 
-        {/* Offer Action Button when in Offer Stage (Hidden if Hired or Rejected) */}
-        {isOfferStage && onCreateOffer && !isRejected && !isHired && (
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              onCreateOffer(application);
-            }}
-            className="w-full py-1.5 px-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200/90 font-bold text-xs flex items-center justify-center gap-1.5 transition-colors shadow-2xs cursor-pointer"
-          >
-            <FileText size={13} className="text-emerald-600" />
-            Soạn Đề Nghị Nhận Việc (Offer)
-          </button>
-        )}
-
-        {/* Department Review Action Button: Tạo Lịch Phỏng Vấn (Only in Department Review stage) */}
-        {isDeptReviewStage && onCreateInterview && !isRejected && !isHired && (
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              onCreateInterview(application);
-            }}
-            className="w-full py-1.5 px-3 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200/90 font-bold text-xs flex items-center justify-center gap-1.5 transition-colors shadow-2xs cursor-pointer"
-          >
-            <CalendarPlus size={13} className="text-indigo-600" />
-            Tạo Lịch Phỏng Vấn
-          </button>
-        )}
-
         {/* Bottom Footer: Stage Navigation Controls (Disabled if Rejected or Interview Cancelled) */}
         <div
-          className="pt-2.5 border-t border-slate-100 flex items-center gap-2 justify-between w-full"
+          className="pt-2 border-t border-slate-100 flex items-center gap-1.5 justify-between w-full"
           onClick={(e) => e.stopPropagation()}
         >
           {/* Left Arrow Button (Lùi về giai đoạn trước) */}
@@ -432,6 +382,7 @@ export default function CandidateKanbanCard({
           <div className="flex-1 min-w-0" onClick={(e) => e.stopPropagation()}>
             <CustomSelect
               size="sm"
+              centerText
               disabled={isRejected || isInterviewCancelled || stages.length <= 1}
               value={application.currentStageId || ""}
               onChange={(val) => {
