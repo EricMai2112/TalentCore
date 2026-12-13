@@ -29,7 +29,7 @@ export default function MyApplicationsView() {
   }, [])
 
   return (
-    <div className="min-h-screen pb-16 bg-slate-50/60 text-slate-900">
+    <div className="min-h-screen pb-20 bg-[#f6faff] text-[#0b1f3a]">
       {/* Top Header Navigation Tabs */}
       <ApplicationTabsNav
         activeTab={activeTab}
@@ -38,7 +38,7 @@ export default function MyApplicationsView() {
         offerCount={stats.offerCount}
       />
 
-      <main className="max-w-6xl px-4 pt-8 mx-auto space-y-8 sm:px-6">
+      <div className="max-w-6xl px-4 pt-8 mx-auto space-y-8 sm:px-6">
         {activeTab === 'my_applications' && (
           <MyApplicationsContent onStatsLoaded={setStats} />
         )}
@@ -46,7 +46,7 @@ export default function MyApplicationsView() {
         {activeTab === 'interviews' && <CandidateInterviewsView />}
 
         {activeTab === 'offers' && <CandidateOffersView />}
-      </main>
+      </div>
     </div>
   )
 }

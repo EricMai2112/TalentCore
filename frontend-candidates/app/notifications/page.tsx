@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 
 export default function NotificationsPage() {
   return (
-    <div className="min-h-screen bg-[#f8fafc] text-slate-900 py-4">
+    <div className="min-h-screen bg-[#f6faff] text-[#0b1f3a] pb-16">
       <CandidateNotificationsView />
     </div>
   );

@@ -137,14 +137,14 @@ export default function ProfileNavSidebar({ profile }: ProfileNavSidebarProps) {
   }, []);
 
   return (
-    <aside className="sticky top-24 space-y-4 w-full">
-      {/* Thẻ Độ hoàn thiện hồ sơ */}
-      <div className="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-xs space-y-2.5">
-        <div className="flex items-center justify-between text-xs font-bold">
-          <span className="text-slate-700">Độ hoàn thiện hồ sơ</span>
+    <aside className="lg:sticky lg:top-24 space-y-3.5 w-full">
+      {/* Thẻ Độ hoàn thiện hồ sơ (Hiển thị trên cả Mobile & Desktop) */}
+      <div className="bg-white rounded-[22px] p-4 sm:p-5 border border-[#dce8f5] shadow-[0_12px_30px_rgba(11,31,58,0.05)] space-y-2.5">
+        <div className="flex items-center justify-between text-xs font-extrabold">
+          <span className="text-[#0b1f3a]">Độ hoàn thiện hồ sơ</span>
           <span
             className={`transition-colors duration-300 ${
-              isFullyCompleted ? "text-emerald-600" : "text-blue-600"
+              isFullyCompleted ? "text-emerald-600" : "text-[#0052cc]"
             }`}
           >
             {completionPercentage}%
@@ -152,30 +152,64 @@ export default function ProfileNavSidebar({ profile }: ProfileNavSidebarProps) {
         </div>
 
         {/* Progress Bar */}
-        <div className="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
+        <div className="w-full bg-[#eaf2fa] rounded-full h-2.5 overflow-hidden">
           <div
-            className={`h-2 rounded-full transition-all duration-500 ${
-              isFullyCompleted ? "bg-emerald-500" : "bg-blue-600"
+            className={`h-full rounded-full transition-all duration-500 ${
+              isFullyCompleted ? "bg-emerald-500" : "tc-brand-gradient"
             }`}
             style={{ width: `${completionPercentage}%` }}
           />
         </div>
 
         <div className="flex items-center justify-between text-[11px]">
-          <span className="text-slate-500 font-medium">
+          <span className="text-[#5b728a] font-semibold">
             Đã hoàn thành {completedCount}/{navItems.length} đề mục
           </span>
           {isFullyCompleted && (
-            <span className="inline-flex items-center gap-1 text-emerald-600 font-bold text-[10px]">
+            <span className="inline-flex items-center gap-1 text-emerald-600 font-extrabold text-[10.5px]">
               <CheckCircle2 size={12} /> Hoàn hảo
             </span>
           )}
         </div>
       </div>
 
-      {/* Menu Mục lục đề mục */}
-      <nav className="bg-white rounded-2xl p-2.5 border border-slate-200/90 shadow-xs space-y-1">
-        <div className="px-3 py-2 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
+      {/* Thanh Mục lục cuộn ngang nhanh trên Mobile (< lg) */}
+      <nav
+        aria-label="Mục lục hồ sơ di động"
+        className="lg:hidden flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"
+      >
+        {navItems.map((item) => {
+          const Icon = item.icon;
+          const isActive = activeSection === item.id;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => scrollToSection(item.id)}
+              className={`shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold border transition-all cursor-pointer whitespace-nowrap ${
+                isActive
+                  ? "bg-[#eff8ff] border-[#93c5fd] text-[#0052cc] shadow-2xs"
+                  : "bg-white border-[#dce8f5] text-[#3b526b]"
+              }`}
+            >
+              <Icon size={13} className={isActive ? "text-[#0052cc]" : "text-[#5b728a]"} />
+              <span>{item.label}</span>
+              <span
+                className={`w-1.5 h-1.5 rounded-full ${
+                  item.isFilled ? "bg-emerald-500" : "bg-slate-300"
+                }`}
+              />
+            </button>
+          );
+        })}
+      </nav>
+
+      {/* Menu Mục lục dọc trên Desktop (>= lg) */}
+      <nav
+        aria-label="Mục lục hồ sơ"
+        className="hidden lg:block bg-white rounded-[22px] p-2.5 border border-[#dce8f5] shadow-[0_12px_30px_rgba(11,31,58,0.05)] space-y-1"
+      >
+        <div className="px-3 py-2 text-[10.5px] font-extrabold uppercase tracking-[0.08em] text-[#5b728a]">
           Mục lục hồ sơ
         </div>
 
@@ -190,25 +224,24 @@ export default function ProfileNavSidebar({ profile }: ProfileNavSidebarProps) {
               onClick={() => scrollToSection(item.id)}
               className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold transition-all cursor-pointer text-left ${
                 isActive
-                  ? "bg-blue-50 text-blue-600 font-bold shadow-2xs"
-                  : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                  ? "bg-[#eff8ff] text-[#0052cc] font-extrabold ring-1 ring-[#bae6fd]"
+                  : "text-[#3b526b] hover:bg-[#f5f9fe] hover:text-[#0b1f3a]"
               }`}
             >
               <div className="flex items-center gap-2.5 truncate">
                 <Icon
                   size={16}
                   className={`shrink-0 ${
-                    isActive ? "text-blue-600" : "text-slate-400"
+                    isActive ? "text-[#0052cc]" : "text-[#5b728a]"
                   }`}
                 />
                 <span className="truncate">{item.label}</span>
               </div>
 
-              {/* Chấm tròn trạng thái */}
               <div className="flex items-center shrink-0 ml-2">
                 <span
                   className={`w-2 h-2 rounded-full transition-colors ${
-                    item.isFilled ? "bg-emerald-500" : "bg-slate-200"
+                    item.isFilled ? "bg-emerald-500" : "bg-[#dce8f5]"
                   }`}
                   title={item.isFilled ? "Đã có dữ liệu" : "Chưa cập nhật"}
                 />

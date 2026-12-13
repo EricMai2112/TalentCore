@@ -69,14 +69,18 @@ export default async function JobDetailPage({ params }: PageProps) {
 
   if (!job) {
     return (
-      <div className="min-h-screen bg-[#020512] text-slate-100 py-24 px-4 text-center">
-        <div className="max-w-md mx-auto bg-slate-900 border border-slate-800 rounded-3xl p-8 shadow-2xl space-y-4">
-          <AlertCircle size={48} className="mx-auto text-rose-500" />
-          <h2 className="text-xl font-bold text-white">Không tìm thấy công việc</h2>
-          <p className="text-sm text-slate-400">Vị trí này có thể đã dừng nhận hồ sơ hoặc không tồn tại.</p>
+      <div className="min-h-[70vh] bg-slate-50 text-slate-900 py-24 px-4 text-center flex items-center justify-center">
+        <div className="max-w-md mx-auto bg-white border border-slate-200/90 rounded-3xl p-8 shadow-xl space-y-4">
+          <div className="w-14 h-14 rounded-2xl bg-rose-50 border border-rose-100 text-rose-500 flex items-center justify-center mx-auto">
+            <AlertCircle size={28} />
+          </div>
+          <h2 className="text-xl font-extrabold text-slate-900">Không tìm thấy công việc</h2>
+          <p className="text-sm text-slate-500 leading-relaxed">
+            Vị trí này có thể đã dừng nhận hồ sơ hoặc không tồn tại.
+          </p>
           <Link
             href="/jobs"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 text-white font-bold text-xs hover:bg-blue-500 transition-all shadow-lg shadow-blue-500/20"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl tc-brand-gradient text-white font-bold text-xs hover:opacity-95 transition-all shadow-md shadow-blue-600/20"
           >
             <ArrowLeft size={16} />
             <span>Quay lại danh sách việc làm</span>
@@ -89,76 +93,62 @@ export default async function JobDetailPage({ params }: PageProps) {
   const deptName = typeof job.departmentId === "object" ? job.departmentId?.name : "Công nghệ";
 
   return (
-    <div className="min-h-screen bg-[#020512] text-slate-100 flex flex-col justify-between relative">
-      {/* Top Banner / Hero Header Section - Server-Side Rendered */}
-      <section className="relative w-full overflow-hidden bg-[#020512] pt-12 pb-16">
-        {/* Background Image - hero.png */}
-        <div className="absolute inset-0 z-0 pointer-events-none select-none">
-          <Image
-            src="/hero.png"
-            alt="TalentCore Job Details Background"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-center"
-          />
-          {/* Overlays matching landing page hero */}
-          <div className="absolute inset-0 bg-gradient-to-b from-[#020512]/95 via-[#020512]/85 to-[#020512]/95 md:bg-gradient-to-r md:from-[#020512]/95 md:via-[#020512]/80 md:to-[#020512]/70" />
-        </div>
-
+    <div className="min-h-screen bg-[#f6faff] text-[#0b1f3a] flex flex-col justify-between relative">
+      {/* Light Pastel Mesh & Grid Hero Header Section */}
+      <section className="relative w-full overflow-hidden tc-hero-mesh tc-pat-grid border-b border-[#dce8f5] pt-8 pb-12">
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
           {/* Breadcrumb Navigation */}
-          <nav className="flex items-center gap-2 text-xs text-slate-300 font-medium">
-            <Link href="/" className="hover:text-blue-400 transition-colors">
+          <nav className="flex items-center gap-2 text-xs text-[#5b728a] font-semibold">
+            <Link href="/" className="hover:text-[#0052cc] transition-colors">
               Trang chủ
             </Link>
-            <ChevronRight size={12} className="text-slate-500" />
-            <Link href="/jobs" className="hover:text-blue-400 transition-colors">
+            <ChevronRight size={12} className="text-slate-400" />
+            <Link href="/jobs" className="hover:text-[#0052cc] transition-colors">
               Tuyển dụng
             </Link>
-            <ChevronRight size={12} className="text-slate-500" />
-            <span className="text-white font-bold truncate max-w-xs sm:max-w-sm">
+            <ChevronRight size={12} className="text-slate-400" />
+            <span className="text-[#0b1f3a] font-bold truncate max-w-xs sm:max-w-sm">
               {job.title}
             </span>
           </nav>
 
           {/* Job Title & Main Info Hero Header Box */}
-          <div className="bg-slate-900/90 border border-slate-800/90 rounded-3xl p-6 sm:p-8 shadow-2xl backdrop-blur-xl flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+          <div className="bg-white border border-[#cfe5fa] rounded-[28px] p-6 sm:p-8 shadow-[0_20px_50px_rgba(2,132,199,0.09)] flex flex-col md:flex-row md:items-center md:justify-between gap-6">
             <div className="space-y-3">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-500/15 border border-blue-500/30 px-3 py-1 text-xs font-bold text-blue-400">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#eff8ff] border border-[#c7e2fb] px-3 py-1 text-xs font-bold text-[#0052cc]">
                   <Building2 size={13} />
                   {deptName}
                 </span>
 
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-800/80 border border-slate-700/60 px-3 py-1 text-xs font-medium text-slate-300">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#f5f9fe] border border-[#dce8f5] px-3 py-1 text-xs font-semibold text-[#3b526b]">
                   <Clock size={13} />
                   {getEmploymentLabel(job.employmentType)}
                 </span>
 
                 {job.priority === JobPriority.HIGH && (
-                  <span className="inline-flex items-center gap-1 rounded-full bg-rose-500/20 border border-rose-500/40 px-3 py-1 text-xs font-bold text-rose-400">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-rose-50 border border-rose-200 px-3 py-1 text-xs font-bold text-rose-600">
                     ▲ Tuyển gấp
                   </span>
                 )}
               </div>
 
-              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight">
+              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#0b1f3a] tracking-tight">
                 {job.title}
               </h1>
 
-              <div className="flex flex-wrap items-center gap-5 text-sm text-slate-300 pt-1">
-                <div className="flex items-center gap-1.5 text-emerald-400 font-bold text-base">
+              <div className="flex flex-wrap items-center gap-5 text-sm text-[#3b526b] pt-1">
+                <div className="flex items-center gap-1.5 text-emerald-600 font-extrabold text-base">
                   <Banknote size={18} className="shrink-0" />
                   <span>{formatJobSalary(job.minimumSalary, job.maximumSalary)}</span>
                 </div>
-                <div className="flex items-center gap-1.5">
-                  <MapPin size={16} className="text-slate-400 shrink-0" />
+                <div className="flex items-center gap-1.5 font-medium">
+                  <MapPin size={16} className="text-[#0284c7] shrink-0" />
                   <span>{job.location}</span>
                 </div>
                 {job.experienceLevel && (
-                  <div className="flex items-center gap-1.5">
-                    <Briefcase size={16} className="text-slate-400 shrink-0" />
+                  <div className="flex items-center gap-1.5 font-medium">
+                    <Briefcase size={16} className="text-[#0284c7] shrink-0" />
                     <span>{job.experienceLevel}</span>
                   </div>
                 )}
@@ -171,14 +161,14 @@ export default async function JobDetailPage({ params }: PageProps) {
         </div>
       </section>
 
-      {/* Main Details Content Grid - Continuous Unified White Card (Server-Side Rendered) */}
-      <section className="w-full bg-[#f8fafc] text-slate-900 flex-1 border-t border-slate-200/80 pt-10 pb-24 relative z-10">
+      {/* Main Details Content Grid */}
+      <section className="w-full bg-[#f6faff] text-[#0b1f3a] flex-1 pt-10 pb-24 relative z-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
             
             {/* Left Main Content Column - Single Continuous Card Block */}
             <div className="lg:col-span-8">
-              <div className="bg-white border border-slate-200/90 rounded-3xl p-8 sm:p-10 shadow-xs space-y-10 text-slate-900">
+              <div className="tc-card rounded-[28px] p-7 sm:p-10 space-y-10 text-[#0b1f3a]">
                 
                 {/* Required Skills Section */}
                 {job.requiredSkills && job.requiredSkills.length > 0 && (
@@ -248,7 +238,7 @@ export default async function JobDetailPage({ params }: PageProps) {
             <div className="lg:col-span-4 space-y-6">
               
               {/* Sticky Summary Card */}
-              <div className="bg-white border border-slate-200/90 rounded-3xl p-7 sm:p-8 shadow-md sticky top-24 space-y-7">
+              <div className="tc-card rounded-[28px] p-7 sm:p-8 sticky top-24 space-y-7">
                 <h3 className="text-xl font-extrabold text-slate-900 border-b border-slate-100 pb-4 tracking-tight">
                   Tổng quan vị trí
                 </h3>

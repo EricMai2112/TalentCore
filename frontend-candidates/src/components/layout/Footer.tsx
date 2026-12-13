@@ -1,128 +1,162 @@
 import Link from 'next/link';
-import { Mail, Phone, MapPin } from 'lucide-react';
+import { Mail, Phone, MapPin, Building2 } from 'lucide-react';
+import BrandLogo from '@/src/components/common/BrandLogo';
 
 export default function Footer() {
   return (
-    <footer id="footer" className="w-full bg-[#070b18] border-t border-slate-900 pt-16 pb-8 text-slate-450">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-5 lg:gap-8">
-          
-          {/* Brand Info Column */}
-          <div className="lg:col-span-2 flex flex-col gap-5 text-left">
-            <Link href="/" className="flex items-center gap-2.5">
-              <span className="w-9 h-9 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-500 flex items-center justify-center text-white font-extrabold text-base shadow-lg shadow-blue-500/20">
-                TC
-              </span>
-              <span className="text-xl font-bold tracking-tight text-white">
-                Talent<span className="text-blue-500">Core</span>
-              </span>
-            </Link>
-            <p className="text-sm leading-relaxed max-w-sm text-slate-400">
-              TalentCore cam kết mang đến những giải pháp công nghệ đột phá, góp phần xây dựng một thế giới thông minh và bền vững hơn.
+    <footer
+      id="footer"
+      className="w-full bg-white border-t border-[#dce8f5] pt-14 pb-10 text-[#3b526b]"
+    >
+      <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+          {/* Column 1-2: Brand & Corporate Entity Details (50% width on desktop like penciltest.ai) */}
+          <div className="lg:col-span-2 flex flex-col gap-4 text-left pr-0 lg:pr-8">
+            <div>
+              <BrandLogo variant="light" size="md" href="/" />
+              <p className="mt-2 text-xs font-extrabold uppercase tracking-[0.12em] text-[#0284c7]">
+                TẬP ĐOÀN CÔNG NGHỆ &amp; HỆ SINH THÁI GIẢI PHÁP SỐ
+              </p>
+            </div>
+
+            <p className="text-sm leading-relaxed text-[#3b526b] max-w-md">
+              TalentCore tiên phong nghiên cứu, phát triển các nền tảng Điện toán đám mây, Trí tuệ nhân tạo, Quản trị nhân sự thông minh và An ninh mạng cho doanh nghiệp trong kỷ nguyên số.
             </p>
+
+            <div className="mt-1 space-y-2.5 text-[13.5px] text-[#3b526b]">
+              <div className="flex items-start gap-2.5">
+                <Building2 className="w-4 h-4 text-[#0284c7] shrink-0 mt-1" />
+                <span>
+                  <strong className="font-bold text-[#0b1f3a]">CÔNG TY CỔ PHẦN CÔNG NGHỆ TALENTCORE VIỆT NAM</strong>
+                </span>
+              </div>
+              <div className="flex items-start gap-2.5">
+                <MapPin className="w-4 h-4 text-[#0284c7] shrink-0 mt-1" />
+                <span>
+                  Tầng 7, Tòa nhà Innovation Hub, Khu Công nghệ cao Hòa Lạc, Thạch Thất, Hà Nội
+                </span>
+              </div>
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+                <span className="inline-flex items-center gap-2">
+                  <Phone className="w-4 h-4 text-[#0284c7] shrink-0" />
+                  <span>Hotline: <strong className="text-[#0b1f3a]">(+84) 24 1234 5678</strong></span>
+                </span>
+                <span className="inline-flex items-center gap-2">
+                  <Mail className="w-4 h-4 text-[#0284c7] shrink-0" />
+                  <span>Email: <strong className="text-[#0b1f3a]">hello@talentcore.vn</strong></span>
+                </span>
+              </div>
+            </div>
           </div>
 
-          {/* Links Column 1 */}
+          {/* Column 3: Ecosystem & Careers */}
           <div>
-            <h3 className="text-sm font-semibold tracking-wider uppercase text-slate-200 mb-4 text-left">
-              Công ty
+            <h3 className="text-xs font-extrabold tracking-[0.1em] uppercase text-[#0b1f3a] mb-4 text-left">
+              KHÁM PHÁ &amp; SỰ NGHIỆP
             </h3>
-            <ul className="flex flex-col gap-2.5 text-sm text-left">
+            <ul className="flex flex-col gap-2.5 text-[14px] text-left">
               <li>
-                <Link href="#about" className="text-slate-400 hover:text-white transition-colors duration-150">Về chúng tôi</Link>
+                <Link href="/#about" className="text-[#3b526b] hover:text-[#0052cc] transition-colors">
+                  Giới thiệu về TalentCore
+                </Link>
               </li>
               <li>
-                <Link href="#values" className="text-slate-400 hover:text-white transition-colors duration-150">Giá trị cốt lõi</Link>
+                <Link href="/#products" className="text-[#3b526b] hover:text-[#0052cc] transition-colors">
+                  Nền tảng TalentHRM AI
+                </Link>
               </li>
               <li>
-                <a href="#" className="text-slate-400 hover:text-white transition-colors duration-150">Ban lãnh đạo</a>
+                <Link href="/#products" className="text-[#3b526b] hover:text-[#0052cc] transition-colors">
+                  Hạ tầng TC Cloud &amp; DataCore
+                </Link>
               </li>
               <li>
-                <Link href="#news" className="text-slate-400 hover:text-white transition-colors duration-150">Tin tức</Link>
+                <Link href="/#products" className="text-[#3b526b] hover:text-[#0052cc] transition-colors">
+                  An ninh mạng SecureCore
+                </Link>
               </li>
               <li>
-                <Link href="#footer" className="text-slate-400 hover:text-white transition-colors duration-150">Liên hệ</Link>
+                <Link href="/#careers" className="text-[#3b526b] hover:text-[#0052cc] transition-colors">
+                  Văn hóa &amp; Con người
+                </Link>
+              </li>
+              <li>
+                <Link href="/jobs" className="text-[#3b526b] hover:text-[#0052cc] font-semibold transition-colors">
+                  Vị trí đang tuyển dụng
+                </Link>
+              </li>
+              <li>
+                <Link href="/#news" className="text-[#3b526b] hover:text-[#0052cc] transition-colors">
+                  Tin tức &amp; Sự kiện
+                </Link>
+              </li>
+              <li>
+                <Link href="/#faq" className="text-[#3b526b] hover:text-[#0052cc] transition-colors">
+                  Câu hỏi thường gặp (FAQ)
+                </Link>
               </li>
             </ul>
           </div>
 
-          {/* Links Column 2 */}
+          {/* Column 4: Account & Legal */}
           <div>
-            <h3 className="text-sm font-semibold tracking-wider uppercase text-slate-200 mb-4 text-left">
-              Sản phẩm
+            <h3 className="text-xs font-extrabold tracking-[0.1em] uppercase text-[#0b1f3a] mb-4 text-left">
+              ỨNG VIÊN &amp; PHÁP LÝ
             </h3>
-            <ul className="flex flex-col gap-2.5 text-sm text-left">
+            <ul className="flex flex-col gap-2.5 text-[14px] text-left">
               <li>
-                <Link href="#products" className="text-slate-400 hover:text-white transition-colors duration-150">TalentHRM</Link>
+                <Link href="/login" className="text-[#3b526b] hover:text-[#0052cc] transition-colors">
+                  Đăng nhập ứng viên
+                </Link>
               </li>
               <li>
-                <Link href="#products" className="text-slate-400 hover:text-white transition-colors duration-150">TC Cloud</Link>
+                <Link href="/register" className="text-[#3b526b] hover:text-[#0052cc] transition-colors">
+                  Tạo tài khoản mới
+                </Link>
               </li>
               <li>
-                <Link href="#products" className="text-slate-400 hover:text-white transition-colors duration-150">DataCore AI</Link>
+                <Link href="/terms" className="text-[#3b526b] hover:text-[#0052cc] transition-colors">
+                  Điều khoản sử dụng
+                </Link>
               </li>
               <li>
-                <Link href="#products" className="text-slate-400 hover:text-white transition-colors duration-150">SecureCore</Link>
+                <Link href="/privacy" className="text-[#3b526b] hover:text-[#0052cc] transition-colors">
+                  Chính sách bảo mật dữ liệu
+                </Link>
               </li>
               <li>
-                <Link href="#products" className="text-slate-400 hover:text-white transition-colors duration-150">Tất cả giải pháp</Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Links Column 3 */}
-          <div>
-            <h3 className="text-sm font-semibold tracking-wider uppercase text-slate-200 mb-4 text-left">
-              Sự nghiệp
-            </h3>
-            <ul className="flex flex-col gap-2.5 text-sm text-left">
-              <li>
-                <Link href="#careers" className="text-slate-400 hover:text-white transition-colors duration-150">Văn hóa doanh nghiệp</Link>
+                <Link href="/#faq" className="text-[#3b526b] hover:text-[#0052cc] transition-colors">
+                  Quy chế phỏng vấn &amp; Offer
+                </Link>
               </li>
               <li>
-                <Link href="/jobs" className="text-slate-400 hover:text-white transition-colors duration-150">Cơ hội nghề nghiệp</Link>
-              </li>
-              <li>
-                <Link href="#careers" className="text-slate-400 hover:text-white transition-colors duration-150">Phúc lợi nhân viên</Link>
-              </li>
-              <li>
-                <Link href="/jobs" className="text-slate-400 hover:text-white transition-colors duration-150">Sinh viên & Thực tập</Link>
+                <a href="mailto:support@talentcore.vn" className="text-[#3b526b] hover:text-[#0052cc] transition-colors">
+                  Trung tâm hỗ trợ ứng viên
+                </a>
               </li>
             </ul>
           </div>
         </div>
 
-        {/* Contact Information Bar */}
-        <div className="mt-12 pt-8 border-t border-slate-900 grid grid-cols-1 gap-6 sm:grid-cols-3 text-left">
-          <div className="flex items-start gap-3">
-            <MapPin className="w-5 h-5 text-blue-500 shrink-0 mt-0.5" />
-            <div className="text-sm">
-              <h4 className="font-semibold text-slate-300">Địa chỉ văn phòng</h4>
-              <p className="mt-1 text-slate-500">Tầng 7, Tòa nhà Innovation Hub, Khu Công nghệ cao Hòa Lạc, Thạch Thất, Hà Nội</p>
-            </div>
-          </div>
-          <div className="flex items-start gap-3">
-            <Mail className="w-5 h-5 text-blue-500 shrink-0 mt-0.5" />
-            <div className="text-sm">
-              <h4 className="font-semibold text-slate-300">Email liên hệ</h4>
-              <p className="mt-1 text-slate-500">hello@talentcore.vn</p>
-            </div>
-          </div>
-          <div className="flex items-start gap-3">
-            <Phone className="w-5 h-5 text-blue-500 shrink-0 mt-0.5" />
-            <div className="text-sm">
-              <h4 className="font-semibold text-slate-300">Hotline</h4>
-              <p className="mt-1 text-slate-500">(+84) 24 1234 5678</p>
-            </div>
-          </div>
-        </div>
-
-        {/* Bottom copyright and legal */}
-        <div className="mt-12 pt-8 border-t border-slate-900/60 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-          <p>© {new Date().getFullYear()} TalentCore. All rights reserved.</p>
-          <div className="flex items-center gap-6">
-            <a href="#" className="hover:text-slate-300 transition-colors">Chính sách bảo mật</a>
-            <a href="#" className="hover:text-slate-300 transition-colors">Điều khoản sử dụng</a>
+        {/* Bottom copyright bar */}
+        <div className="mt-12 pt-6 border-t border-[#e6eff8] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#5b728a]">
+          <p>© {new Date().getFullYear()} TalentCore Corporation. Bảo lưu mọi quyền.</p>
+          <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-5 font-medium">
+            <Link href="/terms" className="hover:text-[#0052cc] transition-colors">
+              Điều khoản
+            </Link>
+            <span className="text-slate-300">•</span>
+            <Link href="/privacy" className="hover:text-[#0052cc] transition-colors">
+              Bảo mật
+            </Link>
+            <span className="text-slate-300">•</span>
+            <Link href="/#faq" className="hover:text-[#0052cc] transition-colors">
+              Hỏi đáp
+            </Link>
+            <span className="text-slate-300">•</span>
+            <Link href="/jobs" className="hover:text-[#0052cc] transition-colors">
+              Tuyển dụng
+            </Link>
           </div>
         </div>
       </div>

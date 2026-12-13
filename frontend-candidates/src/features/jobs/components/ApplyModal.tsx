@@ -178,26 +178,32 @@ export default function ApplyModal({ isOpen, onClose, job }: ApplyModalProps) {
   };
 
   const modalContent = (
-    <div className="fixed inset-0 z-[9999] bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4 animate-in fade-in duration-150">
+    <div
+      className="fixed inset-0 z-[9999] bg-slate-950/65 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in duration-150"
+      role="dialog"
+      aria-modal="true"
+      aria-label={`Ứng tuyển vị trí ${job.title}`}
+    >
       <div className="fixed inset-0" onClick={onClose} />
 
       <div
-        className="relative bg-white rounded-3xl w-full max-w-lg shadow-2xl overflow-hidden text-slate-900 z-[10000] animate-in zoom-in-95 duration-150 flex flex-col max-h-[90vh]"
+        className="relative bg-white rounded-3xl w-full max-w-lg shadow-2xl border border-slate-200/80 overflow-hidden text-slate-900 z-[10000] animate-in zoom-in-95 duration-150 flex flex-col max-h-[90vh]"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-white shrink-0">
           <div>
-            <span className="text-[10px] font-bold uppercase tracking-wider text-blue-600 block mb-0.5">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-[#0052cc] block mb-0.5">
               Nộp hồ sơ ứng tuyển
             </span>
-            <h3 className="text-base sm:text-lg font-bold text-slate-900 line-clamp-1">
+            <h3 className="text-base sm:text-lg font-extrabold text-slate-900 line-clamp-1">
               {job.title}
             </h3>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-xl transition-colors cursor-pointer"
+            aria-label="Đóng hộp thoại ứng tuyển"
+            className="p-2 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-xl transition-colors cursor-pointer"
           >
             <X size={18} />
           </button>
@@ -224,48 +230,48 @@ export default function ApplyModal({ isOpen, onClose, job }: ApplyModalProps) {
               </div>
             )}
 
-            <div className="bg-slate-50 border border-slate-200/80 rounded-2xl p-3.5 text-xs space-y-1.5">
-              <div className="flex justify-between items-center">
-                <span className="text-slate-500 font-medium">Phòng ban:</span>
-                <span className="font-bold text-slate-800">{deptName}</span>
+            <div className="bg-[#f5f9fe] border border-[#dce8f5] rounded-2xl p-3.5 text-xs space-y-1.5">
+              <div className="flex justify-between items-center gap-3">
+                <span className="text-[#5b728a] font-medium shrink-0 whitespace-nowrap">Phòng ban:</span>
+                <span className="font-bold text-[#0b1f3a] text-right truncate">{deptName}</span>
               </div>
-              <div className="flex justify-between items-center">
-                <span className="text-slate-500 font-medium">Địa điểm:</span>
-                <span className="font-bold text-slate-800">{job.location}</span>
+              <div className="flex justify-between items-center gap-3">
+                <span className="text-[#5b728a] font-medium shrink-0 whitespace-nowrap">Địa điểm:</span>
+                <span className="font-bold text-[#0b1f3a] text-right truncate">{job.location}</span>
               </div>
-              <div className="flex justify-between items-center">
-                <span className="text-slate-500 font-medium">Mức lương:</span>
-                <span className="font-bold text-emerald-600">
+              <div className="flex justify-between items-center gap-3">
+                <span className="text-[#5b728a] font-medium shrink-0 whitespace-nowrap">Mức lương:</span>
+                <span className="font-extrabold text-emerald-600 text-right">
                   {formatJobSalary(job.minimumSalary, job.maximumSalary)}
                 </span>
               </div>
             </div>
 
             <div>
-              <div className="grid grid-cols-2 p-1 bg-slate-100 rounded-2xl text-xs font-bold text-slate-600 mb-3">
+              <div className="grid grid-cols-2 p-1 bg-[#eef4fb] border border-[#dce8f5] rounded-2xl text-[11.5px] sm:text-xs font-bold text-[#3b526b] mb-3">
                 <button
                   type="button"
                   onClick={() => setActiveTab("upload")}
-                  className={`py-2 px-3 rounded-xl transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+                  className={`py-2 px-2 sm:px-3 rounded-xl transition-all flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap ${
                     activeTab === "upload"
-                      ? "bg-white text-blue-600 shadow-xs"
-                      : "hover:text-slate-900"
+                      ? "bg-white text-[#0052cc] shadow-xs font-extrabold"
+                      : "hover:text-[#0b1f3a]"
                   }`}
                 >
-                  <UploadCloud size={14} />
+                  <UploadCloud size={14} className="shrink-0" />
                   <span>Tải lên tệp CV</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => setActiveTab("profile")}
-                  className={`py-2 px-3 rounded-xl transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+                  className={`py-2 px-2 sm:px-3 rounded-xl transition-all flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap ${
                     activeTab === "profile"
-                      ? "bg-white text-blue-600 shadow-xs"
-                      : "hover:text-slate-900"
+                      ? "bg-white text-[#0052cc] shadow-xs font-extrabold"
+                      : "hover:text-[#0b1f3a]"
                   }`}
                 >
-                  <Layers size={14} />
-                  <span>Chọn hồ sơ online</span>
+                  <Layers size={14} className="shrink-0" />
+                  <span>Hồ sơ trực tuyến</span>
                 </button>
               </div>
 
@@ -368,7 +374,7 @@ export default function ApplyModal({ isOpen, onClose, job }: ApplyModalProps) {
                     <select
                       value={selectedCandidateId}
                       onChange={(e) => setSelectedCandidateId(e.target.value)}
-                      className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-sm font-bold text-slate-800 focus:bg-white focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-none transition-all cursor-pointer"
+                      className="w-full px-4 py-3 bg-white border border-[#c7dcf0] rounded-2xl text-sm font-bold text-[#0b1f3a] focus:ring-4 focus:ring-cyan-500/12 focus:border-[#0284c7] outline-none transition-all cursor-pointer"
                     >
                       {profiles.map((p) => (
                         <option key={p._id} value={p._id}>
@@ -394,12 +400,12 @@ export default function ApplyModal({ isOpen, onClose, job }: ApplyModalProps) {
               )}
             </div>
 
-            <div className="pt-3 border-t border-slate-100 flex items-center justify-end gap-3">
+            <div className="pt-3 border-t border-[#e6eff8] flex items-center justify-end gap-3">
               <button
                 type="button"
                 onClick={onClose}
                 disabled={isSubmitting}
-                className="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-600 font-semibold text-xs hover:bg-slate-50 disabled:opacity-50 cursor-pointer transition-colors"
+                className="px-4 py-2.5 rounded-xl border border-[#c7dcf0] text-[#3b526b] font-bold text-xs hover:bg-[#f5f9fe] disabled:opacity-50 cursor-pointer transition-colors"
               >
                 Hủy
               </button>
@@ -411,7 +417,7 @@ export default function ApplyModal({ isOpen, onClose, job }: ApplyModalProps) {
                   (activeTab === "upload" && !selectedFile) ||
                   (activeTab === "profile" && !selectedCandidateId)
                 }
-                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-md shadow-blue-500/20 active:scale-95 disabled:opacity-50 cursor-pointer transition-all"
+                className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl tc-btn-primary text-white font-extrabold text-xs disabled:opacity-50 cursor-pointer"
               >
                 {isSubmitting ? (
                   <>

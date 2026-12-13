@@ -8,39 +8,38 @@ export const metadata = {
 
 export default function TermsPage() {
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 pb-20">
-      {/* Header Banner */}
-      <div className="bg-gradient-to-br from-slate-900 via-indigo-950 to-blue-950 text-white py-14 px-4 sm:px-6 relative overflow-hidden">
-        <div className="absolute top-0 right-0 -mt-10 -mr-10 w-80 h-80 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
+    <div className="min-h-screen bg-[#f6faff] text-[#0b1f3a] pb-20">
+      {/* Light Pastel Hero Banner */}
+      <div className="tc-hero-mesh tc-pat-grid border-b border-[#dce8f5] py-14 px-4 sm:px-6 relative overflow-hidden">
         <div className="max-w-4xl mx-auto relative z-10 space-y-4">
           <Link
-            href="/register"
-            className="inline-flex items-center gap-2 text-xs font-semibold text-blue-200 hover:text-white transition-colors bg-white/10 px-3 py-1.5 rounded-xl backdrop-blur-xs w-fit"
+            href="/"
+            className="inline-flex items-center gap-2 text-xs font-bold text-[#0052cc] hover:text-[#0284c7] transition-colors bg-white px-3.5 py-1.5 rounded-xl w-fit border border-[#c7e2fb] shadow-2xs"
           >
             <ArrowLeft size={14} />
-            <span>Quay lại trang Đăng ký</span>
+            <span>Quay lại Trang chủ</span>
           </Link>
-          <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-2xl bg-blue-600/30 border border-blue-400/30 flex items-center justify-center text-blue-300">
+          <div className="flex items-center gap-3.5">
+            <div className="w-12 h-12 rounded-2xl bg-[#eff8ff] border border-[#c7e2fb] flex items-center justify-center text-[#0052cc] shadow-2xs">
               <Scale size={24} />
             </div>
             <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-blue-300">
-                Quy chế & Chính sách
+              <span className="text-xs font-extrabold uppercase tracking-wider text-[#0284c7]">
+                Quy chế &amp; Chính sách
               </span>
-              <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+              <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0b1f3a]">
                 Điều khoản sử dụng (Terms of Service)
               </h1>
             </div>
           </div>
-          <p className="text-xs sm:text-sm text-slate-300 max-w-2xl">
+          <p className="text-xs sm:text-sm text-[#3b526b] max-w-2xl">
             Cập nhật lần cuối: Tháng 11/2026. Vui lòng đọc kỹ các điều khoản dưới đây trước khi tạo tài khoản và sử dụng nền tảng tuyển dụng thông minh TalentCore.
           </p>
         </div>
       </div>
 
       {/* Main Content Container */}
-      <main className="max-w-4xl mx-auto px-4 sm:px-6 -mt-6">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 -mt-6 relative z-10">
         <div className="bg-white rounded-3xl border border-slate-200/90 shadow-xl p-6 sm:p-10 space-y-8 leading-relaxed text-sm text-slate-700">
           
           {/* Section 1 */}
@@ -155,7 +154,7 @@ export default function TermsPage() {
           </div>
 
         </div>
-      </main>
+      </div>
     </div>
   )
 }

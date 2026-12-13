@@ -313,56 +313,63 @@ export default function CandidateNotificationsView() {
   };
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
-      <nav className="flex items-center gap-2 text-xs font-semibold text-slate-500">
-        <Link href="/" className="hover:text-blue-600 transition-colors">
-          Trang chủ
-        </Link>
-        <ChevronRight size={14} />
-        <span className="text-slate-800">Thông báo của tôi</span>
-      </nav>
+    <div className="w-full">
+      {/* Light Pastel Mesh Header Banner */}
+      <section className="w-full tc-hero-mesh tc-pat-dots border-b border-[#dce8f5] py-8 sm:py-10">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5 relative z-10">
+          <nav className="flex items-center gap-2 text-xs font-semibold text-[#5b728a]">
+            <Link href="/" className="hover:text-[#0052cc] transition-colors">
+              Trang chủ
+            </Link>
+            <ChevronRight size={14} />
+            <span className="text-[#0b1f3a] font-bold">Thông báo của tôi</span>
+          </nav>
 
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-200/80">
-        <div>
-          <div className="flex items-center gap-3">
-            <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-slate-900">
-              Thông báo của bạn
-            </h1>
-            {unreadCount > 0 && (
-              <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-extrabold bg-rose-500 text-white shadow-sm shadow-rose-500/30">
-                {unreadCount} mới
-              </span>
-            )}
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <div className="flex items-center gap-3">
+                <h1 className="text-2xl sm:text-3xl font-extrabold tracking-[-0.025em] text-[#0b1f3a]">
+                  Thông báo của bạn
+                </h1>
+                {unreadCount > 0 && (
+                  <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-extrabold bg-rose-500 text-white shadow-sm shadow-rose-500/30">
+                    {unreadCount} mới
+                  </span>
+                )}
+              </div>
+              <p className="text-sm text-[#3b526b] mt-1.5 max-w-2xl leading-relaxed">
+                Theo dõi tức thì các cập nhật về lịch phỏng vấn, sự thay đổi vòng đánh giá hồ sơ và thư mời nhận việc từ TalentCore.
+              </p>
+            </div>
+
+            <div className="flex items-center gap-2.5 shrink-0">
+              <button
+                type="button"
+                onClick={handleRefresh}
+                disabled={isRefreshing || isLoading}
+                className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-[#c7dcf0] text-[#1e3a5f] hover:bg-[#f5f9fe] hover:border-[#93c5fd] text-xs font-bold transition-all shadow-2xs cursor-pointer disabled:opacity-60"
+                title="Làm mới thông báo"
+              >
+                <RefreshCw size={14} className={isRefreshing ? 'animate-spin text-[#0052cc]' : ''} />
+                <span>Làm mới</span>
+              </button>
+
+              {unreadCount > 0 && (
+                <button
+                  type="button"
+                  onClick={() => markAllAsRead()}
+                  className="flex items-center gap-2 px-4 py-2.5 rounded-xl tc-btn-primary text-white text-xs font-extrabold cursor-pointer"
+                >
+                  <CheckCheck size={15} />
+                  <span>Đánh dấu tất cả đã đọc</span>
+                </button>
+              )}
+            </div>
           </div>
-          <p className="text-sm text-slate-500 mt-1.5 max-w-2xl leading-relaxed">
-            Theo dõi tức thì các cập nhật về lịch phỏng vấn, sự thay đổi vòng đánh giá hồ sơ và thư mời nhận việc từ các nhà tuyển dụng tại TalentCore.
-          </p>
         </div>
+      </section>
 
-        <div className="flex items-center gap-3 shrink-0">
-          <button
-            type="button"
-            onClick={handleRefresh}
-            disabled={isRefreshing || isLoading}
-            className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 hover:border-slate-300 text-xs font-bold transition-all shadow-2xs cursor-pointer disabled:opacity-60"
-            title="Làm mới thông báo"
-          >
-            <RefreshCw size={14} className={isRefreshing ? 'animate-spin text-blue-600' : ''} />
-            <span>Làm mới</span>
-          </button>
-
-          {unreadCount > 0 && (
-            <button
-              type="button"
-              onClick={() => markAllAsRead()}
-              className="flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-all shadow-md shadow-blue-500/20 cursor-pointer"
-            >
-              <CheckCheck size={15} />
-              <span>Đánh dấu tất cả đã đọc</span>
-            </button>
-          )}
-        </div>
-      </div>
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 space-y-7">
 
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
         <div
@@ -439,14 +446,14 @@ export default function CandidateNotificationsView() {
       </div>
 
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pt-2">
-        <div className="flex items-center gap-1.5 overflow-x-auto pb-2 md:pb-0 [scrollbar-width:none]">
+        <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={() => setActiveTab('all')}
-            className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap cursor-pointer ${
+            className={`px-3.5 py-2 rounded-xl text-xs font-extrabold transition-all whitespace-nowrap cursor-pointer ${
               activeTab === 'all'
-                ? 'bg-slate-900 text-white shadow-sm'
-                : 'bg-white border border-slate-200/80 text-slate-600 hover:text-slate-900 hover:bg-slate-50'
+                ? 'tc-btn-primary text-white'
+                : 'bg-white border border-[#dce8f5] text-[#3b526b] hover:text-[#0b1f3a] hover:bg-[#f5f9fe]'
             }`}
           >
             Tất cả ({safeNotifications.length})
@@ -506,7 +513,7 @@ export default function CandidateNotificationsView() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Tìm kiếm thông báo..."
-            className="w-full pl-9 pr-4 py-2 bg-white border border-slate-200/80 rounded-xl text-xs font-medium text-slate-800 placeholder-slate-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 transition-all shadow-2xs"
+            className="w-full pl-9 pr-4 py-2.5 bg-white border border-[#c7dcf0] rounded-xl text-xs font-medium text-[#0b1f3a] placeholder-[#5b728a] focus:outline-none focus:border-[#0284c7] focus:ring-4 focus:ring-cyan-500/12 transition-all shadow-2xs"
           />
         </div>
       </div>
@@ -537,7 +544,7 @@ export default function CandidateNotificationsView() {
             <div className="flex items-center gap-3 mt-6">
               <Link
                 href="/jobs"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-all shadow-md shadow-blue-500/20"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl tc-brand-gradient hover:opacity-95 text-white text-xs font-bold transition-all shadow-md shadow-blue-600/20"
               >
                 <span>Khám phá việc làm</span>
                 <ArrowRight size={14} />
@@ -558,8 +565,8 @@ export default function CandidateNotificationsView() {
                 key={notif._id}
                 className={`p-4 sm:p-5 rounded-2xl transition-all relative group flex flex-col sm:flex-row sm:items-start gap-4 ${
                   isUnread
-                    ? 'bg-gradient-to-r from-blue-50/90 via-sky-50/50 to-white border-l-[5px] border-l-blue-600 border border-blue-200 shadow-sm hover:shadow-md'
-                    : 'bg-white border border-slate-200/80 hover:border-slate-300 hover:shadow-2xs text-slate-600'
+                    ? 'bg-gradient-to-r from-[#eff8ff] via-[#f5faff] to-white border-l-[4px] border-l-[#0052cc] border border-[#bae6fd] shadow-sm hover:shadow-md'
+                    : 'bg-white border border-[#dce8f5] hover:border-[#93c5fd] hover:shadow-2xs text-[#3b526b]'
                 }`}
               >
                 {getCategoryIcon(notif.category, notif.type)}
@@ -654,6 +661,7 @@ export default function CandidateNotificationsView() {
             );
           })
         )}
+      </div>
       </div>
     </div>
   );

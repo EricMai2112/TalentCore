@@ -58,10 +58,14 @@ export function CandidateInterviewsView() {
     <div className="space-y-8">
       {/* Title Header */}
       <div>
-        <h1 className="text-2xl font-bold tracking-tight sm:text-3xl text-slate-900">
+        <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#c7e2fb] text-[11px] font-extrabold uppercase tracking-[0.08em] text-[#0052cc] mb-2.5 shadow-2xs">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#06b6d4] animate-pulse" />
+          ĐIỀU PHỐI PHỎNG VẤN
+        </span>
+        <h1 className="text-2xl font-extrabold tracking-[-0.025em] sm:text-3xl text-[#0b1f3a]">
           Lịch phỏng vấn của tôi
         </h1>
-        <p className="mt-1 text-xs font-medium sm:text-sm text-slate-500">
+        <p className="mt-1 text-xs font-medium sm:text-sm text-[#3b526b]">
           Theo dõi và tham gia các buổi phỏng vấn tuyển dụng đã được lên lịch
         </p>
       </div>
@@ -85,14 +89,14 @@ export function CandidateInterviewsView() {
           </div>
 
           {/* Search Input */}
-          <div className="relative w-full sm:w-auto sm:min-w-[240px]">
-            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" size={15} />
+          <div className="relative w-full sm:w-auto sm:min-w-[260px]">
+            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#5b728a]" size={15} />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Tìm kiếm vị trí..."
-              className="w-full pl-9 pr-4 py-2 bg-white border border-slate-200 rounded-2xl text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all"
+              className="w-full pl-9 pr-4 py-2.5 bg-white border border-[#c7dcf0] rounded-2xl text-xs font-medium text-[#0b1f3a] placeholder-[#5b728a] focus:outline-none focus:ring-4 focus:ring-cyan-500/12 focus:border-[#0284c7] transition-all"
             />
           </div>
         </div>
@@ -102,10 +106,10 @@ export function CandidateInterviewsView() {
           <button
             type="button"
             onClick={() => setStatusFilter('ALL')}
-            className={`w-full sm:w-auto px-1 sm:px-3.5 py-2 sm:py-1.5 rounded-xl text-[11px] sm:text-xs font-bold transition-all cursor-pointer text-center flex items-center justify-center ${
+            className={`w-full sm:w-auto px-1 sm:px-4 py-2 rounded-xl text-[11px] sm:text-xs font-extrabold transition-all cursor-pointer text-center flex items-center justify-center ${
               statusFilter === 'ALL'
-                ? 'bg-slate-900 text-white shadow-2xs'
-                : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50'
+                ? 'tc-btn-primary text-white'
+                : 'bg-white border border-[#dce8f5] text-[#3b526b] hover:bg-[#f5f9fe]'
             }`}
           >
             Tất cả
@@ -113,10 +117,10 @@ export function CandidateInterviewsView() {
           <button
             type="button"
             onClick={() => setStatusFilter('SCHEDULED')}
-            className={`w-full sm:w-auto px-1 sm:px-3.5 py-2 sm:py-1.5 rounded-xl text-[11px] sm:text-xs font-bold transition-all cursor-pointer text-center flex items-center justify-center ${
+            className={`w-full sm:w-auto px-1 sm:px-4 py-2 rounded-xl text-[11px] sm:text-xs font-extrabold transition-all cursor-pointer text-center flex items-center justify-center ${
               statusFilter === 'SCHEDULED'
-                ? 'bg-indigo-600 text-white shadow-2xs'
-                : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50'
+                ? 'bg-[#0284c7] text-white shadow-xs'
+                : 'bg-white border border-[#dce8f5] text-[#3b526b] hover:bg-[#f5f9fe]'
             }`}
           >
             Đã lên lịch
@@ -124,10 +128,10 @@ export function CandidateInterviewsView() {
           <button
             type="button"
             onClick={() => setStatusFilter('COMPLETED')}
-            className={`w-full sm:w-auto px-1 sm:px-3.5 py-2 sm:py-1.5 rounded-xl text-[11px] sm:text-xs font-bold transition-all cursor-pointer text-center flex items-center justify-center ${
+            className={`w-full sm:w-auto px-1 sm:px-4 py-2 rounded-xl text-[11px] sm:text-xs font-extrabold transition-all cursor-pointer text-center flex items-center justify-center ${
               statusFilter === 'COMPLETED'
-                ? 'bg-emerald-600 text-white shadow-2xs'
-                : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50'
+                ? 'bg-emerald-600 text-white shadow-xs'
+                : 'bg-white border border-[#dce8f5] text-[#3b526b] hover:bg-[#f5f9fe]'
             }`}
           >
             Hoàn thành
@@ -135,10 +139,10 @@ export function CandidateInterviewsView() {
           <button
             type="button"
             onClick={() => setStatusFilter('CANCELLED')}
-            className={`w-full sm:w-auto px-1 sm:px-3.5 py-2 sm:py-1.5 rounded-xl text-[11px] sm:text-xs font-bold transition-all cursor-pointer text-center flex items-center justify-center ${
+            className={`w-full sm:w-auto px-1 sm:px-4 py-2 rounded-xl text-[11px] sm:text-xs font-extrabold transition-all cursor-pointer text-center flex items-center justify-center ${
               statusFilter === 'CANCELLED'
-                ? 'bg-rose-600 text-white shadow-2xs'
-                : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-50'
+                ? 'bg-rose-600 text-white shadow-xs'
+                : 'bg-white border border-[#dce8f5] text-[#3b526b] hover:bg-[#f5f9fe]'
             }`}
           >
             Đã hủy
@@ -148,16 +152,16 @@ export function CandidateInterviewsView() {
 
       {/* Main Interviews List */}
       {isLoading ? (
-        <div className="flex flex-col items-center justify-center py-20 bg-white border shadow-xs text-slate-400 rounded-3xl border-slate-200/80">
-          <Loader2 size={32} className="mb-3 text-indigo-600 animate-spin" />
-          <p className="text-xs font-semibold">Đang tải lịch phỏng vấn...</p>
+        <div className="flex flex-col items-center justify-center py-20 bg-white border border-[#dce8f5] shadow-2xs text-[#5b728a] rounded-[26px]">
+          <Loader2 size={32} className="mb-3 text-[#0284c7] animate-spin" />
+          <p className="text-xs font-bold">Đang tải lịch phỏng vấn...</p>
         </div>
       ) : filteredInterviews.length === 0 ? (
-        <div className="flex flex-col items-center justify-center p-8 py-16 space-y-3 text-center bg-white border shadow-xs rounded-3xl border-slate-200/80">
-          <div className="flex items-center justify-center mb-1 w-14 h-14 rounded-3xl bg-slate-100 text-slate-400">
+        <div className="flex flex-col items-center justify-center p-8 py-16 space-y-3 text-center bg-white border border-[#dce8f5] shadow-2xs rounded-[26px]">
+          <div className="flex items-center justify-center mb-1 w-14 h-14 rounded-2xl bg-[#eff8ff] border border-[#c7e2fb] text-[#0052cc]">
             <Inbox size={28} />
           </div>
-          <h3 className="text-base font-bold text-slate-800">Không tìm thấy lịch phỏng vấn nào</h3>
+          <h3 className="text-base font-extrabold text-[#0b1f3a]">Không tìm thấy lịch phỏng vấn nào</h3>
           <p className="max-w-sm text-xs text-slate-500">
             {statusFilter !== 'ALL'
               ? 'Không có lịch phỏng vấn ở trạng thái này.'

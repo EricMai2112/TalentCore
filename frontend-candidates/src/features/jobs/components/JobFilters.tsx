@@ -30,7 +30,7 @@ export default function JobFilters({
     Boolean(filters.minSalary);
 
   return (
-    <div className="bg-white border border-slate-200/90 rounded-3xl p-6 shadow-md space-y-5">
+    <div className="tc-card rounded-3xl p-5 sm:p-6 space-y-5">
       {/* Top Search Bar */}
       <div className="relative">
         <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" size={20} />
@@ -39,13 +39,14 @@ export default function JobFilters({
           value={filters.keyword}
           onChange={(e) => onChange({ ...filters, keyword: e.target.value })}
           placeholder="Tìm kiếm vị trí công việc, kỹ năng yêu cầu, từ khóa..."
-          className="w-full pl-12 pr-4 py-3.5 bg-slate-50 border border-slate-200 rounded-2xl text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 focus:bg-white transition-all font-medium"
+          className="w-full pl-12 pr-10 py-3.5 bg-white border border-[#c7dcf0] rounded-2xl text-sm text-[#0b1f3a] placeholder-[#5b728a] focus:outline-none focus:ring-4 focus:ring-cyan-500/12 focus:border-[#0284c7] transition-all font-medium"
         />
         {filters.keyword && (
           <button
             type="button"
+            aria-label="Xóa từ khóa tìm kiếm"
             onClick={() => onChange({ ...filters, keyword: "" })}
-            className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700"
+            className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 cursor-pointer"
           >
             <X size={16} />
           </button>
@@ -63,7 +64,7 @@ export default function JobFilters({
           <select
             value={filters.employmentType}
             onChange={(e) => onChange({ ...filters, employmentType: e.target.value })}
-            className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 focus:bg-white font-medium"
+            className="w-full px-3.5 py-2.5 bg-white border border-[#c7dcf0] rounded-xl text-xs text-[#0b1f3a] focus:outline-none focus:ring-4 focus:ring-cyan-500/12 focus:border-[#0284c7] font-semibold"
           >
             <option value="">Tất cả hình thức</option>
             <option value={EmploymentType.FULL_TIME}>Full-time (Toàn thời gian)</option>
@@ -86,7 +87,7 @@ export default function JobFilters({
             value={filters.location}
             onChange={(e) => onChange({ ...filters, location: e.target.value })}
             placeholder="VD: Hồ Chí Minh, Hà Nội"
-            className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 focus:bg-white font-medium"
+            className="w-full px-3.5 py-2.5 bg-white border border-[#c7dcf0] rounded-xl text-xs text-[#0b1f3a] placeholder-[#5b728a] focus:outline-none focus:ring-4 focus:ring-cyan-500/12 focus:border-[#0284c7] font-semibold"
           />
         </div>
 
@@ -101,7 +102,7 @@ export default function JobFilters({
             value={filters.minSalary}
             onChange={(e) => onChange({ ...filters, minSalary: e.target.value })}
             placeholder="VD: 10000000"
-            className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 focus:bg-white font-medium"
+            className="w-full px-3.5 py-2.5 bg-white border border-[#c7dcf0] rounded-xl text-xs text-[#0b1f3a] placeholder-[#5b728a] focus:outline-none focus:ring-4 focus:ring-cyan-500/12 focus:border-[#0284c7] font-semibold"
           />
         </div>
 
@@ -111,7 +112,7 @@ export default function JobFilters({
             type="button"
             onClick={handleReset}
             disabled={!hasActiveFilters}
-            className="w-full flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 transition-all disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+            className="w-full flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-[#c7e2fb] bg-[#eff8ff] hover:bg-[#dff2fe] text-xs font-extrabold text-[#0052cc] transition-all disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
           >
             <RotateCcw size={14} />
             Đặt lại lọc

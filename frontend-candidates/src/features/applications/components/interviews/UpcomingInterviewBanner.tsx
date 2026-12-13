@@ -82,10 +82,10 @@ export function UpcomingInterviewBanner({
 
   return (
     <>
-      <div className="relative overflow-hidden bg-gradient-to-r from-indigo-900 via-indigo-850 to-slate-900 rounded-3xl text-white p-6 sm:p-8 shadow-xl shadow-indigo-950/20 border border-indigo-700/30">
-        {/* Background Accent Glow */}
-        <div className="absolute top-0 right-0 -mt-12 -mr-12 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-0 left-1/3 -mb-12 w-64 h-64 bg-cyan-500/10 rounded-full blur-2xl pointer-events-none" />
+      <div className="relative overflow-hidden tc-brand-gradient rounded-[26px] text-white p-6 sm:p-8 shadow-[0_20px_48px_-12px_rgba(2,132,199,0.32)]">
+        {/* Background Accent Rings */}
+        <div className="pointer-events-none absolute -right-14 -top-16 w-64 h-64 rounded-full border-[28px] border-white/10" />
+        <div className="pointer-events-none absolute bottom-0 left-1/3 -mb-12 w-64 h-64 bg-white/10 rounded-full blur-2xl" />
 
         <div className="relative z-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
           {/* Left Column Info */}
@@ -160,7 +160,7 @@ export function UpcomingInterviewBanner({
                 href={interview.meetingLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-gradient-to-r from-indigo-500 to-indigo-600 hover:from-indigo-600 hover:to-indigo-700 text-white font-bold text-xs sm:text-sm shadow-lg shadow-indigo-600/30 transition-all transform hover:-translate-y-0.5"
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-white text-[#0052cc] hover:bg-blue-50 font-extrabold text-xs sm:text-sm shadow-lg transition-all transform hover:-translate-y-0.5"
               >
                 <Video size={16} />
                 <span>Vào phòng phỏng vấn</span>

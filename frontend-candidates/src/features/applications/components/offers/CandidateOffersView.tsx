@@ -105,16 +105,20 @@ export function CandidateOffersView() {
     <div className="space-y-6">
       {/* Page Header */}
       <div>
-        <h1 className="text-2xl font-bold tracking-tight sm:text-3xl text-slate-900">
+        <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#c7e2fb] text-[11px] font-extrabold uppercase tracking-[0.08em] text-[#0052cc] mb-2.5 shadow-2xs">
+          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+          THƯ MỜI NHẬN VIỆC CHÍNH THỨC
+        </span>
+        <h1 className="text-2xl font-extrabold tracking-[-0.025em] sm:text-3xl text-[#0b1f3a]">
           Offer của tôi
         </h1>
-        <p className="mt-1 text-xs font-medium sm:text-sm text-slate-500">
-          Xem chi tiết và tiếp nhận các thư mời nhận việc từ nhà tuyển dụng
+        <p className="mt-1 text-xs font-medium sm:text-sm text-[#3b526b]">
+          Xem chi tiết và phản hồi trực tuyến các thư mời nhận việc từ TalentCore
         </p>
       </div>
 
       {offers.length === 0 ? (
-        <div className="flex flex-col items-center justify-center p-8 py-20 space-y-3 text-center bg-white border shadow-xs rounded-3xl border-slate-200/80">
+        <div className="flex flex-col items-center justify-center p-8 py-20 space-y-3 text-center bg-white border border-[#dce8f5] shadow-2xs rounded-[26px]">
           <div className="flex items-center justify-center mb-1 w-14 h-14 rounded-3xl bg-emerald-50 text-emerald-600">
             <FileText size={28} />
           </div>
@@ -133,7 +137,7 @@ export function CandidateOffersView() {
             return (
               <div
                 key={offer._id}
-                className="bg-white rounded-3xl border border-slate-200/80 p-5 sm:p-6 shadow-xs hover:shadow-md transition-all flex flex-col justify-between group"
+                className="bg-white rounded-[26px] border border-[#dce8f5] p-5 sm:p-6 shadow-[0_14px_36px_rgba(11,31,58,0.06)] hover:border-[#93c5fd] hover:-translate-y-0.5 transition-all flex flex-col justify-between group"
               >
                 <div>
                   {/* Card Header */}
@@ -199,10 +203,10 @@ export function CandidateOffersView() {
                       <button
                         type="button"
                         onClick={() => handleOpenOffer(offer)}
-                        className={`w-full sm:w-auto justify-center px-4 py-2 rounded-2xl font-bold text-xs transition-colors flex items-center gap-1.5 shadow-xs cursor-pointer ${
+                        className={`w-full sm:w-auto justify-center px-5 py-2.5 rounded-2xl font-extrabold text-xs transition-all flex items-center gap-1.5 cursor-pointer ${
                           canCardRespond
-                            ? 'bg-slate-900 hover:bg-blue-600 text-white'
-                            : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
+                            ? 'tc-btn-primary text-white'
+                            : 'bg-[#eff8ff] hover:bg-[#dff2fe] border border-[#c7e2fb] text-[#0052cc]'
                         }`}
                       >
                         <span>{canCardRespond ? 'Xem Thư mời & Phản hồi' : 'Xem Thư mời'}</span>

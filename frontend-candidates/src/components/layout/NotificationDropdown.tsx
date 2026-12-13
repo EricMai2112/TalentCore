@@ -11,8 +11,6 @@ import {
   Info,
   ChevronRight,
   FileText,
-  UserCheck,
-  Clock,
   Sparkles,
 } from 'lucide-react';
 import { useNotification } from '@/src/providers/NotificationProvider';
@@ -26,7 +24,7 @@ interface NotificationDropdownProps {
   isScrolled?: boolean;
 }
 
-export default function NotificationDropdown({ isScrolled }: NotificationDropdownProps) {
+export default function NotificationDropdown({ isScrolled: _isScrolled }: NotificationDropdownProps) {
   const router = useRouter();
   const { notifications, unreadCount, markAsRead, markAllAsRead, isLoading } =
     useNotification();
@@ -71,15 +69,15 @@ export default function NotificationDropdown({ isScrolled }: NotificationDropdow
   const getCategoryIcon = (category: NotificationCategory, type: NotificationType) => {
     if (type === NotificationType.RE_ENGAGEMENT_INVITE) {
       return (
-        <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-purple-600 to-indigo-600 text-white flex items-center justify-center shrink-0 shadow-md shadow-purple-500/25 ring-1 ring-purple-300">
-          <Sparkles size={16} />
+        <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-violet-600 to-indigo-600 text-white flex items-center justify-center shrink-0 shadow-sm shadow-violet-500/20">
+          <Sparkles size={15} />
         </div>
       );
     }
     if (type === NotificationType.CANDIDATE_HIRED) {
       return (
-        <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-emerald-500 to-green-600 text-white flex items-center justify-center shrink-0 shadow-md shadow-emerald-500/25 ring-1 ring-emerald-300">
-          <Sparkles size={16} />
+        <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-emerald-500 to-green-600 text-white flex items-center justify-center shrink-0 shadow-sm shadow-emerald-500/20">
+          <Sparkles size={15} />
         </div>
       );
     }
@@ -91,8 +89,8 @@ export default function NotificationDropdown({ isScrolled }: NotificationDropdow
       type === NotificationType.INTERVIEW_CANCEL_APPROVED
     ) {
       return (
-        <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-purple-600 to-indigo-500 text-white flex items-center justify-center shrink-0 shadow-md shadow-purple-500/20">
-          <Calendar size={16} />
+        <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-violet-600 to-indigo-500 text-white flex items-center justify-center shrink-0 shadow-sm shadow-violet-500/20">
+          <Calendar size={15} />
         </div>
       );
     }
@@ -103,28 +101,28 @@ export default function NotificationDropdown({ isScrolled }: NotificationDropdow
       type === NotificationType.OFFER_DECLINED
     ) {
       return (
-        <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-rose-500 to-amber-500 text-white flex items-center justify-center shrink-0 shadow-md shadow-rose-500/20">
-          <Gift size={16} />
+        <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-amber-500 to-rose-500 text-white flex items-center justify-center shrink-0 shadow-sm shadow-amber-500/20">
+          <Gift size={15} />
         </div>
       );
     }
     if (type === NotificationType.STAGE_CHANGED) {
       return (
-        <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-blue-600 to-teal-500 text-white flex items-center justify-center shrink-0 shadow-md shadow-blue-500/20">
-          <Sparkles size={16} />
+        <div className="w-8 h-8 rounded-xl tc-brand-gradient text-white flex items-center justify-center shrink-0 shadow-sm shadow-blue-500/20">
+          <Sparkles size={15} />
         </div>
       );
     }
     if (category === NotificationCategory.CANDIDATE || type === NotificationType.CANDIDATE_REJECTED) {
       return (
-        <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-500 text-white flex items-center justify-center shrink-0 shadow-md shadow-emerald-500/20">
-          <FileText size={16} />
+        <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-500 text-white flex items-center justify-center shrink-0 shadow-sm shadow-emerald-500/20">
+          <FileText size={15} />
         </div>
       );
     }
     return (
-      <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-slate-700 to-slate-600 text-white flex items-center justify-center shrink-0 shadow-sm">
-        <Info size={16} />
+      <div className="w-8 h-8 rounded-xl bg-slate-700 text-white flex items-center justify-center shrink-0 shadow-xs">
+        <Info size={15} />
       </div>
     );
   };
@@ -153,15 +151,17 @@ export default function NotificationDropdown({ isScrolled }: NotificationDropdow
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className={`relative rounded-full transition-all duration-200 cursor-pointer flex items-center justify-center w-9 h-9 bg-slate-900 border border-slate-800 hover:border-slate-700 text-slate-300 hover:text-white ${
-          isOpen ? 'ring-2 ring-blue-500/50 border-blue-500 text-blue-400' : ''
+        aria-label="Thông báo"
+        aria-expanded={isOpen}
+        className={`relative rounded-full transition-all duration-200 cursor-pointer flex items-center justify-center w-10 h-10 bg-[#f5f9fe] border border-[#dce8f5] hover:border-[#93c5fd] hover:bg-white text-[#1e3a5f] hover:text-[#0052cc] shadow-2xs ${
+          isOpen ? 'ring-2 ring-cyan-500/25 border-[#0284c7] text-[#0052cc] bg-white' : ''
         }`}
         title="Thông báo"
       >
-        <Bell size={17} />
+        <Bell size={18} />
         {unreadCount > 0 && (
           <>
-            <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 flex items-center justify-center rounded-full bg-rose-500 text-white text-[10px] font-black shadow-md shadow-rose-500/30 leading-none">
+            <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 flex items-center justify-center rounded-full bg-rose-500 text-white text-[10px] font-extrabold shadow-md shadow-rose-500/30 leading-none">
               {unreadCount > 99 ? '99+' : unreadCount}
             </span>
             <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] rounded-full bg-rose-400 animate-ping opacity-75" />
@@ -169,15 +169,15 @@ export default function NotificationDropdown({ isScrolled }: NotificationDropdow
         )}
       </button>
 
-      {/* Popover Dropdown */}
+      {/* Popover Dropdown - Fixed centered on Mobile (<640px), Anchored right on Desktop */}
       {isOpen && (
-        <div className="absolute right-0 mt-2 w-96 max-w-[calc(100vw-24px)] bg-slate-900/95 backdrop-blur-2xl border border-slate-800 rounded-2xl shadow-2xl shadow-black/60 overflow-hidden z-50 animate-in fade-in zoom-in-95 duration-150 flex flex-col">
+        <div className="fixed inset-x-3 top-[68px] sm:absolute sm:inset-auto sm:right-0 sm:mt-2.5 sm:w-96 bg-white border border-[#dce8f5] rounded-2xl shadow-[0_24px_60px_rgba(11,31,58,0.16)] overflow-hidden z-50 flex flex-col">
           {/* Header */}
-          <div className="px-4 py-3 border-b border-slate-800 bg-slate-900/80 flex items-center justify-between">
+          <div className="px-4 py-3.5 border-b border-[#eef4fb] bg-[#f8fbff] flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <h3 className="text-sm font-bold text-white">Thông báo của bạn</h3>
+              <h3 className="text-sm font-extrabold text-[#0b1f3a]">Thông báo của bạn</h3>
               {unreadCount > 0 && (
-                <span className="px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-400 text-[11px] font-bold border border-rose-500/30">
+                <span className="px-2 py-0.5 rounded-full bg-rose-50 text-rose-600 text-[11px] font-bold border border-rose-200">
                   {unreadCount} mới
                 </span>
               )}
@@ -186,7 +186,7 @@ export default function NotificationDropdown({ isScrolled }: NotificationDropdow
               <button
                 type="button"
                 onClick={() => markAllAsRead()}
-                className="flex items-center gap-1 text-[11px] font-semibold text-blue-400 hover:text-blue-300 transition-colors cursor-pointer"
+                className="flex items-center gap-1 text-[11px] font-bold text-[#0052cc] hover:text-blue-700 transition-colors cursor-pointer"
               >
                 <CheckCheck size={13} />
                 <span>Đọc tất cả</span>
@@ -195,14 +195,14 @@ export default function NotificationDropdown({ isScrolled }: NotificationDropdow
           </div>
 
           {/* Filter Tabs */}
-          <div className="flex border-b border-slate-800 bg-slate-950/40 px-3 pt-2 gap-2 text-xs">
+          <div className="flex border-b border-slate-100 bg-white px-3 pt-2 gap-2 text-xs">
             <button
               type="button"
               onClick={() => setActiveTab('all')}
               className={`pb-2 px-2.5 font-bold transition-colors cursor-pointer border-b-2 -mb-px ${
                 activeTab === 'all'
-                  ? 'border-blue-500 text-blue-400'
-                  : 'border-transparent text-slate-400 hover:text-slate-200'
+                  ? 'border-[#0052cc] text-[#0052cc]'
+                  : 'border-transparent text-slate-500 hover:text-slate-800'
               }`}
             >
               Tất cả ({safeNotifications.length})
@@ -212,8 +212,8 @@ export default function NotificationDropdown({ isScrolled }: NotificationDropdow
               onClick={() => setActiveTab('unread')}
               className={`pb-2 px-2.5 font-bold transition-colors cursor-pointer border-b-2 -mb-px ${
                 activeTab === 'unread'
-                  ? 'border-blue-500 text-blue-400'
-                  : 'border-transparent text-slate-400 hover:text-slate-200'
+                  ? 'border-[#0052cc] text-[#0052cc]'
+                  : 'border-transparent text-slate-500 hover:text-slate-800'
               }`}
             >
               Chưa đọc ({unreadCount})
@@ -221,22 +221,22 @@ export default function NotificationDropdown({ isScrolled }: NotificationDropdow
           </div>
 
           {/* Notifications List */}
-          <div className="max-h-[380px] overflow-y-auto divide-y divide-slate-800/80 [scrollbar-width:thin]">
+          <div className="max-h-[380px] overflow-y-auto divide-y divide-slate-100">
             {isLoading && safeNotifications.length === 0 ? (
-              <div className="p-8 text-center text-xs text-slate-400">
+              <div className="p-8 text-center text-xs text-slate-500">
                 Đang tải thông báo...
               </div>
             ) : filteredNotifications.length === 0 ? (
               <div className="p-8 text-center flex flex-col items-center justify-center">
-                <div className="w-12 h-12 rounded-2xl bg-slate-800/80 text-blue-400 flex items-center justify-center mb-2 border border-slate-700">
-                  <Bell size={22} className="opacity-70" />
+                <div className="w-12 h-12 rounded-2xl bg-blue-50 text-[#0052cc] flex items-center justify-center mb-2.5 border border-blue-100">
+                  <Bell size={20} className="opacity-80" />
                 </div>
-                <p className="text-xs font-bold text-slate-200">
+                <p className="text-xs font-bold text-slate-800">
                   {activeTab === 'unread'
                     ? 'Bạn đã đọc hết mọi thông báo!'
                     : 'Chưa có thông báo nào'}
                 </p>
-                <p className="text-[11px] text-slate-400 mt-0.5">
+                <p className="text-[11px] text-slate-500 mt-1 max-w-[240px]">
                   Các thông báo lịch phỏng vấn và trạng thái hồ sơ sẽ hiển thị tại đây.
                 </p>
               </div>
@@ -247,19 +247,17 @@ export default function NotificationDropdown({ isScrolled }: NotificationDropdow
                   onClick={() => handleItemClick(notif)}
                   className={`p-3.5 flex items-start gap-3 transition-all cursor-pointer group relative ${
                     !notif.isRead
-                      ? 'bg-gradient-to-r from-blue-950/60 via-indigo-950/30 to-slate-900 border-l-[3px] border-l-blue-500 hover:bg-blue-900/30'
-                      : 'bg-transparent hover:bg-slate-800/50 opacity-70 hover:opacity-100'
+                      ? 'bg-blue-50/50 border-l-[3px] border-l-[#0052cc] hover:bg-blue-50/80'
+                      : 'bg-white hover:bg-slate-50'
                   }`}
                 >
-                  {/* Category icon */}
                   {getCategoryIcon(notif.category, notif.type)}
 
-                  {/* Body */}
                   <div className="flex-1 min-w-0 pr-1">
                     <div className="flex items-center justify-between gap-1 mb-0.5">
                       <span
                         className={`text-[10px] font-bold uppercase tracking-wider ${
-                          !notif.isRead ? 'text-blue-400' : 'text-slate-400'
+                          !notif.isRead ? 'text-[#0052cc]' : 'text-slate-400'
                         }`}
                       >
                         {notif.category === NotificationCategory.INTERVIEW
@@ -275,8 +273,8 @@ export default function NotificationDropdown({ isScrolled }: NotificationDropdow
                     <h4
                       className={`text-xs leading-snug line-clamp-1 ${
                         !notif.isRead
-                          ? 'font-bold text-white'
-                          : 'font-medium text-slate-300'
+                          ? 'font-bold text-slate-900'
+                          : 'font-semibold text-slate-700'
                       }`}
                     >
                       {notif.title}
@@ -284,17 +282,16 @@ export default function NotificationDropdown({ isScrolled }: NotificationDropdow
                     <p
                       className={`text-[11px] mt-1 line-clamp-2 leading-relaxed ${
                         !notif.isRead
-                          ? 'text-slate-200 font-medium'
-                          : 'text-slate-400 font-normal'
+                          ? 'text-slate-600 font-medium'
+                          : 'text-slate-500 font-normal'
                       }`}
                     >
                       {notif.message}
                     </p>
                   </div>
 
-                  {/* Unread indicator */}
                   {!notif.isRead && (
-                    <div className="w-2.5 h-2.5 rounded-full bg-blue-500 ring-4 ring-blue-500/30 animate-pulse mt-1 shrink-0" />
+                    <div className="w-2 h-2 rounded-full bg-[#0052cc] ring-4 ring-blue-500/20 mt-1.5 shrink-0" />
                   )}
                 </div>
               ))
@@ -302,11 +299,11 @@ export default function NotificationDropdown({ isScrolled }: NotificationDropdow
           </div>
 
           {/* Footer */}
-          <div className="p-2.5 border-t border-slate-800 bg-slate-950/60 text-center">
+          <div className="p-2.5 border-t border-slate-100 bg-slate-50/70 text-center">
             <Link
               href="/notifications"
               onClick={() => setIsOpen(false)}
-              className="inline-flex items-center justify-center gap-1.5 w-full py-1.5 px-3 rounded-xl text-xs font-semibold text-blue-400 hover:text-white hover:bg-slate-800 transition-colors"
+              className="inline-flex items-center justify-center gap-1.5 w-full py-2 px-3 rounded-xl text-xs font-bold text-[#0052cc] hover:bg-blue-50 transition-colors"
             >
               <span>Xem tất cả thông báo</span>
               <ChevronRight size={14} />

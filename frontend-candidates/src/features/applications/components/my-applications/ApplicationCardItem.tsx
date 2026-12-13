@@ -153,30 +153,30 @@ export function ApplicationCardItem({ app }: ApplicationCardItemProps) {
   }, [activeIdx])
 
   return (
-    <div className="p-4 sm:p-6 space-y-5 sm:space-y-6 transition-all bg-white border shadow-xs border-slate-200/90 rounded-3xl hover:border-indigo-200">
+    <div className="p-5 sm:p-6 space-y-5 sm:space-y-6 transition-all bg-white border border-[#dce8f5] shadow-[0_14px_36px_rgba(11,31,58,0.06)] rounded-[26px] hover:border-[#93c5fd]">
       {/* Card Header */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-        <div className="flex items-start gap-3 flex-1 min-w-0">
-          <div className="flex items-center justify-center w-11 h-11 sm:w-12 sm:h-12 text-indigo-600 rounded-2xl bg-indigo-50 shrink-0 shadow-2xs">
+        <div className="flex items-start gap-3.5 flex-1 min-w-0">
+          <div className="flex items-center justify-center w-11 h-11 sm:w-12 sm:h-12 text-[#0052cc] rounded-2xl bg-[#eff8ff] border border-[#c7e2fb] shrink-0">
             <Briefcase size={20} className="sm:w-[22px] sm:h-[22px]" />
           </div>
           <div className="space-y-1 min-w-0 flex-1">
-            <h3 className="text-base font-bold leading-tight sm:text-lg text-slate-900 break-words">
+            <h3 className="text-base font-extrabold leading-tight sm:text-lg text-[#0b1f3a] break-words">
               {job?.title || 'Senior Frontend Developer'}
             </h3>
-            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-medium text-slate-500">
+            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-medium text-[#5b728a]">
               <span className="flex items-center gap-1 shrink-0">
-                <Building2 size={13} className="text-slate-400" />
+                <Building2 size={13} className="text-[#0284c7]" />
                 {deptName}
               </span>
               <span>•</span>
               <span className="flex items-center gap-1 shrink-0">
-                <MapPin size={13} className="text-slate-400" />
+                <MapPin size={13} className="text-[#0284c7]" />
                 {location}
               </span>
               <span>•</span>
-              <span className="flex items-center gap-1 font-semibold text-slate-700 shrink-0">
-                <Banknote size={13} className="text-slate-400" />
+              <span className="flex items-center gap-1 font-bold text-emerald-700 shrink-0">
+                <Banknote size={13} className="text-emerald-600" />
                 {salary}
               </span>
             </div>
@@ -193,26 +193,22 @@ export function ApplicationCardItem({ app }: ApplicationCardItemProps) {
       </div>
 
       {/* Dynamic Pipeline Stepper Progress Bar */}
-      <div className="py-4 px-3 sm:px-6 bg-slate-50/70 border border-slate-100 rounded-2xl">
+      <div className="py-4 px-3 sm:px-6 bg-[#f5f9fe] border border-[#e3eef9] rounded-2xl">
         {/* Stepper Header Status Banner */}
-        <div className="flex items-center gap-2 pb-3 mb-3 border-b border-slate-200/60 text-xs">
-          <span className="font-bold text-slate-700 flex items-center gap-1.5">
-            <span className="w-2 h-2 rounded-full bg-blue-600" />
+        <div className="flex items-center gap-2 pb-3 mb-3 border-b border-[#dce8f5] text-xs">
+          <span className="font-extrabold text-[#1e3a5f] flex items-center gap-1.5">
+            <span className="w-2 h-2 rounded-full bg-[#06b6d4]" />
             Tiến trình tuyển dụng
           </span>
         </div>
 
         {/* Stepper Nodes Container */}
         <div className="relative">
-          {/* Scroll fade hint indicators for mobile */}
-          <div className="absolute right-0 top-0 bottom-0 w-6 bg-gradient-to-l from-slate-50 to-transparent pointer-events-none sm:hidden z-20" />
-          <div className="absolute left-0 top-0 bottom-0 w-6 bg-gradient-to-r from-slate-50 to-transparent pointer-events-none sm:hidden z-20" />
-
           <div
             ref={scrollContainerRef}
             className="overflow-x-auto pb-1.5 scroll-smooth no-scrollbar"
           >
-            <div className="flex items-start min-w-[520px] sm:min-w-0 w-full px-1">
+            <div className="flex items-start min-w-[560px] sm:min-w-0 w-full px-1">
               {sortedStages.map((stage, idx) => {
                 const isLast = idx === sortedStages.length - 1
                 const isCurrent = idx === activeIdx
@@ -228,7 +224,6 @@ export function ApplicationCardItem({ app }: ApplicationCardItemProps) {
                   stageState = 'upcoming'
                 }
 
-                // Connection line state to next stage
                 const nextLineActive = !isRejected && (idx < activeIdx || isHired)
                 const nextLineRejected = isRejected && idx === activeIdx - 1
                 const localizedName = getLocalizedStageName(stage.name)
@@ -238,15 +233,15 @@ export function ApplicationCardItem({ app }: ApplicationCardItemProps) {
                     {/* Stage Node */}
                     <div
                       ref={isCurrent ? activeNodeRef : undefined}
-                      className="flex flex-col items-center text-center z-10 shrink-0 w-22 sm:w-auto sm:flex-1"
+                      className="flex flex-col items-center text-center z-10 shrink-0 w-24 sm:w-auto sm:flex-1"
                     >
                       {stageState === 'completed' && (
-                        <div className="w-8 h-8 rounded-full bg-blue-600 text-white flex items-center justify-center shadow-xs mb-2">
+                        <div className="w-8 h-8 rounded-full tc-brand-gradient text-white flex items-center justify-center shadow-xs mb-2">
                           <Check size={16} className="stroke-[3]" />
                         </div>
                       )}
                       {stageState === 'current' && (
-                        <div className="w-8 h-8 rounded-full bg-blue-600 text-white ring-4 ring-blue-100 flex items-center justify-center shadow-xs mb-2">
+                        <div className="w-8 h-8 rounded-full bg-[#0052cc] text-white ring-4 ring-[#bae6fd] flex items-center justify-center shadow-xs mb-2">
                           <Clock size={15} className="stroke-[2.5]" />
                         </div>
                       )}
@@ -256,29 +251,28 @@ export function ApplicationCardItem({ app }: ApplicationCardItemProps) {
                         </div>
                       )}
                       {stageState === 'upcoming' && (
-                        <div className="w-8 h-8 rounded-full bg-slate-100 text-slate-400 border border-slate-200 flex items-center justify-center mb-2">
+                        <div className="w-8 h-8 rounded-full bg-white text-[#5b728a] border border-[#dce8f5] flex items-center justify-center mb-2">
                           <span className="text-xs font-bold">{idx + 1}</span>
                         </div>
                       )}
 
                       <span
-                        className={`text-[11px] sm:text-xs truncate max-w-[85px] sm:max-w-[95px] px-1 ${
+                        className={`text-[11px] sm:text-xs leading-snug max-w-[100px] sm:max-w-[128px] line-clamp-2 px-1 ${
                           stageState === 'completed'
-                            ? 'font-bold text-slate-800'
+                            ? 'font-bold text-[#1e3a5f]'
                             : stageState === 'current'
-                            ? 'font-extrabold text-blue-700'
+                            ? 'font-extrabold text-[#0052cc]'
                             : stageState === 'rejected'
                             ? 'font-extrabold text-rose-600'
-                            : 'font-medium text-slate-400'
+                            : 'font-medium text-[#5b728a]'
                         }`}
                         title={localizedName}
                       >
                         {localizedName}
                       </span>
 
-                      {/* Subtitle / Date */}
                       {stageState === 'completed' && (
-                        <span className="text-[10px] sm:text-[11px] font-medium text-slate-400 mt-1">
+                        <span className="text-[10px] sm:text-[11px] font-medium text-[#5b728a] mt-1">
                           {step1Date}
                         </span>
                       )}
@@ -291,13 +285,13 @@ export function ApplicationCardItem({ app }: ApplicationCardItemProps) {
 
                     {/* Connecting Line */}
                     {!isLast && (
-                      <div className="flex-1 relative top-4 min-w-[16px] sm:min-w-[24px]">
+                      <div className="flex-1 relative top-4 min-w-[16px] sm:min-w-[20px]">
                         {nextLineRejected ? (
                           <div className="w-full border-b-2 border-dashed border-rose-400 h-0" />
                         ) : (
                           <div
                             className={`h-0.5 ${
-                              nextLineActive ? 'bg-blue-600' : 'bg-slate-200'
+                              nextLineActive ? 'bg-[#0284c7]' : 'bg-[#dce8f5]'
                             }`}
                           />
                         )}
@@ -312,10 +306,10 @@ export function ApplicationCardItem({ app }: ApplicationCardItemProps) {
       </div>
 
       {/* Card Footer */}
-      <div className="flex flex-wrap items-center justify-between gap-3 pt-4 text-xs border-t border-slate-100">
-        <div className="flex items-center gap-4 font-medium text-slate-500">
+      <div className="flex flex-wrap items-center justify-between gap-3 pt-4 text-xs border-t border-[#eef4fb]">
+        <div className="flex items-center gap-4 font-medium text-[#5b728a]">
           <span>
-            Ngày ứng tuyển: <strong className="text-slate-700">{step1Date}</strong>
+            Ngày ứng tuyển: <strong className="text-[#0b1f3a]">{step1Date}</strong>
           </span>
           {isRejected && (
             <span className="text-rose-500 font-semibold">
@@ -326,9 +320,9 @@ export function ApplicationCardItem({ app }: ApplicationCardItemProps) {
 
         <Link
           href={job?._id ? `/jobs/${job._id}` : '/jobs'}
-          className="inline-flex items-center gap-1 font-bold text-indigo-600 transition-colors cursor-pointer hover:text-indigo-700 hover:underline"
+          className="inline-flex items-center gap-1 font-extrabold text-[#0052cc] transition-colors cursor-pointer hover:text-[#0284c7] hover:underline"
         >
-          <span>Xem chi tiết</span>
+          <span>Xem chi tiết vị trí</span>
           <ArrowRight size={14} />
         </Link>
       </div>

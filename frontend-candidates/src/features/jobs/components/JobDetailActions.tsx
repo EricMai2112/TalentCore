@@ -27,7 +27,7 @@ export function JobDetailHeaderActions({ job }: JobDetailHeaderActionsProps) {
         <button
           type="button"
           onClick={handleShare}
-          className="inline-flex items-center gap-1.5 px-4 py-3 rounded-2xl border border-slate-700 bg-slate-800/70 hover:bg-slate-800 text-slate-200 font-semibold text-xs transition-all cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-4 py-3 rounded-2xl border border-[#dce8f5] bg-[#f5f9fe] hover:bg-white hover:border-[#93c5fd] text-[#1e3a5f] font-bold text-xs transition-all cursor-pointer"
         >
           <Share2 size={16} />
           <span>{copied ? "Đã chép link!" : "Chia sẻ"}</span>
@@ -36,7 +36,7 @@ export function JobDetailHeaderActions({ job }: JobDetailHeaderActionsProps) {
         <button
           type="button"
           onClick={() => setIsApplyOpen(true)}
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm transition-all shadow-lg shadow-blue-600/30 active:scale-95 cursor-pointer"
+          className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl tc-brand-gradient hover:opacity-95 text-white font-bold text-sm transition-all shadow-lg shadow-blue-600/30 active:scale-95 cursor-pointer"
         >
           <Send size={16} />
           <span>Ứng tuyển ngay</span>
@@ -65,7 +65,7 @@ export function JobSidebarApplyButton({ job }: JobSidebarApplyButtonProps) {
         <button
           type="button"
           onClick={() => setIsApplyOpen(true)}
-          className="w-full flex items-center justify-center gap-2.5 py-4 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-base transition-all shadow-md shadow-blue-500/20 active:scale-95 cursor-pointer"
+          className="w-full flex items-center justify-center gap-2.5 py-4 rounded-2xl tc-brand-gradient hover:opacity-95 text-white font-extrabold text-base transition-all shadow-md shadow-blue-600/25 active:scale-95 cursor-pointer"
         >
           <Send size={18} />
           <span>Ứng tuyển ngay vị trí này</span>
