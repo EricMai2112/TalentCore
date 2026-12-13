@@ -30,7 +30,7 @@ export class CreatePipelineTemplateDto {
   name: string;
 
   @IsArray({ message: 'Stages phải là một mảng' })
-  @ArrayMinSize(1, { message: 'Pipeline template phải có ít nhất 1 stage' })
+  @ArrayMinSize(6, { message: 'Pipeline template phải có ít nhất 6 giai đoạn chuẩn' })
   @ValidateNested({ each: true })
   @Type(() => CreateStageDto)
   stages: CreateStageDto[];
@@ -60,7 +60,7 @@ export class UpdatePipelineTemplateDto {
   name?: string;
 
   @IsArray({ message: 'Stages phải là một mảng' })
-  @ArrayMinSize(1, { message: 'Pipeline template phải có ít nhất 1 stage' })
+  @ArrayMinSize(6, { message: 'Pipeline template phải có ít nhất 6 giai đoạn chuẩn' })
   @ValidateNested({ each: true })
   @Type(() => UpdateStageDto)
   @IsOptional()

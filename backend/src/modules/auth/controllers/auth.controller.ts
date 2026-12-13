@@ -5,9 +5,11 @@ import {
   ForgotPasswordDto,
   LoginDto,
   RegisterDto,
+  ResendVerificationEmailDto,
   ResetPasswordDto,
   ResetPasswordWithOtpDto,
   SendOtpDto,
+  VerifyEmailDto,
   VerifyForgotPasswordDto,
   VerifyOtpDto,
 } from '../dtos/auth.dto';
@@ -53,6 +55,20 @@ export class AuthController {
   @UsePipes(new ValidationPipe())
   async register(@Body() registerDto: RegisterDto) {
     return this.authService.register(registerDto);
+  }
+
+  @Public()
+  @Post('verify-email')
+  @UsePipes(new ValidationPipe({ whitelist: true }))
+  async verifyEmail(@Body() dto: VerifyEmailDto) {
+    return this.authService.verifyEmail(dto.token);
+  }
+
+  @Public()
+  @Post('resend-verification-email')
+  @UsePipes(new ValidationPipe({ whitelist: true }))
+  async resendVerificationEmail(@Body() dto: ResendVerificationEmailDto) {
+    return this.authService.resendVerificationEmail(dto.email);
   }
 
   @Public()

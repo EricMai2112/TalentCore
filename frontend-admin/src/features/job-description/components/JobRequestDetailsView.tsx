@@ -26,6 +26,7 @@ import {
 } from "../types/job-description.types";
 import { jobDescriptionApi } from "../services/job-description.api";
 import { useAuth } from "@/src/providers/AuthProvider";
+import { useToast } from "@/src/providers/ToastProvider";
 import { UserRole } from "@/src/features/users/types/user.types";
 import ReviewModal from "./ReviewModal";
 import DeleteConfirmModal from "./DeleteConfirmModal";
@@ -38,6 +39,7 @@ interface JobRequestDetailsViewProps {
 export default function JobRequestDetailsView({ job }: JobRequestDetailsViewProps) {
   const router = useRouter();
   const { user: currentUser } = useAuth();
+  const { showToast } = useToast();
   const isHrAdmin = currentUser?.role === UserRole.HR_ADMIN;
 
   const [currentJob, setCurrentJob] = useState<JobDescription>(job);
@@ -45,8 +47,21 @@ export default function JobRequestDetailsView({ job }: JobRequestDetailsViewProp
   const [isDeleteOpen, setIsDeleteOpen] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const deptName = typeof currentJob.departmentId === "object" ? currentJob.departmentId?.name : "Chưa rõ";
-  const postedByName = typeof currentJob.postedById === "object" ? currentJob.postedById?.name : "Tuyển dụng";
+  const deptObj =
+    currentJob.departmentId && typeof currentJob.departmentId === "object"
+      ? currentJob.departmentId
+      : null;
+  const deptName = deptObj?.name || "Chưa rõ";
+  const deptManager =
+    deptObj && typeof (deptObj as any).managerId === "object"
+      ? (deptObj as any).managerId
+      : null;
+  const postedByName =
+    (currentJob.postedById && typeof currentJob.postedById === "object"
+      ? currentJob.postedById.name
+      : null) ||
+    deptManager?.name ||
+    "Chưa xác định";
 
   const interviewersList = currentJob.interviewerIds && currentJob.interviewerIds.length > 0
     ? currentJob.interviewerIds.map((emp: any) => (typeof emp === "object" ? emp?.name : emp))
@@ -95,9 +110,17 @@ export default function JobRequestDetailsView({ job }: JobRequestDetailsViewProp
       });
       setCurrentJob(updated);
       setIsReviewOpen(false);
+      showToast(
+        newStatus === JobStatus.APPROVED
+          ? "Đã phê duyệt yêu cầu tuyển dụng!"
+          : "Đã từ chối yêu cầu tuyển dụng!",
+        "success"
+      );
       router.refresh();
-    } catch (err) {
+    } catch (err: any) {
       console.error(err);
+      showToast(err?.message || "Lỗi khi lưu quyết định xét duyệt", "error");
+      throw err;
     } finally {
       setIsSubmitting(false);
     }
@@ -110,9 +133,11 @@ export default function JobRequestDetailsView({ job }: JobRequestDetailsViewProp
         status: JobStatus.JD_CREATED,
       });
       setCurrentJob(updated);
+      showToast("Đã chuyển thành Tin tuyển dụng thành công!", "success");
       router.refresh();
-    } catch (err) {
+    } catch (err: any) {
       console.error(err);
+      showToast(err?.message || "Lỗi khi chuyển thành Tin tuyển dụng", "error");
     }
   };
 
@@ -123,9 +148,11 @@ export default function JobRequestDetailsView({ job }: JobRequestDetailsViewProp
         status: JobStatus.COMPLETED,
       });
       setCurrentJob(updated);
+      showToast("Đã chuyển trạng thái yêu cầu sang Hoàn thành thành công!", "success");
       router.refresh();
-    } catch (err) {
+    } catch (err: any) {
       console.error(err);
+      showToast(err?.message || "Lỗi khi chuyển trạng thái Hoàn thành", "error");
     }
   };
 
@@ -134,10 +161,12 @@ export default function JobRequestDetailsView({ job }: JobRequestDetailsViewProp
     setIsSubmitting(true);
     try {
       await jobDescriptionApi.deleteJob(currentJob._id);
+      showToast("Xóa yêu cầu tuyển dụng thành công!", "success");
       router.push("/job-description");
       router.refresh();
-    } catch (err) {
+    } catch (err: any) {
       console.error(err);
+      showToast(err?.message || "Không thể xóa yêu cầu tuyển dụng", "error");
     } finally {
       setIsSubmitting(false);
     }
@@ -225,7 +254,7 @@ export default function JobRequestDetailsView({ job }: JobRequestDetailsViewProp
       {/* Main Content Layout Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-start">
         {/* Left Column: Card "Thông tin chung" (col-span-12 lg:col-span-5 xl:col-span-5) */}
-        <div className="lg:col-span-5 xl:col-span-5 space-y-3.5">
+        <div className="lg:col-span-5 xl:col-span-5 space-y-3.5 lg:sticky lg:top-0 lg:max-h-[calc(100vh-112px)] lg:overflow-y-auto no-scrollbar">
           <div className="bg-white/70 backdrop-blur-xl border border-white/80 rounded-3xl p-5 shadow-sm space-y-4">
             {/* Header & Badges */}
             <div className="flex flex-wrap items-center justify-between gap-2.5 pb-3 border-b border-slate-200/60">
@@ -371,39 +400,14 @@ export default function JobRequestDetailsView({ job }: JobRequestDetailsViewProp
             </div>
 
             {/* Quy trình phỏng vấn áp dụng */}
-            {typeof currentJob.pipelineTemplateId === "object" && currentJob.pipelineTemplateId?.stages && (
-              <div className="pt-2.5 border-t border-slate-200/60 space-y-2">
-                <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider block">
-                    Quy trình phỏng vấn áp dụng
-                  </span>
-                  <span className="text-xs font-bold text-[#3B82F6] bg-blue-50/80 border border-blue-100 px-2.5 py-0.5 rounded-lg">
-                    {currentJob.pipelineTemplateId.name}
-                  </span>
-                </div>
-                <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
-                  {currentJob.pipelineTemplateId.stages
-                    .sort((a, b) => a.order - b.order)
-                    .map((stage, idx) => (
-                      <div key={stage._id || idx} className="flex items-center gap-1.5">
-                        {idx > 0 && <ChevronRight size={13} className="text-slate-300 shrink-0" />}
-                        <span
-                          style={{
-                            backgroundColor: stage.color ? `${stage.color}15` : "#f8fafc",
-                            borderColor: stage.color ? `${stage.color}35` : "#e2e8f0",
-                            color: stage.color || "#334155",
-                          }}
-                          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-xs font-bold border shadow-2xs hover:shadow-xs transition-all"
-                        >
-                          <span
-                            className="w-1.5 h-1.5 rounded-full shrink-0"
-                            style={{ backgroundColor: stage.color || "#64748b" }}
-                          />
-                          <span>{stage.name}</span>
-                        </span>
-                      </div>
-                    ))}
-                </div>
+            {typeof currentJob.pipelineTemplateId === "object" && currentJob.pipelineTemplateId?.name && (
+              <div className="pt-2.5 border-t border-slate-200/60 flex items-center justify-between gap-2">
+                <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider block">
+                  Quy trình phỏng vấn áp dụng
+                </span>
+                <span className="text-xs font-bold text-[#3B82F6] bg-blue-50/80 border border-blue-100 px-2.5 py-0.5 rounded-lg">
+                  {currentJob.pipelineTemplateId.name}
+                </span>
               </div>
             )}
           </div>

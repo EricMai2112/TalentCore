@@ -9,7 +9,7 @@ import { UserRole } from "../../users/schemas/user.schema";
 export class SkillsController {
     constructor(private readonly skillsService: SkillsService) {}
 
-    @Roles(UserRole.HR_ADMIN)
+    @Roles(UserRole.HR_ADMIN, UserRole.DEPARTMENT_MANAGER)
     @Post()
     async create(@Body() createSkillDto: CreateSkillDto) {
         return this.skillsService.create(createSkillDto);
@@ -21,7 +21,7 @@ export class SkillsController {
         return this.skillsService.getAll();
     }
 
-    @Roles(UserRole.HR_ADMIN)
+    @Roles(UserRole.HR_ADMIN, UserRole.DEPARTMENT_MANAGER)
     @Delete(':id')
     async remove(@Param('id') id: string) {
         return this.skillsService.remove(id);

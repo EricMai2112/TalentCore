@@ -112,18 +112,25 @@ export default function InterviewCard({
             name={candName}
             src={typeof cand === 'object' ? (cand as any)?.avatar || (cand as any)?.userId?.avatar : undefined}
           />
-          <div className="min-w-0">
-            <p className="text-[13px] font-bold text-slate-900 group-hover:text-[#3B82F6] transition-colors truncate">
+          <div className="min-w-0 max-w-[180px]">
+            <p
+              className="text-[13px] font-bold text-slate-900 group-hover:text-[#3B82F6] transition-colors truncate"
+              title={candName}
+            >
               {candName}
             </p>
-            <p className="text-slate-400 font-medium text-[11px] truncate">{candEmail}</p>
+            <p className="text-slate-400 font-medium text-[11px] truncate" title={candEmail}>
+              {candEmail}
+            </p>
           </div>
         </div>
       </td>
 
       {/* 2. Position Title */}
       <td className="px-4 py-4 align-middle">
-        <p className="text-[13px] font-bold text-slate-900 truncate">{jobTitle}</p>
+        <p className="text-[13px] font-bold text-slate-900 truncate max-w-[160px]" title={jobTitle}>
+          {jobTitle}
+        </p>
       </td>
 
       {/* 3. Department Name */}
@@ -134,45 +141,45 @@ export default function InterviewCard({
       </td>
 
       {/* 4. Date, Time & Location */}
-      <td className="px-4 py-4 align-middle">
+      <td className="px-4 py-4 align-middle whitespace-nowrap">
         {item.confirmationStatus === 'WAITING_DEPT_SCHEDULE' || !item.date || !item.startTime ? (
-          <div className="inline-flex items-center gap-1.5 font-bold text-amber-700 bg-amber-50 px-2.5 py-1 rounded-xl border border-amber-200 text-[11.5px] shadow-2xs">
+          <div className="inline-flex items-center gap-1.5 font-bold text-amber-700 bg-amber-50 px-2.5 py-1 rounded-xl border border-amber-200 text-[11.5px] shadow-2xs whitespace-nowrap">
             <Clock size={13} className="text-amber-500 shrink-0" />
             <span>Chưa xếp lịch</span>
           </div>
         ) : item.confirmationStatus === 'WAITING_HR_APPROVAL' ? (
           <div className="space-y-1 text-slate-600 text-[11px] font-medium">
-            <div className="flex items-center gap-1.5 font-bold text-sky-800 text-[13px]">
-              <Clock size={12} className="text-sky-500" />
+            <div className="flex items-center gap-1.5 font-bold text-sky-800 text-[13px] whitespace-nowrap">
+              <Clock size={12} className="text-sky-500 shrink-0" />
               <span>
                 {item.startTime} - {item.endTime}
               </span>
             </div>
-            <div className="flex items-center gap-1.5 text-slate-500">
-              <CalendarIcon size={12} className="text-slate-400" />
+            <div className="flex items-center gap-1.5 text-slate-500 whitespace-nowrap">
+              <CalendarIcon size={12} className="text-slate-400 shrink-0" />
               <span>{formatDate(item.date)}</span>
             </div>
-            <span className="inline-block text-[10px] font-extrabold text-sky-700 bg-sky-50 px-2 py-0.5 rounded-full border border-sky-200">
+            <span className="inline-block text-[10px] font-extrabold text-sky-700 bg-sky-50 px-2 py-0.5 rounded-full border border-sky-200 whitespace-nowrap">
               Dự kiến (Chờ HR duyệt)
             </span>
           </div>
         ) : (
           <div className="space-y-1 text-slate-600 text-[11px] font-medium">
-            <div className="flex items-center gap-1.5 font-bold text-slate-900 text-[13px]">
-              <Clock size={12} className="text-[#3B82F6]" />
+            <div className="flex items-center gap-1.5 font-bold text-slate-900 text-[13px] whitespace-nowrap">
+              <Clock size={12} className="text-[#3B82F6] shrink-0" />
               <span>
                 {item.startTime} - {item.endTime}
               </span>
             </div>
-            <div className="flex items-center gap-1.5 text-slate-500">
-              <CalendarIcon size={12} className="text-slate-400" />
+            <div className="flex items-center gap-1.5 text-slate-500 whitespace-nowrap">
+              <CalendarIcon size={12} className="text-slate-400 shrink-0" />
               <span>{formatDate(item.date)}</span>
             </div>
-            <div className="flex items-center gap-1.5 text-slate-600">
+            <div className="flex items-center gap-1.5 text-slate-600 whitespace-nowrap">
               {item.locationType === LocationType.OFFSITE ? (
                 <>
                   <Building2 size={12} className="text-amber-500 shrink-0" />
-                  <span className="truncate max-w-[130px]">
+                  <span className="truncate max-w-[130px]" title={item.offsiteLocation || 'Offsite'}>
                     {item.offsiteLocation || 'Offsite'}
                   </span>
                 </>

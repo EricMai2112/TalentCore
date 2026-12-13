@@ -9,9 +9,23 @@ export const interviewScheduleSchema = z
     locationType: z.nativeEnum(LocationType),
     meetingLink: z.string().optional(),
     offsiteLocation: z.string().optional(),
-    interviewerId: z.string().min(1, "Vui lòng chọn Người phỏng vấn thuộc phòng ban"),
-    confirmationDeadline: z.string().optional(),
+    interviewerId: z
+      .string({ error: "Vui lòng chọn người phỏng vấn" })
+      .min(1, "Vui lòng chọn người phỏng vấn"),
+    confirmationDeadline: z.string().min(1, "Vui lòng chọn thời hạn xác nhận phỏng vấn"),
   })
+  .refine(
+    (data) => {
+      if (data.date && data.confirmationDeadline) {
+        return data.confirmationDeadline < data.date;
+      }
+      return true;
+    },
+    {
+      message: "Thời hạn xác nhận phải trước ngày phỏng vấn",
+      path: ["confirmationDeadline"],
+    }
+  )
   .refine(
     (data) => {
       if (data.startTime && data.endTime) {

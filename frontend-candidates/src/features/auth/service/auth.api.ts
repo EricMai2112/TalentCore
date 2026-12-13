@@ -10,6 +10,16 @@ export interface RegisterPayload {
 
 export interface RegisterResponse {
   message: string;
+  email?: string;
+  requiresVerification?: boolean;
+}
+
+export interface VerifyEmailPayload {
+  token: string;
+}
+
+export interface ResendVerificationEmailPayload {
+  email: string;
 }
 
 export interface ForgotPasswordPayload {
@@ -32,6 +42,14 @@ export const authApi = {
   },
   register: async (data: RegisterPayload): Promise<RegisterResponse> => {
     return apiClient.post<RegisterResponse>("/auth/register", data);
+  },
+  verifyEmail: async (data: VerifyEmailPayload): Promise<{ message: string; email?: string }> => {
+    return apiClient.post<{ message: string; email?: string }>("/auth/verify-email", data);
+  },
+  resendVerificationEmail: async (
+    data: ResendVerificationEmailPayload
+  ): Promise<{ message: string; email?: string }> => {
+    return apiClient.post<{ message: string; email?: string }>("/auth/resend-verification-email", data);
   },
   getMe: async (): Promise<CandidateUser> => {
     return apiClient.get<CandidateUser>("/auth/me");

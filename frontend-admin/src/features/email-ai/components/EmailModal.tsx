@@ -1,17 +1,19 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useRef } from "react";
 import { createPortal } from "react-dom";
 import { X, Check, Loader2, AlertTriangle, Mail } from "lucide-react";
-import { EmailTemplate, EmailTemplateType } from "../types/email-ai.types";
-import { CustomInput, CustomSelect, CustomTextarea } from "@/src/components/common";
+import {
+  EMAIL_TEMPLATE_TYPE_META,
+  EmailTemplate,
+} from "../types/email-ai.types";
+import { CustomInput, CustomTextarea } from "@/src/components/common";
 
 interface EmailModalProps {
   isOpen: boolean;
   onClose: () => void;
   onSubmit: (payload: {
     name: string;
-    type: EmailTemplateType;
     subject: string;
     body: string;
     placeholders: string[];
@@ -20,89 +22,52 @@ interface EmailModalProps {
   isSubmitting: boolean;
 }
 
-const PLACEHOLDERS_LIST = [
-  "candidateName",
-  "jobTitle",
-  "companyName",
-  "interviewDate",
-  "interviewTime",
-  "interviewType",
-  "meetLink",
-  "interviewerName",
-  "salary",
-  "startDate",
-  "managerName",
-  "offerDeadline",
-  "confirmDeadline",
-  "cvContent",
-  "jobRequirements",
-];
+export default function EmailModal(props: EmailModalProps) {
+  if (!props.isOpen || !props.initialTemplate || typeof document === "undefined") {
+    return null;
+  }
 
-export default function EmailModal({
-  isOpen,
+  return (
+    <EmailModalInner
+      key={`${props.initialTemplate._id}-${props.initialTemplate.updatedAt}`}
+      {...props}
+      template={props.initialTemplate}
+    />
+  );
+}
+
+function EmailModalInner({
   onClose,
   onSubmit,
-  initialTemplate,
+  template,
   isSubmitting,
-}: EmailModalProps) {
-  const [isMounted, setIsMounted] = useState(false);
-  const [templateName, setTemplateName] = useState("");
-  const [templateType, setTemplateType] = useState<EmailTemplateType>(EmailTemplateType.INTERVIEW_INVITATION);
-  const [subject, setSubject] = useState("");
-  const [body, setBody] = useState("");
+}: EmailModalProps & { template: EmailTemplate }) {
+  const [templateName, setTemplateName] = useState(template.name);
+  const [subject, setSubject] = useState(template.subject);
+  const [body, setBody] = useState(template.body);
   const [error, setError] = useState<string | null>(null);
 
-  // Refs for tracking focus and selections
   const subjectInputRef = useRef<HTMLInputElement>(null);
   const bodyTextareaRef = useRef<HTMLTextAreaElement>(null);
   const activeFieldRef = useRef<"subject" | "body" | null>(null);
 
-  useEffect(() => {
-    setIsMounted(true);
-  }, []);
+  const typeMeta = EMAIL_TEMPLATE_TYPE_META[template.type];
+  const allowedPlaceholders = typeMeta?.allowedPlaceholders || template.placeholders || [];
 
-  // Sync state when editing or creating
-  useEffect(() => {
-    if (initialTemplate) {
-      setTemplateName(initialTemplate.name);
-      setTemplateType(initialTemplate.type);
-      setSubject(initialTemplate.subject);
-      setBody(initialTemplate.body);
-    } else {
-      setTemplateName("");
-      setTemplateType(EmailTemplateType.INTERVIEW_INVITATION);
-      setSubject("");
-      setBody("");
-    }
-    activeFieldRef.current = null;
-    setError(null);
-  }, [initialTemplate, isOpen]);
-
-  if (!isOpen || !isMounted) return null;
-
-  // Track which input has the cursor focus
   const handleFocus = (field: "subject" | "body") => {
     activeFieldRef.current = field;
   };
 
-  // Helper to insert placeholder at cursor location
   const handleInsertPlaceholder = (placeholder: string) => {
-    const activeField = activeFieldRef.current;
-    if (!activeField) {
-      // Default to body if no field was focused yet
-      activeFieldRef.current = "body";
-      handleInsertPlaceholder(placeholder);
-      return;
-    }
-
+    const activeField = activeFieldRef.current || "body";
     const tag = `{{${placeholder}}}`;
 
     if (activeField === "subject") {
       const input = subjectInputRef.current;
       if (!input) return;
 
-      const start = input.selectionStart ?? 0;
-      const end = input.selectionEnd ?? 0;
+      const start = input.selectionStart ?? subject.length;
+      const end = input.selectionEnd ?? subject.length;
       const newValue = subject.substring(0, start) + tag + subject.substring(end);
       setSubject(newValue);
 
@@ -115,8 +80,8 @@ export default function EmailModal({
       const textarea = bodyTextareaRef.current;
       if (!textarea) return;
 
-      const start = textarea.selectionStart ?? 0;
-      const end = textarea.selectionEnd ?? 0;
+      const start = textarea.selectionStart ?? body.length;
+      const end = textarea.selectionEnd ?? body.length;
       const newValue = body.substring(0, start) + tag + body.substring(end);
       setBody(newValue);
 
@@ -128,7 +93,6 @@ export default function EmailModal({
     }
   };
 
-  // Extract all double curly bracket variables from text
   const extractPlaceholders = (subjectText: string, bodyText: string): string[] => {
     const regex = /\{\{([^}]+)\}\}/g;
     const placeholders = new Set<string>();
@@ -149,7 +113,7 @@ export default function EmailModal({
     setError(null);
 
     if (!templateName.trim()) {
-      setError("Tên template không được để trống");
+      setError("Tên mẫu email không được để trống");
       return;
     }
     if (!subject.trim()) {
@@ -161,19 +125,17 @@ export default function EmailModal({
       return;
     }
 
-    // Auto extract placeholders based on subject and body content
     const placeholders = extractPlaceholders(subject, body);
 
     try {
       await onSubmit({
         name: templateName.trim(),
-        type: templateType,
         subject: subject.trim(),
         body: body.trim(),
         placeholders,
       });
-    } catch (err: any) {
-      setError(err.message || "Đã xảy ra lỗi");
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : "Đã xảy ra lỗi");
     }
   };
 
@@ -192,15 +154,15 @@ export default function EmailModal({
         {/* Modal Header */}
         <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-white/80 sticky top-0 z-10 shrink-0">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-indigo-500 to-purple-600 text-white flex items-center justify-center shrink-0 shadow-md shadow-indigo-500/20">
+            <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-blue-500 to-indigo-600 text-white flex items-center justify-center shrink-0 shadow-md shadow-blue-500/20">
               <Mail size={18} />
             </div>
             <div>
               <h3 className="text-base font-bold text-slate-900">
-                {initialTemplate ? "Chỉnh sửa Email Template" : "Tạo Email Template mới"}
+                Chỉnh sửa mẫu Email
               </h3>
               <p className="text-xs text-slate-500">
-                Tự động hóa thông điệp gửi tới ứng viên qua các giai đoạn
+                {typeMeta?.description || "Chỉnh sửa nội dung email gửi tự động của hệ thống"}
               </p>
             </div>
           </div>
@@ -214,7 +176,10 @@ export default function EmailModal({
         </div>
 
         {/* Modal Scrollable Content */}
-        <form onSubmit={handleFormSubmit} className="flex-1 overflow-y-auto px-6 py-5 space-y-4 [scrollbar-width:thin]">
+        <form
+          onSubmit={handleFormSubmit}
+          className="flex-1 overflow-y-auto px-6 py-5 space-y-4 [scrollbar-width:thin]"
+        >
           {error && (
             <div className="bg-red-50 border border-red-100 rounded-xl p-3 flex items-start gap-2 text-red-800 text-xs">
               <AlertTriangle size={16} className="shrink-0 mt-0.5" />
@@ -222,26 +187,21 @@ export default function EmailModal({
             </div>
           )}
 
-          {/* Form row 1: Template Name and Type */}
+          {/* Form row 1: Template Name and Locked System Type */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <CustomInput
-              label="Tên template"
+              label="Tên mẫu email"
               required
               value={templateName}
               onChange={(e) => setTemplateName(e.target.value)}
-              placeholder="Email gửi Offer"
+              placeholder="Tên hiển thị của mẫu email"
             />
 
-            <CustomSelect
-              label="Loại"
-              value={templateType}
-              onChange={(val) => setTemplateType(val as EmailTemplateType)}
-              options={[
-                { value: EmailTemplateType.INTERVIEW_INVITATION, label: "Mời phỏng vấn" },
-                { value: EmailTemplateType.OFFER_LETTER, label: "Offer Letter" },
-                { value: EmailTemplateType.REJECTION, label: "Từ chối" },
-                { value: EmailTemplateType.CUSTOM, label: "Custom / AI Prompt" },
-              ]}
+            <CustomInput
+              label="Loại email hệ thống"
+              value={typeMeta?.label || template.type}
+              disabled
+              readOnly
             />
           </div>
 
@@ -253,13 +213,13 @@ export default function EmailModal({
             value={subject}
             onChange={(e) => setSubject(e.target.value)}
             onFocus={() => handleFocus("subject")}
-            placeholder="[TalentCore] Offer Letter - {{jobTitle}}"
+            placeholder="[TalentCore] Tiêu đề email..."
           />
 
           {/* Form row 3: Body / Content */}
           <CustomTextarea
             ref={bodyTextareaRef}
-            label="Nội dung"
+            label="Nội dung email"
             required
             rows={8}
             value={body}
@@ -268,18 +228,19 @@ export default function EmailModal({
             placeholder="Nhập nội dung email..."
           />
 
-          {/* Form row 4: Placeholders pills */}
+          {/* Form row 4: Allowed Placeholders for this exact email type */}
           <div className="space-y-2">
-            <label className="text-xs font-bold text-slate-600 uppercase tracking-wider">
-              Biến có sẵn (placeholders)
-            </label>
+            <div className="flex items-center justify-between gap-2">
+              <label className="text-xs font-bold text-slate-600 uppercase tracking-wider">
+                Biến có sẵn cho loại email này (nhấn để chèn)
+              </label>
+            </div>
             <div className="flex flex-wrap gap-1.5 p-3.5 bg-slate-50/80 border border-slate-100 rounded-2xl">
-              {PLACEHOLDERS_LIST.map((placeholder) => (
+              {allowedPlaceholders.map((placeholder) => (
                 <button
                   key={placeholder}
                   type="button"
                   onMouseDown={(e) => {
-                    // Prevent button click from stealing input focus
                     e.preventDefault();
                     handleInsertPlaceholder(placeholder);
                   }}
@@ -312,7 +273,7 @@ export default function EmailModal({
             ) : (
               <Check size={16} />
             )}
-            <span>{initialTemplate ? "Lưu thay đổi" : "Tạo template"}</span>
+            <span>Lưu thay đổi</span>
           </button>
         </div>
       </div>

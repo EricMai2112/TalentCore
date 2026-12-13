@@ -4,7 +4,7 @@ import { useState, useEffect, useMemo } from "react";
 import { createPortal } from "react-dom";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { X, Calendar, Clock, Video, MapPin, UserCheck, Loader2 } from "lucide-react";
+import { X, Calendar, Clock, Video, MapPin, UserCheck, Loader2, AlertTriangle } from "lucide-react";
 import { InterviewItem, LocationType } from "../types/interview.types";
 import { interviewsApi } from "../services/interviews.api";
 import { User, UserRole, USER_ROLE_LABEL } from "@/src/features/users/types/user.types";
@@ -28,6 +28,15 @@ interface DeptScheduleFormModalProps {
   interview: InterviewItem | null;
   onSuccess: () => void;
 }
+
+const formatLocalDateOffset = (daysOffset: number): string => {
+  const d = new Date();
+  d.setDate(d.getDate() + daysOffset);
+  const year = d.getFullYear();
+  const month = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+};
 
 export function DeptScheduleFormModal({
   isOpen,
@@ -71,8 +80,12 @@ export function DeptScheduleFormModal({
     const dSlug = sanitize(dept) || "PhongBan";
     const cSlug = sanitize(candidate) || "UngVien";
     const jSlug = sanitize(title) || "ViTri";
+    const uuid =
+      typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
+        ? crypto.randomUUID()
+        : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
 
-    return `https://meet.jit.si/TalentCore-${dSlug}-${cSlug}-${jSlug}`;
+    return `https://meet.jit.si/TalentCore-${dSlug}-${cSlug}-${jSlug}-${uuid}`;
   };
 
   // React Hook Form setup with Zod validation schema
@@ -82,18 +95,19 @@ export function DeptScheduleFormModal({
     setValue,
     watch,
     reset,
+    trigger,
     formState: { errors, isSubmitting },
   } = useForm<InterviewScheduleFormData>({
     resolver: zodResolver(interviewScheduleSchema),
     defaultValues: {
-      date: new Date().toISOString().split("T")[0],
+      date: formatLocalDateOffset(3),
       startTime: "09:00",
       endTime: "10:00",
       locationType: LocationType.ONLINE,
       meetingLink: "",
       offsiteLocation: "Tầng 1, Tòa nhà Landmark 81, Nguyễn Hữu Cảnh, HCM",
       interviewerId: "",
-      confirmationDeadline: new Date(Date.now() + 1 * 24 * 60 * 60 * 1000).toISOString().split("T")[0],
+      confirmationDeadline: formatLocalDateOffset(1),
     },
   });
 
@@ -111,7 +125,7 @@ export function DeptScheduleFormModal({
     if (interview && isOpen) {
       setTopError("");
 
-      let defaultDate = new Date().toISOString().split("T")[0];
+      let defaultDate = formatLocalDateOffset(3);
       if (interview.date) {
         const d = new Date(interview.date);
         if (!isNaN(d.getTime())) {
@@ -124,11 +138,11 @@ export function DeptScheduleFormModal({
       const autoOffsite = interview.offsiteLocation || "Tầng 1, Tòa nhà Landmark 81, Nguyễn Hữu Cảnh, HCM";
 
       const existingInterviewerId =
-        typeof interview.interviewerId === "object"
-          ? interview.interviewerId?._id
+        interview.interviewerId && typeof interview.interviewerId === "object"
+          ? interview.interviewerId._id || ""
           : interview.interviewerId || "";
 
-      let defaultDeadline = new Date(Date.now() + 1 * 24 * 60 * 60 * 1000).toISOString().split("T")[0];
+      let defaultDeadline = formatLocalDateOffset(1);
       if (interview.confirmationDeadline) {
         const dl = new Date(interview.confirmationDeadline);
         if (!isNaN(dl.getTime())) {
@@ -247,26 +261,38 @@ export function DeptScheduleFormModal({
           )}
 
           {/* Ngày phỏng vấn & Thời hạn xác nhận phỏng vấn */}
-          <div className="grid grid-cols-2 gap-3">
-            <CustomDatePicker
-              label="Ngày phỏng vấn"
-              required
-              value={date}
-              onChange={(val) => {
-                setValue("date", val, { shouldValidate: true });
-              }}
-              error={errors.date?.message}
-            />
+          <div className="space-y-2">
+            <div className="grid grid-cols-2 gap-3">
+              <CustomDatePicker
+                label="Ngày phỏng vấn"
+                required
+                value={date}
+                onChange={(val) => {
+                  setValue("date", val, { shouldValidate: true });
+                  trigger("confirmationDeadline");
+                }}
+                error={errors.date?.message}
+              />
 
-            <CustomDatePicker
-              label="Thời hạn xác nhận phỏng vấn"
-              required
-              value={confirmationDeadline || ""}
-              onChange={(val) => {
-                setValue("confirmationDeadline", val, { shouldValidate: true });
-              }}
-              error={errors.confirmationDeadline?.message}
-            />
+              <CustomDatePicker
+                label="Thời hạn xác nhận phỏng vấn"
+                required
+                value={confirmationDeadline || ""}
+                onChange={(val) => {
+                  setValue("confirmationDeadline", val, { shouldValidate: true });
+                }}
+                error={errors.confirmationDeadline?.message}
+              />
+            </div>
+
+            {date && confirmationDeadline && confirmationDeadline >= date && (
+              <div className="flex items-center gap-2 px-3 py-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-semibold">
+                <AlertTriangle size={14} className="text-amber-600 shrink-0" />
+                <span>
+                  Thời hạn xác nhận phỏng vấn phải trước ngày phỏng vấn (không được cùng ngày hoặc sau ngày phỏng vấn).
+                </span>
+              </div>
+            )}
           </div>
 
           {/* Khung giờ Phỏng vấn */}
@@ -352,12 +378,12 @@ export function DeptScheduleFormModal({
             />
           )}
 
-          {/* Người phỏng vấn (Interviewer thuộc phòng ban) */}
+          {/* Người phỏng vấn */}
           <CustomSelect
-            label="Người phỏng vấn (Interviewer thuộc phòng ban)"
+            label="Người phỏng vấn"
             required
             placeholder={isLoadingStaff ? "Đang tải danh sách nhân sự..." : "-- Chọn người phỏng vấn --"}
-            value={selectedInterviewerId}
+            value={selectedInterviewerId || ""}
             onChange={(val) => {
               setValue("interviewerId", val, { shouldValidate: true });
             }}

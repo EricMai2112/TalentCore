@@ -95,8 +95,11 @@ export class JobDescriptionController {
 
   @Roles(UserRole.HR_ADMIN, UserRole.DEPARTMENT_MANAGER)
   @Post()
-  async create(@Body() createDto: CreateJobDescriptionDto) {
-    const job = await this.jobDescriptionService.create(createDto);
+  async create(
+    @Body() createDto: CreateJobDescriptionDto,
+    @CurrentUser('id') userId: string,
+  ) {
+    const job = await this.jobDescriptionService.create(createDto, userId);
     return {
       message: 'Tạo Job Description thành công',
       data: job,

@@ -15,12 +15,41 @@ import {
   UpdatePipelineTemplateDto,
 } from '../dtos/pipeline-template.dto';
 
+const REQUIRED_STANDARD_STAGE_NAMES = [
+  'Applied',
+  'Screening',
+  'Department Review',
+  'Interview',
+  'Offer',
+  'Hired',
+];
+
 @Injectable()
 export class PipelineTemplateService {
   constructor(
     @InjectModel(PipelineTemplate.name)
     private pipelineTemplateModel: Model<PipelineTemplateDocument>,
   ) {}
+
+  private validateRequiredStandardStages(stages: Array<{ name?: string }>) {
+    if (stages.length < REQUIRED_STANDARD_STAGE_NAMES.length) {
+      throw new BadRequestException(
+        `Pipeline template phải có tối thiểu ${REQUIRED_STANDARD_STAGE_NAMES.length} giai đoạn chuẩn`,
+      );
+    }
+
+    const stageNames = new Set(
+      stages.map((s) => (s.name || '').trim().toLowerCase()),
+    );
+    const missing = REQUIRED_STANDARD_STAGE_NAMES.filter(
+      (name) => !stageNames.has(name.toLowerCase()),
+    );
+    if (missing.length > 0) {
+      throw new BadRequestException(
+        `Thiếu giai đoạn mặc định bắt buộc: ${missing.join(', ')}`,
+      );
+    }
+  }
 
   async create(
     createPipelineTemplateDto: CreatePipelineTemplateDto,
@@ -36,6 +65,8 @@ export class PipelineTemplateService {
         `Pipeline template với tên "${name}" đã tồn tại`,
       );
     }
+
+    this.validateRequiredStandardStages(stages);
 
     const orders = stages.map((s) => s.order);
     const uniqueOrders = new Set(orders);
@@ -97,6 +128,8 @@ export class PipelineTemplateService {
 
     // Cập nhật stages nếu có
     if (stages) {
+      this.validateRequiredStandardStages(stages);
+
       const orders = stages.map((s) => s.order);
       const uniqueOrders = new Set(orders);
       if (uniqueOrders.size !== orders.length) {

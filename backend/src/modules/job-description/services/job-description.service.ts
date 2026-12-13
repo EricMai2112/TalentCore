@@ -1,4 +1,4 @@
-import { BadRequestException, Injectable, NotFoundException, InternalServerErrorException } from '@nestjs/common';
+import { BadRequestException, Injectable, Logger, NotFoundException, InternalServerErrorException } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { isValidObjectId, Model, Types } from 'mongoose';
 import { GoogleGenAI, Type, Schema } from '@google/genai';
@@ -13,7 +13,8 @@ import { NotificationsService } from '../../notifications/services/notifications
 
 @Injectable()
 export class JobDescriptionService {
-  private ai: GoogleGenAI;
+  private readonly logger = new Logger(JobDescriptionService.name);
+  private ai: GoogleGenAI | null = null;
 
   constructor(
     @InjectModel(JobDescription.name)
@@ -24,10 +25,179 @@ export class JobDescriptionService {
     private readonly notificationsService: NotificationsService,
   ) {
     const apiKey = process.env.GEMINI_API_KEY;
-    if (!apiKey) {
-      console.warn('⚠️ Thiếu GEMINI_API_KEY trong file .env');
+    if (apiKey) {
+      this.ai = new GoogleGenAI({ apiKey });
     }
-    this.ai = new GoogleGenAI({ apiKey: apiKey || '' });
+  }
+
+  private parseAiJsonResponse(rawContent: string): any {
+    let rawText = (rawContent || '').trim();
+    if (rawText.startsWith('```json')) {
+      rawText = rawText.replace(/^```json\s*/, '').replace(/\s*```$/, '');
+    } else if (rawText.startsWith('```')) {
+      rawText = rawText.replace(/^```\s*/, '').replace(/\s*```$/, '');
+    }
+
+    const firstBrace = rawText.indexOf('{');
+    const lastBrace = rawText.lastIndexOf('}');
+    if (firstBrace !== -1 && lastBrace !== -1 && lastBrace > firstBrace) {
+      rawText = rawText.slice(firstBrace, lastBrace + 1);
+    }
+
+    const trimmed = rawText.trim();
+    try {
+      return JSON.parse(trimmed);
+    } catch {
+      // Sanitize unescaped control characters (literal newlines/tabs) inside JSON string values
+      let inString = false;
+      let escaped = false;
+      let sanitized = '';
+      for (let i = 0; i < trimmed.length; i++) {
+        const ch = trimmed[i];
+        if (escaped) {
+          sanitized += ch;
+          escaped = false;
+          continue;
+        }
+        if (ch === '\\') {
+          sanitized += ch;
+          escaped = true;
+          continue;
+        }
+        if (ch === '"') {
+          inString = !inString;
+          sanitized += ch;
+          continue;
+        }
+        if (inString) {
+          if (ch === '\n') {
+            sanitized += '\\n';
+            continue;
+          }
+          if (ch === '\r') {
+            continue;
+          }
+          if (ch === '\t') {
+            sanitized += '\\t';
+            continue;
+          }
+        }
+        sanitized += ch;
+      }
+      return JSON.parse(sanitized);
+    }
+  }
+
+  private async requestOpenRouterModel<T>(params: {
+    apiKey: string;
+    model: string;
+    systemInstruction: string;
+    userContent: string;
+    temperature?: number;
+    maxTokens?: number;
+    useResponseFormat: boolean;
+  }): Promise<T> {
+    const payload: Record<string, any> = {
+      model: params.model,
+      messages: [
+        { role: 'system', content: params.systemInstruction },
+        { role: 'user', content: params.userContent },
+      ],
+      temperature: params.temperature ?? 0.2,
+      max_tokens: params.maxTokens ?? 2048,
+    };
+
+    if (params.useResponseFormat) {
+      payload.response_format = { type: 'json_object' };
+    }
+
+    const res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${params.apiKey}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(payload),
+    });
+
+    if (!res.ok) {
+      const errText = await res.text();
+      throw new Error(`OpenRouter error ${res.status} (${params.model}): ${errText}`);
+    }
+
+    const data = await res.json();
+    const rawContent = data.choices?.[0]?.message?.content || '';
+    if (!rawContent || !rawContent.trim()) {
+      throw new Error(`OpenRouter (${params.model}) trả về nội dung rỗng`);
+    }
+
+    const parsed = this.parseAiJsonResponse(rawContent);
+    this.logger.log(`Gọi AI JD thành công qua OpenRouter (${params.model})`);
+    return parsed as T;
+  }
+
+  private async callOpenRouterJson<T>(params: {
+    systemInstruction: string;
+    userContent: string;
+    temperature?: number;
+    maxTokens?: number;
+  }): Promise<T | null> {
+    const openRouterKey = process.env.OPENROUTER_API_KEY?.trim();
+    if (!openRouterKey) {
+      return null;
+    }
+
+    const jdModel = process.env.OPENROUTER_JD_MODEL?.trim();
+    const cvModel = process.env.OPENROUTER_CV_MODEL?.trim();
+    const candidateModels = Array.from(
+      new Set([jdModel, cvModel, 'anthropic/claude-3.5-haiku'].filter(Boolean) as string[]),
+    );
+
+    let lastError: any = null;
+
+    for (const model of candidateModels) {
+      try {
+        return await this.requestOpenRouterModel<T>({
+          apiKey: openRouterKey,
+          model,
+          systemInstruction: params.systemInstruction,
+          userContent: params.userContent,
+          temperature: params.temperature,
+          maxTokens: params.maxTokens,
+          useResponseFormat: true,
+        });
+      } catch (err: any) {
+        const msg = String(err?.message || err);
+        // Nếu model không hỗ trợ response_format (HTTP 400), thử lại không có response_format
+        if (msg.includes('OpenRouter error 400')) {
+          try {
+            return await this.requestOpenRouterModel<T>({
+              apiKey: openRouterKey,
+              model,
+              systemInstruction: params.systemInstruction,
+              userContent: params.userContent,
+              temperature: params.temperature,
+              maxTokens: params.maxTokens,
+              useResponseFormat: false,
+            });
+          } catch (retryErr: any) {
+            this.logger.warn(
+              `OpenRouter (${model}) thất bại sau retry: ${retryErr?.message || retryErr}`,
+            );
+            lastError = retryErr;
+            continue;
+          }
+        }
+
+        this.logger.warn(`OpenRouter (${model}) thất bại: ${msg}`);
+        lastError = err;
+      }
+    }
+
+    if (lastError) {
+      throw lastError;
+    }
+    return null;
   }
 
   private validateCriteriaWeights(criteria?: any[]): void {
@@ -96,27 +266,54 @@ export class JobDescriptionService {
       Hãy phân tích ngữ cảnh công việc và trả về kết quả JSON theo schema.
     `;
 
-    try {
-      const response = await this.ai.models.generateContent({
-        model: 'gemini-3.8-flash',
-        contents: [{ role: 'user', parts: [{ text: promptText }] }],
-        config: {
-          systemInstruction,
-          responseMimeType: 'application/json',
-          responseSchema,
-          temperature: 0.2,
-          maxOutputTokens: 2048,
-        },
-      });
+    const jsonTemplate = `
+[YÊU CẦU ĐỊNH DẠNG ĐẦU RA]
+Bắt buộc chỉ trả về duy nhất một đối tượng JSON thuần túy (không markdown, không bọc \`\`\`json) theo đúng cấu trúc sau:
+{
+  "reasoning": "Lời giải thích lý do phân bổ trọng số bằng tiếng Việt (2-3 câu)",
+  "suggestedWeights": [
+    { "index": 0, "name": "Tên tiêu chí", "weight": 40 }
+  ]
+}
+`;
 
-      let rawText = response.text || '';
-      if (rawText.startsWith('```json')) {
-        rawText = rawText.replace(/^```json\s*/, '').replace(/\s*```$/, '');
-      } else if (rawText.startsWith('```')) {
-        rawText = rawText.replace(/^```\s*/, '').replace(/\s*```$/, '');
+    try {
+      let parsed: any = null;
+
+      try {
+        parsed = await this.callOpenRouterJson({
+          systemInstruction,
+          userContent: `${promptText}\n\n${jsonTemplate}`,
+          temperature: 0.2,
+          maxTokens: 2048,
+        });
+      } catch (openRouterErr: any) {
+        this.logger.warn(
+          `Lỗi gọi OpenRouter suggest weights: ${openRouterErr?.message || openRouterErr}`,
+        );
+        if (!this.ai) {
+          throw openRouterErr;
+        }
       }
 
-      const parsed = JSON.parse(rawText.trim());
+      if (!parsed && this.ai) {
+        const response = await this.ai.models.generateContent({
+          model: 'gemini-3.5-flash-lite',
+          contents: [{ role: 'user', parts: [{ text: promptText }] }],
+          config: {
+            systemInstruction,
+            responseMimeType: 'application/json',
+            responseSchema,
+            temperature: 0.2,
+            maxOutputTokens: 2048,
+          },
+        });
+        parsed = this.parseAiJsonResponse(response.text || '');
+      }
+
+      if (!parsed || !Array.isArray(parsed.suggestedWeights)) {
+        throw new Error('AI không trả về dữ liệu suggestedWeights hợp lệ');
+      }
 
       if (parsed.suggestedWeights && parsed.suggestedWeights.length > 0) {
         const sum = parsed.suggestedWeights.reduce((a: number, b: any) => a + (Number(b.weight) || 0), 0);
@@ -136,7 +333,7 @@ export class JobDescriptionService {
 
       return parsed;
     } catch (err: any) {
-      console.error('Lỗi Gemini AI suggest weights:', err?.message || err);
+      this.logger.error(`Lỗi AI suggest weights: ${err?.message || err}`);
       throw new InternalServerErrorException('Có lỗi xảy ra khi gọi AI gợi ý trọng số. Vui lòng thử lại!');
     }
   }
@@ -204,33 +401,63 @@ export class JobDescriptionService {
       Hãy tự động soạn thảo 3 phần JD (description, requirements, benefits) đi thẳng vào các gạch đầu dòng "• ", KHÔNG câu giới thiệu mở đầu thừa vặt và KHÔNG dùng ký tự in đậm "**".
     `;
 
-    try {
-      const response = await this.ai.models.generateContent({
-        model: 'gemini-3.6-flash',
-        contents: [{ role: 'user', parts: [{ text: promptText }] }],
-        config: {
-          systemInstruction,
-          responseMimeType: 'application/json',
-          responseSchema,
-          temperature: 0.2,
-          maxOutputTokens: 4096,
-        },
-      });
+    const jsonTemplate = `
+[YÊU CẦU ĐỊNH DẠNG ĐẦU RA]
+Bắt buộc chỉ trả về duy nhất một đối tượng JSON thuần túy (không markdown, không bọc \`\`\`json) theo đúng cấu trúc sau:
+{
+  "description": "• Ý mô tả 1\\n• Ý mô tả 2",
+  "requirements": "• Ý yêu cầu 1\\n• Ý yêu cầu 2",
+  "benefits": "• Ý quyền lợi 1\\n• Ý quyền lợi 2"
+}
+`;
 
-      let rawText = response.text || '';
-      if (rawText.startsWith('```json')) {
-        rawText = rawText.replace(/^```json\s*/, '').replace(/\s*```$/, '');
-      } else if (rawText.startsWith('```')) {
-        rawText = rawText.replace(/^```\s*/, '').replace(/\s*```$/, '');
+    try {
+      let parsed: any = null;
+
+      try {
+        parsed = await this.callOpenRouterJson({
+          systemInstruction,
+          userContent: `${promptText}\n\n${jsonTemplate}`,
+          temperature: 0.2,
+          maxTokens: 2500,
+        });
+      } catch (openRouterErr: any) {
+        this.logger.warn(
+          `Lỗi gọi OpenRouter generate JD content: ${openRouterErr?.message || openRouterErr}`,
+        );
+        if (!this.ai) {
+          throw openRouterErr;
+        }
       }
 
-      const parsed = JSON.parse(rawText.trim());
+      if (!parsed && this.ai) {
+        const response = await this.ai.models.generateContent({
+          model: 'gemini-3.5-flash-lite',
+          contents: [{ role: 'user', parts: [{ text: promptText }] }],
+          config: {
+            systemInstruction,
+            responseMimeType: 'application/json',
+            responseSchema,
+            temperature: 0.2,
+            maxOutputTokens: 2500,
+          },
+        });
+        parsed = this.parseAiJsonResponse(response.text || '');
+      }
 
-      const cleanText = (str: string) => {
-        if (!str) return '';
+      if (!parsed) {
+        throw new Error('AI không trả về nội dung JD hợp lệ');
+      }
+
+      const cleanText = (val: unknown) => {
+        if (!val) return '';
+        const str = Array.isArray(val)
+          ? val.map((item) => String(item || '').trim()).filter(Boolean).join('\n')
+          : String(val);
         return str
           .replace(/\*\*(.*?)\*\*/g, '$1')
           .replace(/\*(.*?)\*/g, '$1')
+          .replace(/^\s*[-*]\s+/gm, '• ')
           .replace(/^[\s\S]*?(?=•)/, '') // Strip any intro text before the first bullet point
           .trim();
       };
@@ -241,7 +468,7 @@ export class JobDescriptionService {
         benefits: cleanText(parsed.benefits || ''),
       };
     } catch (err: any) {
-      console.error('Lỗi Gemini AI generate JD content:', err?.message || err);
+      this.logger.error(`Lỗi AI generate JD content: ${err?.message || err}`);
       throw new InternalServerErrorException('Có lỗi xảy ra khi AI soạn thảo JD. Vui lòng thử lại!');
     }
   }
@@ -258,11 +485,19 @@ export class JobDescriptionService {
     }
   }
 
-  async create(createDto: CreateJobDescriptionDto): Promise<JobDescriptionDocument> {
+  async create(
+    createDto: CreateJobDescriptionDto,
+    currentUserId?: string,
+  ): Promise<JobDescriptionDocument> {
     this.validateCriteriaWeights(createDto.criteria);
     this.validateSalaries(createDto.minimumSalary, createDto.maximumSalary);
 
-    const newJob = new this.jobDescriptionModel(createDto);
+    const payload: Record<string, any> = { ...createDto };
+    if (!payload.postedById && currentUserId && isValidObjectId(currentUserId)) {
+      payload.postedById = new Types.ObjectId(currentUserId);
+    }
+
+    const newJob = new this.jobDescriptionModel(payload);
     const saved = await newJob.save();
     const populated = await this.findById(saved._id.toString());
     if (populated.status === JobStatus.JD_CREATED) {
@@ -298,13 +533,16 @@ export class JobDescriptionService {
     await this.checkAndCompleteExpiredJobs();
     return this.jobDescriptionModel
       .find()
-      .populate('departmentId')
+      .populate({
+        path: 'departmentId',
+        populate: { path: 'managerId', select: 'name email role' },
+      })
       .populate('pipelineTemplateId')
       .populate('requiredSkills')
       .populate('criteria.skillId')
       .populate('interviewerId')
       .populate('interviewerIds')
-      .populate('postedById')
+      .populate('postedById', 'name email role')
       .sort({ updatedAt: -1 })
       .exec();
   }
@@ -330,13 +568,16 @@ export class JobDescriptionService {
     }
     const job = await this.jobDescriptionModel
       .findById(id)
-      .populate('departmentId')
+      .populate({
+        path: 'departmentId',
+        populate: { path: 'managerId', select: 'name email role' },
+      })
       .populate('pipelineTemplateId')
       .populate('requiredSkills')
       .populate('criteria.skillId')
       .populate('interviewerId')
       .populate('interviewerIds')
-      .populate('postedById')
+      .populate('postedById', 'name email role')
       .exec();
     if (!job) {
       throw new NotFoundException(`Không tìm thấy Job Description với id "${id}"`);
@@ -362,13 +603,16 @@ export class JobDescriptionService {
 
     const updatedJob = await this.jobDescriptionModel
       .findByIdAndUpdate(id, { $set: updateDto }, { new: true, runValidators: true })
-      .populate('departmentId')
+      .populate({
+        path: 'departmentId',
+        populate: { path: 'managerId', select: 'name email role' },
+      })
       .populate('pipelineTemplateId')
       .populate('requiredSkills')
       .populate('criteria.skillId')
       .populate('interviewerId')
       .populate('interviewerIds')
-      .populate('postedById')
+      .populate('postedById', 'name email role')
       .exec();
 
     if (!updatedJob) {

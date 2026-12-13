@@ -723,6 +723,18 @@ export class OffersService {
         companyName: 'TalentCore',
         customSubject: offer.emailSubject,
         customLetterHtml: offer.offerLetterHtml,
+        salary:
+          typeof offer.salary === 'number'
+            ? `${offer.salary.toLocaleString('vi-VN')} ${offer.currency || 'VND'}`
+            : undefined,
+        startDate: offer.startDate
+          ? new Date(offer.startDate).toLocaleDateString('vi-VN')
+          : undefined,
+        expirationDate: offer.expirationDate
+          ? new Date(offer.expirationDate).toLocaleDateString('vi-VN')
+          : undefined,
+        workLocation: offer.workLocation,
+        contractType: offer.contractType,
       });
 
       this.logger.log(

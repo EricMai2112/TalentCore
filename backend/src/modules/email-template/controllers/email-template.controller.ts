@@ -70,6 +70,17 @@ export class EmailTemplateController {
   }
 
   @Roles(UserRole.HR_ADMIN)
+  @Post(':id/reset')
+  @HttpCode(HttpStatus.OK)
+  async resetToDefault(@Param('id') id: string) {
+    const template = await this.emailTemplateService.resetToDefault(id);
+    return {
+      message: 'Khôi phục mẫu email mặc định thành công',
+      data: template,
+    };
+  }
+
+  @Roles(UserRole.HR_ADMIN)
   @Delete(':id')
   @HttpCode(HttpStatus.OK)
   async delete(@Param('id') id: string) {

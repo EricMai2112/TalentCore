@@ -7,6 +7,7 @@ import {
   EmailTemplateDocument,
   EmailTemplateType,
 } from '../schemas/email-template.schema';
+import { DEFAULT_SYSTEM_EMAIL_TEMPLATE_MAP } from '../constants/default-email-templates';
 
 function cleanEnv(val?: string): string {
   return (val || '').replace(/^['"]|['"]$/g, '').trim();
@@ -50,6 +51,36 @@ export class EmailService {
       result = result.replace(regex, value ?? '');
     }
     return result;
+  }
+
+  private async getTemplateByType(type: EmailTemplateType): Promise<{
+    subject: string;
+    body: string;
+  }> {
+    const defaultTpl = DEFAULT_SYSTEM_EMAIL_TEMPLATE_MAP[type];
+    try {
+      const doc = await this.emailTemplateModel
+        .findOne({ type })
+        .sort({ updatedAt: -1 })
+        .lean()
+        .exec();
+
+      if (doc) {
+        return {
+          subject: doc.subject || defaultTpl.subject,
+          body: doc.body || defaultTpl.body,
+        };
+      }
+    } catch (err: any) {
+      this.logger.warn(
+        `[EmailTemplate] Không thể truy vấn template "${type}", dùng nội dung mặc định: ${err?.message || err}`,
+      );
+    }
+
+    return {
+      subject: defaultTpl.subject,
+      body: defaultTpl.body,
+    };
   }
 
   generateHtmlEmail(data: {
@@ -418,9 +449,9 @@ export class EmailService {
     user: { email: string; name: string; role: string },
     defaultPassword = '111111',
   ) {
-    const template = await this.emailTemplateModel
-      .findOne({ name: { $regex: /chào mừng/i } })
-      .exec();
+    const template = await this.getTemplateByType(
+      EmailTemplateType.WELCOME_EMPLOYEE,
+    );
 
     const roleLabels: Record<string, string> = {
       HR_ADMIN: 'Quản trị nhân sự',
@@ -439,22 +470,11 @@ export class EmailService {
       loginUrl: loginUrl,
     };
 
-    let subject =
-      '[TalentCore] - Chào mừng bạn đến với TalentCore – Thông tin tài khoản';
-    let body =
-      `Xin chào {{fullName}},\n\n` +
-      `Tài khoản của bạn đã được tạo thành công trên hệ thống. Dưới đây là thông tin đăng nhập của bạn:\n\n`;
-
-    if (template) {
-      if (template.subject) subject = template.subject;
-      if (template.body) {
-        const splitIndex = template.body.indexOf('Thông tin tài khoản');
-        if (splitIndex !== -1) {
-          body = template.body.substring(0, splitIndex).trim();
-        } else {
-          body = template.body.trim();
-        }
-      }
+    const subject = template.subject;
+    let body = template.body.trim();
+    const splitIndex = body.indexOf('Thông tin tài khoản');
+    if (splitIndex > 0) {
+      body = body.substring(0, splitIndex).trim();
     }
 
     const renderedSubject = this.replacePlaceholders(subject, placeholders);
@@ -507,15 +527,9 @@ export class EmailService {
       return;
     }
 
-    const template = await this.emailTemplateModel
-      .findOne({
-        $or: [
-          { type: EmailTemplateType.INTERVIEW_INVITATION },
-          { name: { $regex: /phỏng vấn/i } },
-        ],
-      })
-      .sort({ updatedAt: -1 })
-      .exec();
+    const template = await this.getTemplateByType(
+      EmailTemplateType.INTERVIEW_INVITATION,
+    );
 
     const companyName = params.companyName || 'TalentCore';
     const interviewerName = params.interviewerName || 'Hội đồng phỏng vấn';
@@ -535,20 +549,8 @@ export class EmailService {
       actionUrl,
     };
 
-    let subject = '[TalentCore] Thư mời phỏng vấn - Vị trí {{jobTitle}}';
-    let body =
-      `Chào {{candidateName}},\n\n` +
-      `TalentCore trân trọng thông báo lịch phỏng vấn cho vị trí {{jobTitle}} tại {{companyName}} của bạn đã được sắp xếp và phê duyệt.\n\n` +
-      `Vui lòng kiểm tra thông tin chi tiết và truy cập hệ thống để xác nhận tham gia buổi phỏng vấn.\n\n` +
-      `Trân trọng,\n{{companyName}}`;
-
-    if (template) {
-      if (template.subject) subject = template.subject;
-      if (template.body) body = template.body;
-    }
-
-    const renderedSubject = this.replacePlaceholders(subject, placeholders);
-    const renderedBody = this.replacePlaceholders(body, placeholders);
+    const renderedSubject = this.replacePlaceholders(template.subject, placeholders);
+    const renderedBody = this.replacePlaceholders(template.body, placeholders);
 
     const infoList: Array<{ label: string; value: string }> = [
       { label: 'Vị trí ứng tuyển', value: params.jobTitle },
@@ -600,6 +602,10 @@ export class EmailService {
       return;
     }
 
+    const template = await this.getTemplateByType(
+      EmailTemplateType.INTERVIEW_REMINDER,
+    );
+
     const companyName = params.companyName || 'TalentCore';
     const interviewerName = params.interviewerName || 'Hội đồng phỏng vấn';
     const actionUrl = `${this.candidateUrl}/user/applications?tab=interviews`;
@@ -616,16 +622,8 @@ export class EmailService {
       actionUrl,
     };
 
-    let subject = '[TalentCore] NHẮC LỊCH: Buổi phỏng vấn vị trí {{jobTitle}} sẽ diễn ra sau 1 giờ';
-    let body =
-      `Chào {{candidateName}},\n\n` +
-      `Đây là email nhắc nhở tự động từ {{companyName}}: Buổi phỏng vấn cho vị trí {{jobTitle}} của bạn sẽ bắt đầu trong vòng 1 giờ tới.\n\n` +
-      `Vui lòng kiểm tra kết nối mạng, chuẩn bị thiết bị hoặc di chuyển đến địa điểm phỏng vấn đúng giờ để buổi phỏng vấn đạt kết quả tốt nhất.\n\n` +
-      `Chúc bạn có một buổi phỏng vấn thành công!\n\n` +
-      `Trân trọng,\n{{companyName}}`;
-
-    const renderedSubject = this.replacePlaceholders(subject, placeholders);
-    const renderedBody = this.replacePlaceholders(body, placeholders);
+    const renderedSubject = this.replacePlaceholders(template.subject, placeholders);
+    const renderedBody = this.replacePlaceholders(template.body, placeholders);
 
     const infoList: Array<{ label: string; value: string }> = [
       { label: 'Vị trí ứng tuyển', value: params.jobTitle },
@@ -676,15 +674,7 @@ export class EmailService {
       return;
     }
 
-    const template = await this.emailTemplateModel
-      .findOne({
-        $or: [
-          { type: EmailTemplateType.REJECTION },
-          { name: { $regex: /từ chối/i } },
-        ],
-      })
-      .sort({ updatedAt: -1 })
-      .exec();
+    const template = await this.getTemplateByType(EmailTemplateType.REJECTION);
 
     const companyName = params.companyName || 'TalentCore';
     const managerName = params.managerName || 'Ban Tuyển dụng TalentCore';
@@ -697,21 +687,8 @@ export class EmailService {
       reason: params.reason || '',
     };
 
-    let subject = '[TalentCore] Kết quả ứng tuyển vị trí {{jobTitle}}';
-    let body =
-      `Chào {{candidateName}},\n\n` +
-      `Cảm ơn bạn đã dành thời gian ứng tuyển vào vị trí {{jobTitle}} tại {{companyName}}.\n\n` +
-      `Sau khi xem xét kỹ lưỡng, chúng tôi rất tiếc phải thông báo rằng hồ sơ của bạn chưa phù hợp với yêu cầu hiện tại.\n\n` +
-      `Chúng tôi sẽ lưu hồ sơ của bạn cho các cơ hội trong tương lai.\n\n` +
-      `Trân trọng,\n{{managerName}}`;
-
-    if (template) {
-      if (template.subject) subject = template.subject;
-      if (template.body) body = template.body;
-    }
-
-    const renderedSubject = this.replacePlaceholders(subject, placeholders);
-    const renderedBody = this.replacePlaceholders(body, placeholders);
+    const renderedSubject = this.replacePlaceholders(template.subject, placeholders);
+    const renderedBody = this.replacePlaceholders(template.body, placeholders);
 
     const renderedHtml = this.generateGeneralHtmlEmail({
       title: renderedSubject,
@@ -731,6 +708,59 @@ export class EmailService {
   }
 
   /**
+   * Gửi email xác thực địa chỉ email khi ứng viên đăng ký tài khoản mới
+   */
+  async sendEmailVerificationEmail(params: {
+    toEmail: string;
+    candidateName?: string;
+    verifyToken: string;
+  }) {
+    if (!params.toEmail) {
+      this.logger.warn('[Email Verification] Không có email người nhận, bỏ qua gửi mail.');
+      return;
+    }
+
+    const template = await this.getTemplateByType(
+      EmailTemplateType.EMAIL_VERIFICATION,
+    );
+
+    const name = params.candidateName || 'Bạn';
+    const actionUrl = `${this.candidateUrl}/verify-email?token=${encodeURIComponent(params.verifyToken)}`;
+    const placeholders: Record<string, string> = {
+      candidateName: name,
+      email: params.toEmail,
+      actionUrl,
+      expireMinutes: '30',
+    };
+
+    const subject = this.replacePlaceholders(template.subject, placeholders);
+    const bodyText = this.replacePlaceholders(template.body, placeholders);
+
+    const infoList: Array<{ label: string; value: string }> = [
+      { label: 'Email đăng ký', value: params.toEmail },
+      { label: 'Thời hạn liên kết', value: '30 phút' },
+    ];
+
+    const renderedHtml = this.generateGeneralHtmlEmail({
+      title: subject,
+      bodyText,
+      badgeText: 'Xác thực tài khoản',
+      badgeColor: '#2563eb',
+      infoList,
+      actionText: 'Xác thực email ngay',
+      actionUrl,
+    });
+
+    try {
+      await this.sendEmail(params.toEmail, subject, renderedHtml, bodyText);
+      this.logger.log(`[Email Verification] Đã gửi email xác thực thành công tới ${params.toEmail}`);
+    } catch (err: any) {
+      this.logger.error(`[Email Verification] Lỗi gửi email xác thực tới ${params.toEmail}: ${err?.message || err}`);
+      throw err;
+    }
+  }
+
+  /**
    * Gửi email khôi phục / đặt lại mật khẩu cho ứng viên qua AWS SES (Xác thực bằng liên kết)
    */
   async sendForgotPasswordEmail(params: {
@@ -743,16 +773,21 @@ export class EmailService {
       return;
     }
 
+    const template = await this.getTemplateByType(
+      EmailTemplateType.FORGOT_PASSWORD_LINK,
+    );
+
     const name = params.candidateName || 'Quý ứng viên';
     const actionUrl = `${this.candidateUrl}/reset-password?token=${encodeURIComponent(params.resetToken)}`;
-    const subject = '[TalentCore] Yêu cầu đặt lại mật khẩu tài khoản';
+    const placeholders: Record<string, string> = {
+      candidateName: name,
+      email: params.toEmail,
+      actionUrl,
+      expireMinutes: '15',
+    };
 
-    const bodyText =
-      `Chào ${name},\n\n` +
-      `Hệ thống tuyển dụng TalentCore nhận được yêu cầu đặt lại mật khẩu cho tài khoản: ${params.toEmail}.\n\n` +
-      `Vui lòng nhấn vào nút "Đặt lại mật khẩu" bên dưới để tiến hành thiết lập mật khẩu mới (liên kết có hiệu lực trong 15 phút):\n\n` +
-      `Nếu bạn không thực hiện yêu cầu này, vui lòng bỏ qua email. Mật khẩu hiện tại của bạn vẫn được bảo vệ an toàn.\n\n` +
-      `Trân trọng,\nĐội ngũ TalentCore`;
+    const subject = this.replacePlaceholders(template.subject, placeholders);
+    const bodyText = this.replacePlaceholders(template.body, placeholders);
 
     const infoList: Array<{ label: string; value: string }> = [
       { label: 'Tài khoản yêu cầu', value: params.toEmail },
@@ -791,22 +826,48 @@ export class EmailService {
       return;
     }
 
-    const name = params.candidateName || 'Quý ứng viên';
-    const subject = '[TalentCore] Mã xác thực đặt lại mật khẩu (OTP)';
+    const template = await this.getTemplateByType(
+      EmailTemplateType.FORGOT_PASSWORD_OTP,
+    );
 
-    const bodyContent = `
-      <p>Chào <strong>${name}</strong>,</p>
-      <p>Hệ thống TalentCore đã nhận được yêu cầu đặt lại mật khẩu cho tài khoản: <strong>${params.toEmail}</strong>.</p>
-      <p>Dưới đây là mã xác thực OTP của bạn:</p>
-      <div style="text-align: center; margin: 24px 0;">
+    const name = params.candidateName || 'Quý ứng viên';
+    const placeholders: Record<string, string> = {
+      candidateName: name,
+      email: params.toEmail,
+      otp: params.otp,
+      expireMinutes: '10',
+    };
+
+    const subject = this.replacePlaceholders(template.subject, placeholders);
+    const renderedTemplateBody = this.replacePlaceholders(
+      template.body,
+      placeholders,
+    );
+
+    const otpBoxHtml = `
+      <div style="text-align: center; margin: 22px 0;">
         <span style="display: inline-block; font-size: 32px; font-weight: 800; letter-spacing: 8px; color: #7c3aed; background-color: #f5f3ff; border: 2px dashed #7c3aed; padding: 12px 28px; border-radius: 12px;">
           ${params.otp}
         </span>
       </div>
-      <p style="color: #64748b; font-size: 13px;">Mã xác thực này có hiệu lực trong vòng <strong>10 phút</strong>. Vì lý do bảo mật, vui lòng không chia sẻ mã này cho bất kỳ ai.</p>
-      <p style="color: #64748b; font-size: 13px;">Nếu bạn không thực hiện yêu cầu này, vui lòng bỏ qua email. Mật khẩu của bạn vẫn được bảo vệ an toàn.</p>
-      <p style="margin-top: 24px;">Trân trọng,<br><strong>Đội ngũ TalentCore</strong></p>
     `.trim();
+
+    const isHtmlBody = /<\/?(div|table|tr|td|h[1-6]|ul|ol|li|p)[^>]*>/i.test(
+      renderedTemplateBody,
+    );
+    const bodyParagraphs = isHtmlBody
+      ? renderedTemplateBody
+      : renderedTemplateBody
+          .split('\n')
+          .map((line) => line.trim())
+          .filter((line) => line.length > 0)
+          .map(
+            (line) =>
+              `<p style="margin: 0 0 12px 0; line-height: 1.65; color: #334155; font-size: 15px;">${line}</p>`,
+          )
+          .join('');
+
+    const bodyContent = `${bodyParagraphs}\n${otpBoxHtml}`;
 
     const infoList: Array<{ label: string; value: string }> = [
       { label: 'Tài khoản yêu cầu', value: params.toEmail },
@@ -821,11 +882,7 @@ export class EmailService {
       infoList,
     });
 
-    const plainText =
-      `Chào ${name},\n\n` +
-      `Mã xác thực OTP đặt lại mật khẩu của bạn là: ${params.otp}\n` +
-      `Mã có hiệu lực trong 10 phút. Tuyệt đối không chia sẻ mã này cho người khác.\n\n` +
-      `Trân trọng,\nĐội ngũ TalentCore`;
+    const plainText = renderedTemplateBody;
 
     try {
       await this.sendEmail(params.toEmail, subject, renderedHtml, plainText);
@@ -860,22 +917,33 @@ export class EmailService {
       return;
     }
 
+    const template = await this.getTemplateByType(
+      EmailTemplateType.OFFER_LETTER,
+    );
+
     const actionUrl = `${this.candidateUrl}/user/applications?tab=offers`;
+    const companyName = params.companyName || 'TalentCore';
+    const placeholders: Record<string, string> = {
+      candidateName: params.candidateName,
+      jobTitle: params.jobTitle,
+      companyName,
+      salary: params.salary || '',
+      startDate: params.startDate || '',
+      expirationDate: params.expirationDate || '',
+      workLocation: params.workLocation || '',
+      contractType: params.contractType || '',
+      actionUrl,
+    };
 
-    const subject =
-      params.customSubject?.trim() ||
-      `[TalentCore] Thư mời nhận việc - Vị trí ${params.jobTitle} - ${params.candidateName}`;
+    const subject = this.replacePlaceholders(
+      params.customSubject?.trim() || template.subject,
+      placeholders,
+    );
 
-    let bodyContent = params.customLetterHtml?.trim();
-
-    if (!bodyContent) {
-      bodyContent = `
-        <p>Kính gửi <strong>${params.candidateName}</strong>,</p>
-        <p>Thay mặt Ban lãnh đạo cùng tập thể TalentCore, chúng tôi xin chúc mừng bạn đã xuất sắc vượt qua các vòng phỏng vấn và đánh giá chuyên môn vừa qua. Chúng tôi trân trọng gửi đến bạn lời mời gia nhập đội ngũ TalentCore cho vị trí <strong>${params.jobTitle}</strong>.</p>
-        <p>Vui lòng đăng nhập vào hệ thống TalentCore để xem toàn văn thư mời nhận việc và phản hồi chấp nhận hoặc từ chối.</p>
-        <p style="margin-top: 32px;">Trân trọng,<br><strong>Phòng Nhân sự TalentCore</strong></p>
-      `.trim();
-    }
+    let bodyContent = this.replacePlaceholders(
+      params.customLetterHtml?.trim() || template.body,
+      placeholders,
+    );
 
     const smsNoticeHtml = `
       <div style="background-color: #f0fdf4; border: 1.5px dashed #86efac; border-radius: 14px; padding: 16px 20px; margin: 24px 0;">
@@ -919,8 +987,26 @@ export class EmailService {
       return;
     }
 
+    const template = await this.getTemplateByType(
+      EmailTemplateType.RE_ENGAGEMENT_INVITATION,
+    );
+
     const actionUrl = params.invitationUrl || `${this.candidateUrl}/user/applications`;
-    const subject = `[TalentCore] Lời mời cơ hội việc làm mới: ${params.jobTitle} - Dành riêng cho ${params.candidateName}`;
+    const placeholders: Record<string, string> = {
+      candidateName: params.candidateName,
+      jobTitle: params.jobTitle,
+      departmentName: params.departmentName || '',
+      salaryRange: params.salaryRange || '',
+      customNote: params.customNote?.trim() || '',
+      expiresAtDate: params.expiresAtDate || '',
+      invitationUrl: actionUrl,
+    };
+
+    const subject = this.replacePlaceholders(template.subject, placeholders);
+    const renderedTemplateBody = this.replacePlaceholders(
+      template.body,
+      placeholders,
+    );
 
     const infoList: Array<{ label: string; value: string }> = [
       { label: 'Vị trí công việc', value: params.jobTitle },
@@ -935,24 +1021,32 @@ export class EmailService {
       infoList.push({ label: 'Hạn phản hồi lời mời', value: params.expiresAtDate });
     }
 
-    let bodyContent = `
-      <p>Kính gửi <strong>${params.candidateName}</strong>,</p>
-      <p>Dựa trên hồ sơ năng lực rất ấn tượng và kết quả đánh giá nổi bật của bạn ở đợt tuyển dụng trước, Bộ phận Tuyển dụng TalentCore trân trọng gửi đến bạn lời mời tham gia ứng tuyển cơ hội mới cho vị trí <strong>${params.jobTitle}</strong>.</p>
-    `;
+    const templateUsedCustomNote = /{{\s*customNote\s*}}/i.test(template.body);
+    let bodyContent = renderedTemplateBody;
 
-    if (params.customNote?.trim()) {
-      bodyContent += `
+    if (params.customNote?.trim() && !templateUsedCustomNote) {
+      const isHtmlBody = /<\/?(div|table|tr|td|h[1-6]|ul|ol|li|p)[^>]*>/i.test(
+        renderedTemplateBody,
+      );
+      const baseHtml = isHtmlBody
+        ? renderedTemplateBody
+        : renderedTemplateBody
+            .split('\n')
+            .map((line) => line.trim())
+            .filter((line) => line.length > 0)
+            .map(
+              (line) =>
+                `<p style="margin: 0 0 12px 0; line-height: 1.65; color: #334155; font-size: 15px;">${line}</p>`,
+            )
+            .join('');
+
+      bodyContent = `${baseHtml}
         <div style="background-color: #f0fdf4; border-left: 4px solid #16a34a; padding: 14px 18px; margin: 18px 0; border-radius: 8px;">
           <p style="margin: 0 0 4px 0; font-size: 12px; font-weight: 700; color: #166534; text-transform: uppercase;">Lời nhắn từ Đội ngũ Tuyển dụng:</p>
           <p style="margin: 0; font-size: 14px; color: #14532d; line-height: 22px; font-style: italic;">"${params.customNote.trim()}"</p>
         </div>
       `;
     }
-
-    bodyContent += `
-      <p>Bạn không cần phải chuẩn bị hay nộp lại hồ sơ từ đầu. Chỉ cần bấm vào nút bên dưới để xem toàn bộ thông tin chi tiết và <strong>Xác nhận tham gia ứng tuyển (1-Click)</strong> bằng hồ sơ đã có của bạn.</p>
-      <p style="margin-top: 24px;">Trân trọng,<br><strong>Ban Tuyển dụng & Phát triển Nhân tài TalentCore</strong></p>
-    `.trim();
 
     const renderedHtml = this.generateGeneralHtmlEmail({
       title: subject,
@@ -965,7 +1059,7 @@ export class EmailService {
     });
 
     try {
-      await this.sendEmail(params.toEmail, subject, renderedHtml, bodyContent);
+      await this.sendEmail(params.toEmail, subject, renderedHtml, renderedTemplateBody);
       this.logger.log(`[Re-engagement Email] Đã gửi email mời tái ứng tuyển thành công tới ${params.toEmail}`);
     } catch (err: any) {
       this.logger.error(`[Re-engagement Email] Lỗi gửi email mời tái ứng tuyển tới ${params.toEmail}: ${err?.message || err}`);

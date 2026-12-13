@@ -27,7 +27,7 @@ const allTabs = [
     icon: Zap,
     roles: [UserRole.HR_ADMIN, UserRole.DEPARTMENT_MANAGER]
   },
-  { label: 'Email & AI', href: '/settings/email-ai', icon: Mail, roles: [UserRole.HR_ADMIN] }
+  { label: 'Email', href: '/settings/email-ai', icon: Mail, roles: [UserRole.HR_ADMIN] }
 ]
 
 export default function SettingsLayout({ children }: { children: React.ReactNode }) {
