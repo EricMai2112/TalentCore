@@ -30,33 +30,211 @@ export class AuthService {
     private readonly emailService: EmailService,
   ) {}
 
-  async register(registerDto: RegisterDto) {
-    const { email, password, confirm_password } = registerDto;
+  private getEmailVerifySecret(): string {
+    return (
+      this.configService.get<string>('JWT_SECRET_EMAIL_VERIFY_TOKEN') ||
+      this.configService.get<string>('JWT_SECRET') ||
+      'your-secret-key'
+    );
+  }
 
-    const isExistedEmail = await this.userService.findByEmail(email);
+  private async issueAndSendVerificationEmail(
+    user: UserDocument,
+    skipRateLimit = false,
+  ): Promise<void> {
+    const now = new Date();
 
-    if (isExistedEmail) {
-      throw new BadRequestException('Email đã tồn tại trong hệ thống');
+    let requestCount = user.email_verify_request_count || 0;
+    let newWindowStart = user.email_verify_request_window_start;
+
+    if (!skipRateLimit) {
+      if (user.email_verify_requested_at) {
+        const diff =
+          now.getTime() - new Date(user.email_verify_requested_at).getTime();
+        if (diff < 60 * 1000) {
+          const remain = Math.ceil((60 * 1000 - diff) / 1000);
+          throw new BadRequestException(
+            `Vui lòng đợi ${remain} giây trước khi gửi lại email xác thực.`,
+          );
+        }
+      }
+
+      const windowStart = user.email_verify_request_window_start
+        ? new Date(user.email_verify_request_window_start).getTime()
+        : 0;
+      if (!windowStart || now.getTime() - windowStart > 2 * 60 * 60 * 1000) {
+        requestCount = 0;
+        newWindowStart = now;
+      }
+
+      if (requestCount >= 5) {
+        throw new BadRequestException(
+          'Bạn đã yêu cầu gửi lại email xác thực quá nhiều lần. Vui lòng thử lại sau 2 giờ.',
+        );
+      }
+    } else if (!newWindowStart) {
+      newWindowStart = now;
     }
+
+    const verifyToken = this.jwtService.sign(
+      {
+        sub: user._id.toString(),
+        email: user.email,
+        type: 'EMAIL_VERIFY',
+      },
+      {
+        secret: this.getEmailVerifySecret(),
+        expiresIn: '30m',
+      },
+    );
+
+    await this.userService.updateUserById(user._id.toString(), {
+      email_verify_token: verifyToken,
+      email_verify_requested_at: now,
+      email_verify_request_count: requestCount + 1,
+      email_verify_request_window_start: newWindowStart || now,
+    });
+
+    await this.emailService.sendEmailVerificationEmail({
+      toEmail: user.email,
+      candidateName: user.name || user.email.split('@')[0],
+      verifyToken,
+    });
+  }
+
+  async register(registerDto: RegisterDto) {
+    const email = registerDto.email.trim().toLowerCase();
+    const { password, confirm_password } = registerDto;
 
     if (password !== confirm_password) {
       throw new BadRequestException('Mật khẩu xác nhận không khớp');
     }
 
+    const existingUser = await this.userService.findByEmail(email);
+
+    if (existingUser) {
+      if (existingUser.isEmailVerified !== false) {
+        throw new BadRequestException('Email đã tồn tại trong hệ thống');
+      }
+
+      const hashedPassword = await bcrypt.hash(password, 10);
+      await this.userService.updateUserById(existingUser._id.toString(), {
+        password: hashedPassword,
+      });
+
+      await this.issueAndSendVerificationEmail(existingUser, false);
+
+      return {
+        message:
+          'Tài khoản chưa được xác thực. Chúng tôi đã gửi lại liên kết xác thực đến email của bạn.',
+        email,
+        requiresVerification: true,
+      };
+    }
+
     const hashedPassword = await bcrypt.hash(password, 10);
 
-    await this.userService.createUser({
+    const createdUser = await this.userService.createUser({
       email,
       password: hashedPassword,
+      isEmailVerified: false,
+      authProvider: 'LOCAL',
+    });
+
+    try {
+      await this.issueAndSendVerificationEmail(createdUser, true);
+    } catch (err: any) {
+      throw new BadRequestException(
+        err?.message ||
+          'Tài khoản đã được tạo nhưng gửi email xác thực thất bại. Vui lòng thử gửi lại email xác thực.',
+      );
+    }
+
+    return {
+      message:
+        'Đăng ký tài khoản thành công! Vui lòng kiểm tra hộp thư để xác thực email trước khi đăng nhập.',
+      email,
+      requiresVerification: true,
+    };
+  }
+
+  async verifyEmail(token: string) {
+    if (!token || !token.trim()) {
+      throw new BadRequestException('Liên kết xác thực không hợp lệ.');
+    }
+
+    let payload: any;
+    try {
+      payload = this.jwtService.verify(token.trim(), {
+        secret: this.getEmailVerifySecret(),
+      });
+    } catch {
+      throw new BadRequestException(
+        'Liên kết xác thực email đã hết hạn hoặc không hợp lệ. Vui lòng yêu cầu gửi lại email xác thực.',
+      );
+    }
+
+    if (payload?.type !== 'EMAIL_VERIFY' || !payload?.sub) {
+      throw new BadRequestException('Liên kết xác thực email không hợp lệ.');
+    }
+
+    const user = await this.userService.findById(payload.sub);
+    if (!user) {
+      throw new NotFoundException('Tài khoản không tồn tại trong hệ thống.');
+    }
+
+    if (user.isEmailVerified !== false) {
+      return {
+        message: 'Email của bạn đã được xác thực trước đó. Bạn có thể đăng nhập ngay!',
+        email: user.email,
+      };
+    }
+
+    if (user.email_verify_token !== token.trim()) {
+      throw new BadRequestException(
+        'Liên kết xác thực không còn hiệu lực (đã có liên kết mới hơn được gửi). Vui lòng kiểm tra email mới nhất.',
+      );
+    }
+
+    await this.userService.updateUserById(user._id.toString(), {
+      isEmailVerified: true,
+      email_verify_token: '',
+      email_verify_requested_at: null,
+      email_verify_request_count: 0,
     });
 
     return {
-      message: 'Đăng ký người dùng thành công!',
+      message: 'Xác thực email thành công! Bạn có thể đăng nhập ngay bây giờ.',
+      email: user.email,
+    };
+  }
+
+  async resendVerificationEmail(rawEmail: string) {
+    const email = rawEmail.trim().toLowerCase();
+    const user = await this.userService.findByEmail(email);
+
+    if (!user) {
+      throw new NotFoundException('Email không tồn tại trong hệ thống.');
+    }
+
+    if (user.isEmailVerified !== false) {
+      throw new BadRequestException(
+        'Tài khoản này đã được xác thực email. Bạn có thể đăng nhập ngay.',
+      );
+    }
+
+    await this.issueAndSendVerificationEmail(user, false);
+
+    return {
+      message:
+        'Đã gửi lại liên kết xác thực đến email của bạn. Vui lòng kiểm tra hộp thư (kể cả mục Spam).',
+      email,
     };
   }
 
   async login(loginDto: LoginDto) {
-    const { email, password } = loginDto;
+    const email = loginDto.email.trim().toLowerCase();
+    const { password } = loginDto;
 
     const user = await this.userService.findByEmail(email);
 
@@ -71,6 +249,12 @@ export class AuthService {
 
     if (user.status === UserStatus.LOCKED) {
       throw new UnauthorizedException('Tài khoản của bạn đã bị khóa. Vui lòng liên hệ Quản trị viên để được hỗ trợ.');
+    }
+
+    if (user.isEmailVerified === false) {
+      throw new UnauthorizedException(
+        'Tài khoản chưa được xác thực email. Vui lòng kiểm tra hộp thư hoặc gửi lại email xác thực.',
+      );
     }
 
     const payload = {

@@ -45,6 +45,21 @@ export class User {
   @Prop({ required: false, default: 'LOCAL' })
   authProvider?: string;
 
+  @Prop({ required: false, default: true })
+  isEmailVerified?: boolean;
+
+  @Prop({ required: false })
+  email_verify_token?: string;
+
+  @Prop({ required: false, type: Date })
+  email_verify_requested_at?: Date | null;
+
+  @Prop({ required: false, default: 0 })
+  email_verify_request_count?: number;
+
+  @Prop({ required: false, type: Date })
+  email_verify_request_window_start?: Date;
+
   @Prop({ type: Types.ObjectId, ref: 'Department' })
   departmentId?: Types.ObjectId;
 

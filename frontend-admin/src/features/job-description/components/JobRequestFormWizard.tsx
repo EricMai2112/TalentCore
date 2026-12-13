@@ -509,7 +509,7 @@ export default function JobRequestFormWizard({
     setCriteria(updated)
   }
 
-  // Google Gemini AI Weight Suggestion Handler
+  // AI Weight Suggestion Handler
   const handleAiSuggestWeights = async () => {
     if (criteria.length === 0) return
     setIsAiSuggesting(true)
@@ -551,7 +551,7 @@ export default function JobRequestFormWizard({
     }
   }
 
-  // Google Gemini AI Auto-Generate JD Content Handler (Step 2)
+  // AI Auto-Generate JD Content Handler (Step 2)
   const handleAiGenerateJdContent = async (
     targetSection: 'all' | 'description' | 'requirements' | 'benefits' = 'all'
   ) => {
@@ -1071,14 +1071,18 @@ export default function JobRequestFormWizard({
         if (positionId && experienceLevel) {
           await jobDescriptionApi.deleteDraft(positionId, experienceLevel)
         }
+        showToast('Tạo tin tuyển dụng thành công!', 'success')
       } else if (mode === 'edit' && initialJob) {
         await jobDescriptionApi.updateJob(initialJob._id, payload)
+        showToast('Cập nhật tin tuyển dụng thành công!', 'success')
       }
       isSubmittedRef.current = true
       router.push('/job-description')
       router.refresh()
     } catch (err: any) {
-      setError(err.message || 'Đã xảy ra lỗi khi lưu yêu cầu tuyển dụng')
+      const errorMsg = err.message || 'Đã xảy ra lỗi khi lưu yêu cầu tuyển dụng'
+      setError(errorMsg)
+      showToast(errorMsg, 'error')
     } finally {
       setIsSubmitting(false)
     }
@@ -1438,13 +1442,13 @@ export default function JobRequestFormWizard({
 
                   {/* Weight Assistant Buttons Group */}
                   <div className="flex flex-wrap items-center gap-2.5">
-                    {/* Google Gemini AI Weight Suggestion Button */}
+                    {/* AI Weight Suggestion Button */}
                     <button
                       type="button"
                       onClick={handleAiSuggestWeights}
                       disabled={criteria.length === 0 || isAiSuggesting}
                       className="px-4 py-2 bg-gradient-to-r from-[#8B5CF6] via-[#3B82F6] to-[#06B6D4] hover:opacity-90 text-white font-bold text-xs rounded-xl transition-all cursor-pointer flex items-center gap-2 shadow-xs border border-white/30 disabled:opacity-40"
-                      title="Gemini AI phân tích vị trí và kinh nghiệm để tự động gợi ý trọng số tối ưu"
+                      title="AI phân tích vị trí và kinh nghiệm để tự động gợi ý trọng số tối ưu"
                     >
                       {isAiSuggesting ? (
                         <>
@@ -1497,7 +1501,7 @@ export default function JobRequestFormWizard({
                     </div>
                     <div className="space-y-1">
                       <span className="font-extrabold uppercase tracking-wider block text-[#8B5CF6] text-[11px]">
-                        Phân tích & Lý giải từ Google Gemini AI
+                        Phân tích & Lý giải từ AI
                       </span>
                       <p className="text-xs font-medium leading-relaxed text-slate-700">
                         {aiReasoning}
@@ -1690,12 +1694,12 @@ export default function JobRequestFormWizard({
                   onClick={() => handleAiGenerateJdContent('all')}
                   disabled={isAiGeneratingContent}
                   className="px-4 py-2 bg-gradient-to-r from-[#8B5CF6] via-[#3B82F6] to-[#06B6D4] hover:opacity-95 text-white font-bold text-xs rounded-xl transition-all cursor-pointer flex items-center gap-2 shadow-xs border border-white/30 disabled:opacity-40 shrink-0"
-                  title="Gemini AI tự động soạn thảo toàn bộ nội dung công việc"
+                  title="AI tự động soạn thảo toàn bộ nội dung công việc"
                 >
                   {isAiGeneratingContent && aiGeneratingSection === 'all' ? (
                     <>
                       <Loader2 size={15} className="animate-spin" />
-                      Gemini AI đang soạn thảo...
+                      AI đang soạn thảo...
                     </>
                   ) : (
                     <>

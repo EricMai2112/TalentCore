@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import Link from 'next/link'
 import Image from 'next/image'
-import { Eye, EyeOff, AlertTriangle } from 'lucide-react'
+import { Eye, EyeOff, AlertTriangle, CheckCircle2, RefreshCw, Loader2 } from 'lucide-react'
 import { useAuth } from '@/src/providers/AuthProvider'
 import { authApi } from '../service/auth.api'
 
@@ -18,6 +18,36 @@ export default function CandidateLoginPage() {
   const [password, setPassword] = useState('')
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [resendMessage, setResendMessage] = useState<string | null>(null)
+  const [isResending, setIsResending] = useState(false)
+  const [resendCooldown, setResendCooldown] = useState(0)
+
+  const needsEmailVerification = Boolean(
+    error && error.toLowerCase().includes('chưa được xác thực email')
+  )
+
+  useEffect(() => {
+    if (resendCooldown <= 0) return
+    const timer = setInterval(() => {
+      setResendCooldown((prev) => (prev <= 1 ? 0 : prev - 1))
+    }, 1000)
+    return () => clearInterval(timer)
+  }, [resendCooldown])
+
+  const handleResendVerification = async () => {
+    if (!email.trim() || resendCooldown > 0 || isResending) return
+    setIsResending(true)
+    setResendMessage(null)
+    try {
+      const res = await authApi.resendVerificationEmail({ email: email.trim() })
+      setResendMessage(res.message || 'Đã gửi lại liên kết xác thực đến email của bạn.')
+      setResendCooldown(60)
+    } catch (err: any) {
+      setError(err?.message || 'Không thể gửi lại email xác thực.')
+    } finally {
+      setIsResending(false)
+    }
+  }
 
   useEffect(() => {
     const errorParam = searchParams.get('error')
@@ -30,6 +60,7 @@ export default function CandidateLoginPage() {
     e.preventDefault()
     setIsLoading(true)
     setError(null)
+    setResendMessage(null)
 
     try {
       const res = await authApi.login({ email, password })
@@ -64,10 +95,38 @@ export default function CandidateLoginPage() {
 
             {/* Form */}
             <form onSubmit={handleSubmit} className="space-y-5">
+              {resendMessage && (
+                <div className="bg-emerald-50 border border-emerald-200 text-emerald-700 p-3.5 rounded-xl text-xs flex items-center gap-2.5 animate-in fade-in">
+                  <CheckCircle2 size={16} className="shrink-0" />
+                  <span className="font-semibold">{resendMessage}</span>
+                </div>
+              )}
+
               {error && (
-                <div className="bg-rose-50 border border-rose-200 text-rose-600 p-3.5 rounded-xl text-xs flex items-center gap-2.5 animate-in fade-in">
-                  <AlertTriangle size={16} className="shrink-0" />
-                  <span className="font-medium">{error}</span>
+                <div className="bg-rose-50 border border-rose-200 text-rose-600 p-3.5 rounded-xl text-xs space-y-2.5 animate-in fade-in">
+                  <div className="flex items-center gap-2.5">
+                    <AlertTriangle size={16} className="shrink-0" />
+                    <span className="font-medium">{error}</span>
+                  </div>
+                  {needsEmailVerification && email.trim() && (
+                    <button
+                      type="button"
+                      disabled={resendCooldown > 0 || isResending}
+                      onClick={handleResendVerification}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-rose-200 text-rose-700 hover:bg-rose-100/60 font-bold text-xs transition-all disabled:opacity-50 cursor-pointer"
+                    >
+                      {isResending ? (
+                        <Loader2 size={13} className="animate-spin" />
+                      ) : (
+                        <RefreshCw size={13} />
+                      )}
+                      <span>
+                        {resendCooldown > 0
+                          ? `Gửi lại email xác thực (${resendCooldown}s)`
+                          : 'Gửi lại email xác thực'}
+                      </span>
+                    </button>
+                  )}
                 </div>
               )}
 

@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useMemo } from 'react'
 import { useRouter } from 'next/navigation'
 import { Plus, GitBranch, Search } from 'lucide-react'
 import { PipelineTemplate, Stage } from '../types/pipeline.types'
@@ -125,6 +125,34 @@ export default function PipelineManager({ initialTemplates }: PipelineManagerPro
     currentPage * pageSize
   )
 
+  const defaultTemplateId = useMemo(() => {
+    const exactStandard = templates.find(
+      (t) => t.name.trim().toLowerCase() === 'standard hiring pipeline'
+    )
+    if (exactStandard) return exactStandard._id
+
+    const partialStandard = templates.find((t) =>
+      t.name.toLowerCase().includes('standard')
+    )
+    if (partialStandard) return partialStandard._id
+
+    if (templates.length === 0) return null
+    const oldest = [...templates].sort((a, b) => {
+      const timeA = new Date(a.createdAt || 0).getTime()
+      const timeB = new Date(b.createdAt || 0).getTime()
+      return timeA - timeB
+    })[0]
+    return oldest?._id ?? null
+  }, [templates])
+
+  const standardStages = useMemo(() => {
+    const standardTemplate = templates.find((t) => t._id === defaultTemplateId)
+    if (!standardTemplate) return undefined
+    return [...standardTemplate.stages]
+      .sort((a, b) => a.order - b.order)
+      .map(({ name, order, color }) => ({ name, order, color }))
+  }, [templates, defaultTemplateId])
+
   return (
     <div className="space-y-3">
       {/* Header toolbar: Search input and Action button aligned space-between */}
@@ -180,10 +208,8 @@ export default function PipelineManager({ initialTemplates }: PipelineManagerPro
         ) : (
           <>
             <div className="space-y-4">
-              {paginatedTemplates.map((template, index) => {
-                const isDefault =
-                  (currentPage === 1 && index === 0) ||
-                  template.name.toLowerCase().includes('standard')
+              {paginatedTemplates.map((template) => {
+                const isDefault = template._id === defaultTemplateId
                 return (
                   <PipelineCard
                     key={template._id}
@@ -215,6 +241,7 @@ export default function PipelineManager({ initialTemplates }: PipelineManagerPro
         onClose={() => setIsModalOpen(false)}
         onSubmit={handleModalSubmit}
         initialTemplate={editingTemplate}
+        standardStages={standardStages}
         isSubmitting={isSubmitting}
       />
 

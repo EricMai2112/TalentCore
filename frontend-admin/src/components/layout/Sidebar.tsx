@@ -61,7 +61,7 @@ const navItems: NavItem[] = [
     label: 'Thông báo',
     href: '/notifications',
     icon: Bell,
-    roles: [UserRole.HR_ADMIN, UserRole.DEPARTMENT_MANAGER]
+    roles: [UserRole.HR_ADMIN, UserRole.DEPARTMENT_MANAGER, UserRole.EMPLOYEE]
   }
 ]
 

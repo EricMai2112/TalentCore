@@ -71,16 +71,16 @@ export default function InterviewsListView({
         emptyDescription="Không tìm thấy buổi phỏng vấn nào matching với bộ lọc hiện tại. Thử thay đổi thời gian hoặc từ khóa tìm kiếm."
         emptyIcon={<CalendarIcon className="w-8 h-8 stroke-[1.5]" />}
       >
-        <table className="w-full text-left border-collapse text-xs">
+        <table className="w-full min-w-[1000px] text-left border-collapse text-xs">
           <thead className="sticky top-0 z-10 bg-white/80 backdrop-blur-lg border-b border-slate-200/60 shadow-sm">
             <tr className="text-[11px] font-semibold text-slate-600 uppercase tracking-wider">
-              <th className="px-4 py-3.5">Ứng viên</th>
-              <th className="px-4 py-3.5">Vị trí ứng tuyển</th>
-              <th className="px-4 py-3.5">Phòng ban</th>
-              <th className="px-4 py-3.5">Thời gian</th>
-              <th className="px-4 py-3.5">Người phỏng vấn</th>
-              <th className="px-4 py-3.5 text-left w-[170px] whitespace-nowrap">Trạng thái</th>
-              <th className="px-5 py-3.5 text-center">Thao tác</th>
+              <th className="px-4 py-3.5 whitespace-nowrap min-w-[210px]">Ứng viên</th>
+              <th className="px-4 py-3.5 whitespace-nowrap min-w-[140px]">Vị trí ứng tuyển</th>
+              <th className="px-4 py-3.5 whitespace-nowrap min-w-[130px]">Phòng ban</th>
+              <th className="px-4 py-3.5 whitespace-nowrap min-w-[165px]">Thời gian</th>
+              <th className="px-4 py-3.5 whitespace-nowrap min-w-[145px]">Người phỏng vấn</th>
+              <th className="px-4 py-3.5 text-left min-w-[185px] whitespace-nowrap">Trạng thái</th>
+              <th className="px-4 py-3.5 text-center w-[84px] whitespace-nowrap">Thao tác</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-200/40">

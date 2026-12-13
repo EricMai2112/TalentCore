@@ -40,8 +40,16 @@ export default function ReviewModal({
 
   if (!isOpen || !job || !mounted) return null;
 
-  const deptName = typeof job.departmentId === "object" ? job.departmentId?.name : "Chưa rõ";
-  const postedByName = typeof job.postedById === "object" ? job.postedById?.name : "Tuyển dụng";
+  const deptObj = job.departmentId && typeof job.departmentId === "object" ? job.departmentId : null;
+  const deptName = deptObj?.name || "Chưa rõ";
+  const deptManager =
+    deptObj && typeof (deptObj as any).managerId === "object"
+      ? (deptObj as any).managerId
+      : null;
+  const postedByName =
+    (job.postedById && typeof job.postedById === "object" ? job.postedById.name : null) ||
+    deptManager?.name ||
+    "Chưa xác định";
   const createdDate = job.createdAt ? new Date(job.createdAt).toISOString().split("T")[0] : "";
 
   const handleFormSubmit = async (e: React.FormEvent) => {

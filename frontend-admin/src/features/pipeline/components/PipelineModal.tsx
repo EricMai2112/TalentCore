@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useMemo } from "react";
 import { createPortal } from "react-dom";
 import {
   X,
@@ -9,9 +9,9 @@ import {
   ChevronDown,
   Trash2,
   Check,
-  Loader2,
   AlertTriangle,
   GitBranch,
+  Lock,
 } from "lucide-react";
 import { Stage, PipelineTemplate } from "../types/pipeline.types";
 import { CustomInput, CustomButton } from "@/src/components/common";
@@ -21,90 +21,165 @@ interface PipelineModalProps {
   onClose: () => void;
   onSubmit: (name: string, stages: Omit<Stage, "_id">[]) => Promise<void>;
   initialTemplate: PipelineTemplate | null;
+  standardStages?: Omit<Stage, "_id">[];
   isSubmitting: boolean;
 }
 
 const PREDEFINED_COLORS = [
   "#3b82f6", // Blue
-  "#10b981", // Emerald
-  "#6366f1", // Indigo
-  "#8b5cf6", // Violet
-  "#ec4899", // Pink
   "#f59e0b", // Amber
+  "#6366f1", // Indigo
+  "#ec4899", // Pink
+  "#10b981", // Emerald
+  "#8b5cf6", // Violet
   "#f43f5e", // Rose
   "#14b8a6", // Teal
   "#f97316", // Orange
+  "#06b6d4", // Cyan
+  "#84cc16", // Lime
   "#64748b", // Slate
 ];
 
-export default function PipelineModal({
-  isOpen,
+const STANDARD_PIPELINE_STAGES: Omit<Stage, "_id">[] = [
+  { name: "Applied", order: 1, color: "#3b82f6" },
+  { name: "Screening", order: 2, color: "#f59e0b" },
+  { name: "Department Review", order: 3, color: "#6366f1" },
+  { name: "Interview", order: 4, color: "#ec4899" },
+  { name: "Offer", order: 5, color: "#10b981" },
+  { name: "Hired", order: 6, color: "#8b5cf6" },
+];
+
+const STANDARD_STAGE_NAME_SET = new Set(
+  STANDARD_PIPELINE_STAGES.map((s) => s.name.toLowerCase())
+);
+
+const normalizeColor = (color?: string) => (color || "").trim().toLowerCase();
+
+const isProtectedStandardStage = (stageName?: string) =>
+  STANDARD_STAGE_NAME_SET.has((stageName || "").trim().toLowerCase());
+
+function buildInitialStages(
+  initialTemplate: PipelineTemplate | null,
+  standardStages?: Omit<Stage, "_id">[]
+): Omit<Stage, "_id">[] {
+  if (initialTemplate) {
+    return [...initialTemplate.stages]
+      .sort((a, b) => a.order - b.order)
+      .map(({ name, order, color }) => ({
+        name,
+        order,
+        color: normalizeColor(color) || PREDEFINED_COLORS[0],
+      }));
+  }
+
+  if (standardStages && standardStages.length >= STANDARD_PIPELINE_STAGES.length) {
+    return [...standardStages]
+      .sort((a, b) => a.order - b.order)
+      .map(({ name, color }, idx) => ({
+        name,
+        order: idx + 1,
+        color: normalizeColor(color) || PREDEFINED_COLORS[idx % PREDEFINED_COLORS.length],
+      }));
+  }
+
+  return STANDARD_PIPELINE_STAGES.map((s) => ({ ...s }));
+}
+
+export default function PipelineModal(props: PipelineModalProps) {
+  if (!props.isOpen || typeof document === "undefined") return null;
+
+  return (
+    <PipelineModalInner
+      key={props.initialTemplate?._id ?? "new-pipeline-template"}
+      {...props}
+    />
+  );
+}
+
+function PipelineModalInner({
   onClose,
   onSubmit,
   initialTemplate,
+  standardStages,
   isSubmitting,
 }: PipelineModalProps) {
-  const [isMounted, setIsMounted] = useState(false);
-  const [templateName, setTemplateName] = useState("");
-  const [stages, setStages] = useState<Omit<Stage, "_id">[]>([]);
+  const [templateName, setTemplateName] = useState(
+    () => initialTemplate?.name || ""
+  );
+  const [stages, setStages] = useState<Omit<Stage, "_id">[]>(() =>
+    buildInitialStages(initialTemplate, standardStages)
+  );
   const [newStageName, setNewStageName] = useState("");
-  const [newStageColor, setNewStageColor] = useState(PREDEFINED_COLORS[0]);
+  const [newStageColor, setNewStageColor] = useState<string>("");
   const [error, setError] = useState<string | null>(null);
 
-  useEffect(() => {
-    setIsMounted(true);
-  }, []);
+  const usedColors = useMemo(
+    () => new Set(stages.map((s) => normalizeColor(s.color)).filter(Boolean)),
+    [stages]
+  );
 
-  // Sync state with initialTemplate
-  useEffect(() => {
-    if (initialTemplate) {
-      setTemplateName(initialTemplate.name);
-      setStages(initialTemplate.stages.map(({ name, order, color }) => ({ name, order, color })));
-    } else {
-      setTemplateName("");
-      setStages([
-        { name: "Mới ứng tuyển", order: 1, color: "#3b82f6" },
-        { name: "Sàng lọc CV", order: 2, color: "#6366f1" },
-        { name: "Phỏng vấn", order: 3, color: "#f59e0b" },
-        { name: "Đề nghị tuyển dụng", order: 4, color: "#10b981" },
-        { name: "Từ chối", order: 5, color: "#f43f5e" },
-      ]);
+  const firstAvailableColor = useMemo(
+    () => PREDEFINED_COLORS.find((color) => !usedColors.has(color)) || "",
+    [usedColors]
+  );
+
+  const effectiveNewStageColor = useMemo(() => {
+    const normalized = normalizeColor(newStageColor);
+    if (normalized && !usedColors.has(normalized)) {
+      return normalized;
     }
-    setNewStageName("");
-    setNewStageColor(PREDEFINED_COLORS[0]);
-    setError(null);
-  }, [initialTemplate, isOpen]);
-
-  if (!isOpen || !isMounted) return null;
+    return firstAvailableColor;
+  }, [newStageColor, usedColors, firstAvailableColor]);
 
   // Add new stage
   const handleAddStage = () => {
-    if (!newStageName.trim()) {
+    const trimmedName = newStageName.trim();
+    if (!trimmedName) {
       setError("Vui lòng nhập tên giai đoạn");
       return;
     }
 
+    const isDuplicateName = stages.some(
+      (st) => st.name.trim().toLowerCase() === trimmedName.toLowerCase()
+    );
+    if (isDuplicateName) {
+      setError(`Giai đoạn "${trimmedName}" đã tồn tại trong quy trình`);
+      return;
+    }
+
+    if (!effectiveNewStageColor) {
+      setError("Đã sử dụng hết bảng màu khả dụng cho các giai đoạn");
+      return;
+    }
+
     const newStage: Omit<Stage, "_id"> = {
-      name: newStageName.trim(),
+      name: trimmedName,
       order: stages.length + 1,
-      color: newStageColor,
+      color: effectiveNewStageColor,
     };
 
     setStages((prev) => [...prev, newStage]);
     setNewStageName("");
-    setNewStageColor(PREDEFINED_COLORS[0]);
+    setNewStageColor("");
     setError(null);
   };
 
-  // Remove stage
+  // Remove custom stage only (protected standard stages cannot be removed)
   const handleRemoveStage = (index: number) => {
-    if (stages.length <= 1) {
-      setError("Quy trình phải có ít nhất một giai đoạn");
+    const target = stages[index];
+    if (!target) return;
+
+    if (isProtectedStandardStage(target.name)) {
+      setError(`Không thể xóa giai đoạn mặc định "${target.name}"`);
+      return;
+    }
+
+    if (stages.length <= STANDARD_PIPELINE_STAGES.length) {
+      setError(`Quy trình phải có tối thiểu ${STANDARD_PIPELINE_STAGES.length} giai đoạn mặc định`);
       return;
     }
 
     const updated = stages.filter((_, idx) => idx !== index);
-    // Reorder
     const reordered = updated.map((st, idx) => ({ ...st, order: idx + 1 }));
     setStages(reordered);
     setError(null);
@@ -120,22 +195,30 @@ export default function PipelineModal({
     newStages[index] = newStages[targetIndex];
     newStages[targetIndex] = temp;
 
-    // Recalculate order values
     const reordered = newStages.map((st, idx) => ({ ...st, order: idx + 1 }));
     setStages(reordered);
   };
 
-  // Update inline stage name
+  // Update inline stage name (custom stages only)
   const handleUpdateStageName = (index: number, name: string) => {
+    if (isProtectedStandardStage(stages[index]?.name)) return;
     setStages((prev) =>
       prev.map((stage, idx) => (idx === index ? { ...stage, name } : stage))
     );
   };
 
-  // Update inline stage color
+  // Update inline stage color (prevent duplicate colors with other stages)
   const handleUpdateStageColor = (index: number, color: string) => {
+    const normalized = normalizeColor(color);
+    const isUsedByOther = stages.some(
+      (st, idx) => idx !== index && normalizeColor(st.color) === normalized
+    );
+    if (isUsedByOther) return;
+
     setStages((prev) =>
-      prev.map((stage, idx) => (idx === index ? { ...stage, color } : stage))
+      prev.map((stage, idx) =>
+        idx === index ? { ...stage, color: normalized } : stage
+      )
     );
   };
 
@@ -149,8 +232,8 @@ export default function PipelineModal({
       return;
     }
 
-    if (stages.length === 0) {
-      setError("Quy trình cần ít nhất một giai đoạn");
+    if (stages.length < STANDARD_PIPELINE_STAGES.length) {
+      setError(`Quy trình cần tối thiểu ${STANDARD_PIPELINE_STAGES.length} giai đoạn chuẩn`);
       return;
     }
 
@@ -160,10 +243,21 @@ export default function PipelineModal({
       return;
     }
 
+    const currentNames = new Set(stages.map((st) => st.name.trim().toLowerCase()));
+    const missingStandard = STANDARD_PIPELINE_STAGES.filter(
+      (std) => !currentNames.has(std.name.toLowerCase())
+    );
+    if (missingStandard.length > 0) {
+      setError(
+        `Thiếu giai đoạn mặc định bắt buộc: ${missingStandard.map((s) => s.name).join(", ")}`
+      );
+      return;
+    }
+
     try {
       await onSubmit(templateName.trim(), stages);
-    } catch (err: any) {
-      setError(err.message || "Đã có lỗi xảy ra");
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : "Đã có lỗi xảy ra");
     }
   };
 
@@ -189,7 +283,9 @@ export default function PipelineModal({
               <h3 className="text-base font-bold text-slate-900">
                 {initialTemplate ? "Cập nhật Pipeline Template" : "Tạo Pipeline Template mới"}
               </h3>
-              <p className="text-xs text-slate-500">Quy trình các giai đoạn tuyển dụng ứng viên</p>
+              <p className="text-xs text-slate-500">
+                Quy trình gồm tối thiểu 6 giai đoạn chuẩn và các giai đoạn mở rộng
+              </p>
             </div>
           </div>
           <button
@@ -221,76 +317,137 @@ export default function PipelineModal({
 
           {/* Stages List */}
           <div className="space-y-2">
-            <label className="text-xs font-bold text-slate-600 uppercase tracking-wider">
-              Các giai đoạn (kéo mũi tên để sắp xếp thứ tự)
-            </label>
+            <div className="flex items-center justify-between gap-2">
+              <label className="text-xs font-bold text-slate-600 uppercase tracking-wider">
+                Các giai đoạn ({stages.length})
+              </label>
+              <span className="text-[11px] font-medium text-slate-400">
+                6 giai đoạn chuẩn không thể xóa
+              </span>
+            </div>
 
             <div className="space-y-2.5 max-h-[300px] overflow-y-auto pr-1 [scrollbar-width:thin]">
-              {stages.map((stage, idx) => (
-                <div
-                  key={idx}
-                  className="flex items-center justify-between bg-slate-50/80 border border-slate-100 rounded-2xl p-3 shadow-3xs"
-                >
-                  <div className="flex items-center gap-3 flex-1 min-w-0 mr-3">
-                    <span className="w-7 h-7 rounded-xl bg-blue-50 border border-blue-100 text-blue-600 font-bold text-xs flex items-center justify-center shrink-0">
-                      {idx + 1}
-                    </span>
-                    <input
-                      type="text"
-                      value={stage.name}
-                      onChange={(e) => handleUpdateStageName(idx, e.target.value)}
-                      className="bg-transparent border-b border-transparent hover:border-slate-300 focus:border-blue-500 focus:bg-white focus:outline-none rounded px-2 py-1 text-slate-800 font-semibold text-sm flex-grow min-w-0 transition-colors"
-                      placeholder="Tên giai đoạn"
-                      required
-                    />
-                  </div>
+              {stages.map((stage, idx) => {
+                const isProtected = isProtectedStandardStage(stage.name);
+                const stageHex = normalizeColor(stage.color) || PREDEFINED_COLORS[0];
 
-                  <div className="flex items-center gap-3 shrink-0">
-                    {/* Inline color picker */}
-                    <div className="flex items-center gap-1 bg-white border border-slate-100 rounded-xl p-1 shadow-3xs">
-                      {PREDEFINED_COLORS.slice(0, 6).map((color) => (
-                        <button
-                          key={color}
-                          type="button"
-                          onClick={() => handleUpdateStageColor(idx, color)}
-                          className={`w-3.5 h-3.5 rounded-full transition-transform hover:scale-125 cursor-pointer ${
-                            stage.color === color ? 'ring-2 ring-blue-500 ring-offset-1 scale-110' : ''
-                          }`}
-                          style={{ backgroundColor: color }}
+                return (
+                  <div
+                    key={`${stage.name}-${idx}`}
+                    className="flex items-center justify-between bg-slate-50/80 border border-slate-100 rounded-2xl p-3 shadow-3xs gap-2"
+                  >
+                    <div className="flex items-center gap-2.5 flex-1 min-w-0">
+                      <span
+                        className="w-7 h-7 rounded-xl border font-bold text-xs flex items-center justify-center shrink-0"
+                        style={{
+                          backgroundColor: `${stageHex}18`,
+                          borderColor: `${stageHex}45`,
+                          color: stageHex,
+                        }}
+                      >
+                        {idx + 1}
+                      </span>
+
+                      {isProtected ? (
+                        <div className="flex items-center gap-1.5 min-w-0 px-2 py-1">
+                          <span
+                            className="text-slate-800 font-semibold text-sm truncate"
+                            title={stage.name}
+                          >
+                            {stage.name}
+                          </span>
+                        </div>
+                      ) : (
+                        <input
+                          type="text"
+                          value={stage.name}
+                          onChange={(e) => handleUpdateStageName(idx, e.target.value)}
+                          className="bg-transparent border-b border-transparent hover:border-slate-300 focus:border-blue-500 focus:bg-white focus:outline-none rounded px-2 py-1 text-slate-800 font-semibold text-sm flex-grow min-w-0 transition-colors"
+                          placeholder="Tên giai đoạn"
+                          required
                         />
-                      ))}
+                      )}
                     </div>
 
-                    {/* Reorder and Delete buttons */}
-                    <div className="flex items-center gap-0.5">
-                      <button
-                        type="button"
-                        disabled={idx === 0}
-                        onClick={() => handleMoveStage(idx, "up")}
-                        className="p-1 text-slate-400 hover:text-blue-600 disabled:opacity-20 disabled:hover:text-slate-400 rounded-lg transition-colors cursor-pointer"
-                      >
-                        <ChevronUp size={16} />
-                      </button>
-                      <button
-                        type="button"
-                        disabled={idx === stages.length - 1}
-                        onClick={() => handleMoveStage(idx, "down")}
-                        className="p-1 text-slate-400 hover:text-blue-600 disabled:opacity-20 disabled:hover:text-slate-400 rounded-lg transition-colors cursor-pointer"
-                      >
-                        <ChevronDown size={16} />
-                      </button>
-                      <button
-                        type="button"
-                        disabled={stages.length <= 1}
-                        onClick={() => handleRemoveStage(idx)}
-                        className="p-1 text-slate-400 hover:text-rose-500 disabled:opacity-20 disabled:hover:text-slate-400 rounded-lg transition-colors ml-1 cursor-pointer"
-                      >
-                        <Trash2 size={15} />
-                      </button>
+                    <div className="flex items-center gap-2.5 shrink-0">
+                      {/* Full 12-color inline picker (2 rows x 6 cols, used colors dimmed & disabled) */}
+                      <div className="grid grid-cols-6 gap-1 bg-white border border-slate-100 rounded-xl p-1.5 shadow-3xs">
+                        {PREDEFINED_COLORS.map((color) => {
+                          const isCurrent = stageHex === color;
+                          const isUsedByOther = stages.some(
+                            (st, stIdx) =>
+                              stIdx !== idx && normalizeColor(st.color) === color
+                          );
+
+                          return (
+                            <button
+                              key={color}
+                              type="button"
+                              disabled={isUsedByOther}
+                              onClick={() => handleUpdateStageColor(idx, color)}
+                              title={
+                                isUsedByOther
+                                  ? "Màu này đã được sử dụng ở giai đoạn khác"
+                                  : isCurrent
+                                  ? "Màu đang chọn"
+                                  : "Chọn màu này"
+                              }
+                              className={`w-3.5 h-3.5 rounded-full transition-all ${
+                                isUsedByOther
+                                  ? "opacity-20 cursor-not-allowed"
+                                  : isCurrent
+                                  ? "ring-2 ring-blue-500 ring-offset-1 scale-110 cursor-pointer"
+                                  : "hover:scale-125 cursor-pointer"
+                              }`}
+                              style={{ backgroundColor: color }}
+                            />
+                          );
+                        })}
+                      </div>
+
+                      {/* Reorder and Delete / Lock buttons */}
+                      <div className="flex items-center gap-0.5">
+                        <button
+                          type="button"
+                          disabled={idx === 0}
+                          onClick={() => handleMoveStage(idx, "up")}
+                          className="p-1 text-slate-400 hover:text-blue-600 disabled:opacity-20 disabled:hover:text-slate-400 rounded-lg transition-colors cursor-pointer"
+                          title="Di chuyển lên"
+                        >
+                          <ChevronUp size={16} />
+                        </button>
+                        <button
+                          type="button"
+                          disabled={idx === stages.length - 1}
+                          onClick={() => handleMoveStage(idx, "down")}
+                          className="p-1 text-slate-400 hover:text-blue-600 disabled:opacity-20 disabled:hover:text-slate-400 rounded-lg transition-colors cursor-pointer"
+                          title="Di chuyển xuống"
+                        >
+                          <ChevronDown size={16} />
+                        </button>
+
+                        {isProtected ? (
+                          <span
+                            className="p-1 text-slate-300 ml-1 inline-flex items-center justify-center cursor-not-allowed"
+                            title="Giai đoạn mặc định của hệ thống — không thể xóa"
+                          >
+                            <Lock size={14} />
+                          </span>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={() => handleRemoveStage(idx)}
+                            className="p-1 text-slate-400 hover:text-rose-500 rounded-lg transition-colors ml-1 cursor-pointer"
+                            title="Xóa giai đoạn"
+                          >
+                            <Trash2 size={15} />
+                          </button>
+                        )}
+                      </div>
                     </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
 
@@ -313,6 +470,7 @@ export default function PipelineModal({
               <CustomButton
                 type="button"
                 onClick={handleAddStage}
+                disabled={!effectiveNewStageColor}
                 variant="primary"
                 size="sm"
                 icon={<Plus size={15} />}
@@ -327,18 +485,42 @@ export default function PipelineModal({
                 Màu sắc:
               </span>
               <div className="flex items-center gap-1.5 flex-wrap">
-                {PREDEFINED_COLORS.map((color) => (
-                  <button
-                    key={color}
-                    type="button"
-                    onClick={() => setNewStageColor(color)}
-                    className={`w-4 h-4 rounded-full transition-transform hover:scale-125 cursor-pointer ${
-                      newStageColor === color ? 'ring-2 ring-blue-500 ring-offset-1 scale-110' : ''
-                    }`}
-                    style={{ backgroundColor: color }}
-                  />
-                ))}
+                {PREDEFINED_COLORS.map((color) => {
+                  const isUsed = usedColors.has(color);
+                  const isSelected = !isUsed && effectiveNewStageColor === color;
+
+                  return (
+                    <button
+                      key={color}
+                      type="button"
+                      disabled={isUsed}
+                      onClick={() => {
+                        if (!isUsed) setNewStageColor(color);
+                      }}
+                      title={
+                        isUsed
+                          ? "Màu này đã được sử dụng"
+                          : isSelected
+                          ? "Màu đang chọn cho giai đoạn mới"
+                          : "Chọn màu này"
+                      }
+                      className={`w-4 h-4 rounded-full transition-all ${
+                        isUsed
+                          ? "opacity-20 cursor-not-allowed"
+                          : isSelected
+                          ? "ring-2 ring-blue-500 ring-offset-1 scale-110 cursor-pointer"
+                          : "hover:scale-125 cursor-pointer"
+                      }`}
+                      style={{ backgroundColor: color }}
+                    />
+                  );
+                })}
               </div>
+              {!effectiveNewStageColor && (
+                <span className="text-[11px] font-medium text-amber-600">
+                  Đã sử dụng hết bảng màu
+                </span>
+              )}
             </div>
           </div>
         </form>

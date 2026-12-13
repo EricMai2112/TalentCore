@@ -1,10 +1,10 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import Image from 'next/image'
-import { Eye, EyeOff, AlertTriangle, CheckCircle2, Loader2 } from 'lucide-react'
+import { Eye, EyeOff, AlertTriangle, CheckCircle2, Loader2, MailCheck, RefreshCw } from 'lucide-react'
 import { authApi } from '../service/auth.api'
 
 export default function CandidateRegisterPage() {
@@ -22,6 +22,32 @@ export default function CandidateRegisterPage() {
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [successMessage, setSuccessMessage] = useState<string | null>(null)
+  const [verificationEmail, setVerificationEmail] = useState<string | null>(null)
+  const [resendCooldown, setResendCooldown] = useState<number>(0)
+  const [isResending, setIsResending] = useState(false)
+
+  useEffect(() => {
+    if (resendCooldown <= 0) return
+    const timer = setInterval(() => {
+      setResendCooldown((prev) => (prev <= 1 ? 0 : prev - 1))
+    }, 1000)
+    return () => clearInterval(timer)
+  }, [resendCooldown])
+
+  const handleResendVerification = async () => {
+    if (!verificationEmail || resendCooldown > 0 || isResending) return
+    setIsResending(true)
+    setError(null)
+    try {
+      const res = await authApi.resendVerificationEmail({ email: verificationEmail })
+      setSuccessMessage(res.message || 'Đã gửi lại liên kết xác thực đến email của bạn.')
+      setResendCooldown(60)
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : 'Không thể gửi lại email xác thực.')
+    } finally {
+      setIsResending(false)
+    }
+  }
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target
@@ -56,10 +82,19 @@ export default function CandidateRegisterPage() {
         confirm_password: form.confirm_password
       })
 
-      setSuccessMessage(res.message || 'Đăng ký tài khoản thành công! Đang chuyển hướng...')
-      setTimeout(() => {
-        router.push('/login')
-      }, 1500)
+      if (res.requiresVerification !== false) {
+        setVerificationEmail(res.email || form.email.trim().toLowerCase())
+        setSuccessMessage(
+          res.message ||
+            'Đăng ký thành công! Vui lòng kiểm tra hộp thư để xác thực email trước khi đăng nhập.'
+        )
+        setResendCooldown(60)
+      } else {
+        setSuccessMessage(res.message || 'Đăng ký tài khoản thành công! Đang chuyển hướng...')
+        setTimeout(() => {
+          router.push('/login')
+        }, 1500)
+      }
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : 'Đăng ký thất bại. Vui lòng thử lại!')
     } finally {
@@ -103,7 +138,51 @@ export default function CandidateRegisterPage() {
               </div>
             )}
 
-            {/* Form */}
+            {/* Form hoặc Màn hình chờ xác thực email */}
+            {verificationEmail ? (
+              <div className="bg-blue-50/70 border border-blue-200/80 rounded-2xl p-5 space-y-4 text-center animate-in fade-in">
+                <div className="w-12 h-12 rounded-2xl bg-blue-600/10 text-blue-600 flex items-center justify-center mx-auto">
+                  <MailCheck size={24} />
+                </div>
+                <div className="space-y-1.5">
+                  <h3 className="text-base font-bold text-slate-900">
+                    Kiểm tra hộp thư của bạn
+                  </h3>
+                  <p className="text-xs text-slate-600 leading-relaxed">
+                    Chúng tôi đã gửi liên kết xác thực tài khoản đến{' '}
+                    <span className="font-bold text-slate-900">{verificationEmail}</span>.
+                    Vui lòng mở email và nhấn vào nút xác thực (hiệu lực trong 30 phút).
+                  </p>
+                </div>
+
+                <div className="space-y-2.5 pt-1">
+                  <button
+                    type="button"
+                    disabled={resendCooldown > 0 || isResending}
+                    onClick={handleResendVerification}
+                    className="w-full py-2.5 px-4 bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-xs font-bold rounded-xl transition-all flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                  >
+                    {isResending ? (
+                      <Loader2 size={14} className="animate-spin" />
+                    ) : (
+                      <RefreshCw size={14} />
+                    )}
+                    <span>
+                      {resendCooldown > 0
+                        ? `Gửi lại email xác thực (${resendCooldown}s)`
+                        : 'Gửi lại email xác thực'}
+                    </span>
+                  </button>
+
+                  <Link
+                    href="/login"
+                    className="w-full py-2.5 px-4 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-xl transition-all inline-flex items-center justify-center shadow-md shadow-blue-500/20"
+                  >
+                    Đi tới trang Đăng nhập
+                  </Link>
+                </div>
+              </div>
+            ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
               {/* Email */}
               <div className="space-y-1">
@@ -220,6 +299,7 @@ export default function CandidateRegisterPage() {
                 )}
               </button>
             </form>
+            )}
 
             {/* Divider */}
             <div className="relative my-5">

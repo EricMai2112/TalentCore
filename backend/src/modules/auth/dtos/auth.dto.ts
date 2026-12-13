@@ -104,3 +104,15 @@ export class ResetPasswordWithOtpDto {
     @IsNotEmpty({ message: 'Vui lòng xác nhận mật khẩu mới' })
     confirm_password: string;
 }
+
+export class VerifyEmailDto {
+    @IsString({ message: 'Mã xác thực email không hợp lệ' })
+    @IsNotEmpty({ message: 'Mã xác thực email không được để trống' })
+    token: string;
+}
+
+export class ResendVerificationEmailDto {
+    @IsEmail({}, { message: 'Email không đúng định dạng' })
+    @IsNotEmpty({ message: 'Email không được để trống' })
+    email: string;
+}

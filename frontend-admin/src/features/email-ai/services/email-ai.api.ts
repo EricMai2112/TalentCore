@@ -1,7 +1,6 @@
 import { apiClient } from "@/src/lib/api-client";
 import {
   EmailTemplate,
-  CreateEmailTemplateDto,
   UpdateEmailTemplateDto,
 } from "../types/email-ai.types";
 
@@ -21,17 +20,13 @@ export const emailAiApi = {
     return res.data;
   },
 
-  createTemplate: async (data: CreateEmailTemplateDto): Promise<EmailTemplate> => {
-    const res = await apiClient.post<ApiResponse<EmailTemplate>>("/email-templates", data);
-    return res.data;
-  },
-
   updateTemplate: async (id: string, data: UpdateEmailTemplateDto): Promise<EmailTemplate> => {
     const res = await apiClient.put<ApiResponse<EmailTemplate>>(`/email-templates/${id}`, data);
     return res.data;
   },
 
-  deleteTemplate: async (id: string): Promise<void> => {
-    await apiClient.delete(`/email-templates/${id}`);
+  resetTemplate: async (id: string): Promise<EmailTemplate> => {
+    const res = await apiClient.post<ApiResponse<EmailTemplate>>(`/email-templates/${id}/reset`, {});
+    return res.data;
   },
 };

@@ -23,7 +23,7 @@ export class PositionController {
         private readonly positionService: PositionService,
     ) {}
 
-    @Roles(UserRole.HR_ADMIN)
+    @Roles(UserRole.HR_ADMIN, UserRole.DEPARTMENT_MANAGER)
     @Post()
     async create(
         @Body() createPositionDto: CreatePositionDto,
@@ -53,7 +53,7 @@ export class PositionController {
         return this.positionService.findOne(id);
     }
 
-    @Roles(UserRole.HR_ADMIN)
+    @Roles(UserRole.HR_ADMIN, UserRole.DEPARTMENT_MANAGER)
     @Patch(':id')
     async update(
         @Param('id') id: string,
@@ -65,7 +65,7 @@ export class PositionController {
         );
     }
 
-    @Roles(UserRole.HR_ADMIN)
+    @Roles(UserRole.HR_ADMIN, UserRole.DEPARTMENT_MANAGER)
     @Delete(':id')
     async remove(
         @Param('id') id: string,
@@ -73,7 +73,7 @@ export class PositionController {
         return this.positionService.removePosition(id);
     }
 
-    @Roles(UserRole.HR_ADMIN)
+    @Roles(UserRole.HR_ADMIN, UserRole.DEPARTMENT_MANAGER)
     @Post(':positionId/skills/:skillId')
     async addSkill(
       @Param('positionId') positionId: string,
@@ -85,7 +85,7 @@ export class PositionController {
       );
     }
 
-    @Roles(UserRole.HR_ADMIN)
+    @Roles(UserRole.HR_ADMIN, UserRole.DEPARTMENT_MANAGER)
     @Delete(':positionId/skills/:skillId')
     async removeSkill(
       @Param('positionId') positionId: string,
