@@ -54,9 +54,24 @@ export default function CvParsingPreviewModal({
   const handleApply = async () => {
     setIsApplying(true);
     try {
+      const rawPhone =
+        typeof parsedData.phone === "string"
+          ? parsedData.phone.replace(/[\s.-]/g, "").trim()
+          : "";
+      const isValidPhone =
+        /^(0|\+?84)(3|5|7|8|9)\d{8}$/.test(rawPhone) ||
+        /^\+[1-9]\d{7,14}$/.test(rawPhone);
+      const normalizedPhone = isValidPhone
+        ? rawPhone.startsWith("84")
+          ? `+${rawPhone}`
+          : rawPhone
+        : undefined;
+
+      const { phone: _ignoredPhone, ...restParsedData } = parsedData;
       const payloadToSave = {
-      ...parsedData,
-      name: parsedData.fullName || parsedData.name || undefined,
+        ...restParsedData,
+        name: parsedData.fullName || parsedData.name || undefined,
+        ...(normalizedPhone ? { phone: normalizedPhone } : {}),
       };
       const updated = await saveProfile(payloadToSave);
       onSuccess(updated);

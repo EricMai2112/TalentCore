@@ -41,7 +41,24 @@ export default function EditPersonalInfoModal({
   const [address, setAddress] = useState("");
   const [summary, setSummary] = useState("");
   const [socialLinks, setSocialLinks] = useState<SocialLinkItem[]>([]);
+  const [phoneError, setPhoneError] = useState<string | null>(null);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const normalizePhone = (raw: string) => raw.replace(/[\s.-]/g, "").trim();
+
+  const validatePhone = (raw: string): string | null => {
+    const cleaned = normalizePhone(raw);
+    if (!cleaned) {
+      return "Vui lòng nhập số điện thoại liên hệ (bắt buộc để nhận mã OTP).";
+    }
+    const vnPhoneRegex = /^(0|\+?84)(3|5|7|8|9)\d{8}$/;
+    const e164Regex = /^\+[1-9]\d{7,14}$/;
+    if (!vnPhoneRegex.test(cleaned) && !e164Regex.test(cleaned)) {
+      return "Số điện thoại không đúng định dạng (VD: 0987654321 hoặc +84987654321).";
+    }
+    return null;
+  };
 
   useEffect(() => {
     if (isOpen) {
@@ -49,6 +66,8 @@ export default function EditPersonalInfoModal({
       setAddress(profile?.address || "");
       setSummary(profile?.summary || "");
       setSocialLinks(profile?.socialLinks ? [...profile.socialLinks] : []);
+      setPhoneError(null);
+      setSubmitError(null);
 
       const existingName =
         typeof profile?.userId === "object" && profile?.userId !== null
@@ -100,14 +119,27 @@ export default function EditPersonalInfoModal({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setSubmitError(null);
+
+    const validationError = validatePhone(phone);
+    if (validationError) {
+      setPhoneError(validationError);
+      return;
+    }
+
+    setPhoneError(null);
     setIsSubmitting(true);
     try {
       const cleanSocialLinks = socialLinks.filter((s) => s.url.trim() !== "");
+      let normalizedPhone = normalizePhone(phone);
+      if (normalizedPhone.startsWith("84")) {
+        normalizedPhone = `+${normalizedPhone}`;
+      }
 
       const payload = {
         name: name.trim(),
         headline: headline.trim(),
-        phone: phone.trim(),
+        phone: normalizedPhone,
         address: address.trim(),
         summary: summary.trim(),
         socialLinks: cleanSocialLinks,
@@ -116,11 +148,14 @@ export default function EditPersonalInfoModal({
       const response = await saveProfile(payload);
 
       const updatedData = (response as any)?.data || response || payload;
-      
+
       onSuccess(updatedData);
       onClose();
-    } catch (error) {
+    } catch (error: any) {
       console.error("Cập nhật thông tin cá nhân thất bại:", error);
+      setSubmitError(
+        error?.message || "Không thể lưu thông tin cá nhân. Vui lòng thử lại."
+      );
     } finally {
       setIsSubmitting(false);
     }
@@ -159,6 +194,11 @@ export default function EditPersonalInfoModal({
 
         {/* Form Body */}
         <form onSubmit={handleSubmit} className="space-y-4 overflow-y-auto pr-1 flex-1">
+          {submitError && (
+            <div className="p-3 bg-rose-50 border border-rose-200 rounded-xl text-xs font-semibold text-rose-600">
+              {submitError}
+            </div>
+          )}
           {/* Họ và tên & Chức danh */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div className="space-y-1.5">
@@ -194,15 +234,26 @@ export default function EditPersonalInfoModal({
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div className="space-y-1.5">
               <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider">
-                Số điện thoại liên hệ
+                Số điện thoại liên hệ <span className="text-rose-500">*</span>
               </label>
               <input
                 type="tel"
+                required
                 value={phone}
-                onChange={(e) => setPhone(e.target.value)}
+                onChange={(e) => {
+                  setPhone(e.target.value);
+                  if (phoneError) setPhoneError(null);
+                }}
                 placeholder="VD: 0987654321"
-                className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:bg-white focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-none transition-all"
+                className={`w-full px-4 py-2.5 bg-slate-50 border rounded-xl text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:bg-white focus:ring-2 outline-none transition-all ${
+                  phoneError
+                    ? "border-rose-400 focus:ring-rose-500/20 focus:border-rose-500"
+                    : "border-slate-200 focus:ring-blue-500/20 focus:border-blue-500"
+                }`}
               />
+              {phoneError && (
+                <p className="text-[11px] font-semibold text-rose-600">{phoneError}</p>
+              )}
             </div>
 
             <div className="space-y-1.5">

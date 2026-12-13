@@ -54,7 +54,23 @@ export const EditPersonalModal: React.FC<EditPersonalModalProps> = ({
   const [address, setAddress] = useState('');
   const [summary, setSummary] = useState('');
   const [socialLinks, setSocialLinks] = useState<SocialLinkItem[]>([]);
+  const [phoneError, setPhoneError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
+
+  const normalizePhone = (raw: string) => raw.replace(/[\s.-]/g, '').trim();
+
+  const validatePhone = (raw: string): string | null => {
+    const cleaned = normalizePhone(raw);
+    if (!cleaned) {
+      return 'Vui lòng nhập số điện thoại (bắt buộc để nhận mã OTP).';
+    }
+    const vnPhoneRegex = /^(0|\+?84)(3|5|7|8|9)\d{8}$/;
+    const e164Regex = /^\+[1-9]\d{7,14}$/;
+    if (!vnPhoneRegex.test(cleaned) && !e164Regex.test(cleaned)) {
+      return 'Số điện thoại không đúng định dạng (VD: 0987654321).';
+    }
+    return null;
+  };
 
   useEffect(() => {
     if (visible && profile) {
@@ -74,6 +90,7 @@ export const EditPersonalModal: React.FC<EditPersonalModalProps> = ({
       setAddress(profile.address || '');
       setSummary(profile.summary || '');
       setSocialLinks(profile.socialLinks ? [...profile.socialLinks] : []);
+      setPhoneError(null);
     }
   }, [visible, profile, defaultName, defaultPhone]);
 
@@ -92,18 +109,31 @@ export const EditPersonalModal: React.FC<EditPersonalModalProps> = ({
   };
 
   const handleSave = async () => {
+    const validationError = validatePhone(phone);
+    if (validationError) {
+      setPhoneError(validationError);
+      return;
+    }
+
+    setPhoneError(null);
+    let normalizedPhone = normalizePhone(phone);
+    if (normalizedPhone.startsWith('84')) {
+      normalizedPhone = `+${normalizedPhone}`;
+    }
+
     try {
       setSaving(true);
       await onSave({
         name: name.trim(),
         headline: headline.trim(),
-        phone: phone.trim(),
+        phone: normalizedPhone,
         address: address.trim(),
         summary: summary.trim(),
         socialLinks: socialLinks.filter((item) => item.url.trim().length > 0),
       });
       onClose();
-    } catch {
+    } catch (err: any) {
+      setPhoneError(err?.message || 'Không thể lưu thông tin. Vui lòng thử lại.');
     } finally {
       setSaving(false);
     }
@@ -148,15 +178,19 @@ export const EditPersonalModal: React.FC<EditPersonalModalProps> = ({
 
             <View style={styles.row}>
               <View style={[styles.inputGroup, styles.col]}>
-                <Text style={styles.label}>Số điện thoại</Text>
+                <Text style={styles.label}>Số điện thoại *</Text>
                 <TextInput
-                  style={styles.input}
+                  style={[styles.input, phoneError ? styles.inputError : undefined]}
                   placeholder="0912345678"
                   placeholderTextColor="#94a3b8"
                   keyboardType="phone-pad"
                   value={phone}
-                  onChangeText={setPhone}
+                  onChangeText={(val) => {
+                    setPhone(val);
+                    if (phoneError) setPhoneError(null);
+                  }}
                 />
+                {phoneError && <Text style={styles.errorText}>{phoneError}</Text>}
               </View>
 
               <View style={[styles.inputGroup, styles.col]}>
@@ -321,6 +355,15 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: '#0f172a',
     backgroundColor: '#f8fafc',
+  },
+  inputError: {
+    borderColor: '#ef4444',
+  },
+  errorText: {
+    marginTop: 4,
+    fontSize: 11,
+    fontWeight: '600',
+    color: '#dc2626',
   },
   textArea: {
     minHeight: 130,
