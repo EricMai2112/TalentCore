@@ -305,8 +305,8 @@ export default function EditCustomSectionModal({
             </div>
           </div>
 
-          {/* Action Buttons */}
-          <div className="flex items-center justify-between pt-4 border-t border-slate-100 shrink-0">
+          {/* Action Buttons - Sticky pinned bottom */}
+          <div className="sticky bottom-0 z-10 bg-white flex items-center justify-between pt-4 pb-1 border-t border-[#e6eff8]">
             {isEditMode ? (
               <button
                 type="button"
@@ -324,14 +324,14 @@ export default function EditCustomSectionModal({
                 type="button"
                 onClick={onClose}
                 disabled={isSubmitting}
-                className="px-5 py-2.5 rounded-xl border border-slate-200 text-slate-600 font-semibold text-xs hover:bg-slate-50 disabled:opacity-50 cursor-pointer transition-colors"
+                className="px-5 py-2.5 rounded-xl border border-[#c7dcf0] text-[#3b526b] font-bold text-xs hover:bg-[#f5f9fe] disabled:opacity-50 cursor-pointer transition-colors"
               >
                 Hủy
               </button>
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-md shadow-blue-500/20 active:scale-95 disabled:opacity-50 cursor-pointer flex items-center gap-1.5 transition-all"
+                className="px-6 py-2.5 rounded-xl tc-btn-primary text-white font-extrabold text-xs disabled:opacity-50 cursor-pointer flex items-center gap-1.5"
               >
                 {isSubmitting ? (
                   <>

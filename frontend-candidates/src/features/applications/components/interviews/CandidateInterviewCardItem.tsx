@@ -99,8 +99,8 @@ export function CandidateInterviewCardItem({
       case 'IN_PROGRESS':
       default:
         return (
-          <span className="px-3 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200 inline-flex items-center gap-1.5 shrink-0">
-            <span className="w-1.5 h-1.5 rounded-full bg-indigo-600 animate-pulse" />
+          <span className="px-3 py-1 rounded-full text-xs font-bold bg-[#eff8ff] text-[#0052cc] border border-[#bae6fd] inline-flex items-center gap-1.5 shrink-0">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#06b6d4] animate-pulse" />
             <span>Đã lên lịch</span>
           </span>
         )
@@ -135,7 +135,7 @@ export function CandidateInterviewCardItem({
 
   return (
     <>
-      <div className="p-5 sm:p-6 bg-white border border-slate-200/90 rounded-3xl shadow-2xs hover:shadow-md hover:border-indigo-200 transition-all space-y-4">
+      <div className="p-5 sm:p-6 bg-white border border-[#dce8f5] rounded-[26px] shadow-[0_14px_34px_rgba(11,31,58,0.06)] hover:border-[#93c5fd] transition-all space-y-4">
         {/* Card Top Row */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="space-y-1">
@@ -161,26 +161,26 @@ export function CandidateInterviewCardItem({
         </div>
 
         {/* Details Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 text-xs text-slate-600">
-          <div className="flex items-center gap-2 bg-slate-50 border border-slate-100 rounded-2xl p-3">
-            <Calendar className="text-indigo-600 shrink-0" size={16} />
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 text-xs text-[#3b526b]">
+          <div className="flex items-center gap-2.5 bg-[#f5f9fe] border border-[#e3eef9] rounded-2xl p-3.5">
+            <Calendar className="text-[#0052cc] shrink-0" size={17} />
             <div>
-              <span className="text-[11px] text-slate-400 block font-medium">Thời gian</span>
-              <span className="font-bold text-slate-800">
+              <span className="text-[11px] text-[#5b728a] block font-medium">Thời gian</span>
+              <span className="font-bold text-[#0b1f3a]">
                 {interview.startTime} - {interview.endTime}, {formatDate(interview.date)}
               </span>
             </div>
           </div>
 
-          <div className="flex items-center gap-2 bg-slate-50 border border-slate-100 rounded-2xl p-3">
+          <div className="flex items-center gap-2.5 bg-[#f5f9fe] border border-[#e3eef9] rounded-2xl p-3.5">
             {interview.locationType === 'ONLINE' ? (
-              <Video className="text-cyan-600 shrink-0" size={16} />
+              <Video className="text-[#06b6d4] shrink-0" size={17} />
             ) : (
-              <MapPin className="text-amber-600 shrink-0" size={16} />
+              <MapPin className="text-amber-600 shrink-0" size={17} />
             )}
             <div>
-              <span className="text-[11px] text-slate-400 block font-medium">Hình thức</span>
-              <span className="font-bold text-slate-800">
+              <span className="text-[11px] text-[#5b728a] block font-medium">Hình thức</span>
+              <span className="font-bold text-[#0b1f3a]">
                 {interview.locationType === 'ONLINE'
                   ? 'Online (Jitsi Meet)'
                   : interview.offsiteLocation || 'Trực tiếp tại văn phòng'}
@@ -188,11 +188,11 @@ export function CandidateInterviewCardItem({
             </div>
           </div>
 
-          <div className="flex items-center gap-2 bg-slate-50 border border-slate-100 rounded-2xl p-3">
-            <User className="text-purple-600 shrink-0" size={16} />
+          <div className="flex items-center gap-2.5 bg-[#f5f9fe] border border-[#e3eef9] rounded-2xl p-3.5">
+            <User className="text-[#0284c7] shrink-0" size={17} />
             <div>
-              <span className="text-[11px] text-slate-400 block font-medium">Người phỏng vấn</span>
-              <span className="font-bold text-slate-800">{interviewerName}</span>
+              <span className="text-[11px] text-[#5b728a] block font-medium">Người phỏng vấn</span>
+              <span className="font-bold text-[#0b1f3a]">{interviewerName}</span>
             </div>
           </div>
         </div>

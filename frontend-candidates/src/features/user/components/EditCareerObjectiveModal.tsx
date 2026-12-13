@@ -64,7 +64,7 @@ export default function EditCareerObjectiveModal({
     >
       <div className="fixed inset-0" onClick={onClose} />
 
-      <div className="relative bg-white rounded-3xl max-w-5xl w-full p-6 sm:p-8 shadow-2xl space-y-5 animate-in zoom-in-95 duration-150">
+      <div className="relative bg-white rounded-[28px] border border-[#dce8f5] max-w-5xl w-full max-h-[90vh] flex flex-col p-6 sm:p-8 shadow-2xl space-y-5 animate-in zoom-in-95 duration-150">
         <div className="flex items-center justify-between border-b border-slate-100 pb-4">
           <h3 className="text-lg font-bold text-slate-900">Chỉnh sửa Mục tiêu nghề nghiệp</h3>
           <button 
@@ -76,7 +76,7 @@ export default function EditCareerObjectiveModal({
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} className="space-y-4 overflow-y-auto flex-1 pr-1">
           {errorMsg && (
             <div className="p-3 text-xs font-medium text-rose-600 bg-rose-50 border border-rose-100 rounded-xl">
               {errorMsg}
@@ -95,19 +95,19 @@ export default function EditCareerObjectiveModal({
             />
           </div>
 
-          <div className="flex items-center justify-end gap-3 pt-2">
+          <div className="sticky bottom-0 z-10 bg-white flex items-center justify-end gap-3 pt-4 pb-1 border-t border-[#e6eff8]">
             <button
               type="button"
               onClick={onClose}
               disabled={isSubmitting}
-              className="px-5 py-2.5 rounded-xl border border-slate-200 text-slate-600 font-semibold text-xs hover:bg-slate-50 disabled:opacity-50 cursor-pointer transition-colors"
+              className="px-5 py-2.5 rounded-xl border border-[#c7dcf0] text-[#3b526b] font-bold text-xs hover:bg-[#f5f9fe] disabled:opacity-50 cursor-pointer transition-colors"
             >
               Hủy
             </button>
             <button
               type="submit"
               disabled={isSubmitting || isHtmlEmpty(value)}
-              className="px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-md shadow-blue-500/20 active:scale-95 disabled:opacity-50 disabled:pointer-events-none cursor-pointer flex items-center gap-1.5 transition-all"
+              className="px-6 py-2.5 rounded-xl tc-btn-primary text-white font-extrabold text-xs disabled:opacity-50 disabled:pointer-events-none cursor-pointer flex items-center gap-1.5"
             >
               {isSubmitting ? (
                 <>

@@ -117,142 +117,154 @@ export default function ProfilesManager() {
   if (loading) {
     return (
       <div className="flex justify-center items-center min-h-[400px]">
-        <div className="animate-spin rounded-full h-9 w-9 border-2 border-blue-600 border-t-transparent" />
+        <div className="animate-spin rounded-full h-9 w-9 border-2 border-[#0284c7] border-t-transparent" />
       </div>
     );
   }
 
   return (
-    <div className="max-w-5xl mx-auto py-6 px-4 sm:px-6 space-y-6">
-      {/* Header */}
-      <div className="flex items-center justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-extrabold text-slate-900">Hồ sơ của tôi</h1>
-          <p className="text-sm text-slate-500 mt-1">
-            Tạo nhiều hồ sơ cho từng vị trí ứng tuyển khác nhau (Fullstack, Frontend, Backend...)
-          </p>
+    <div className="w-full">
+      {/* Light Pastel Mesh Header Banner */}
+      <section className="w-full tc-hero-mesh tc-pat-dots border-b border-[#dce8f5] py-10 sm:py-12">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-5 relative z-10">
+          <div>
+            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-[#c7e2fb] text-[11px] font-extrabold uppercase tracking-[0.08em] text-[#0052cc] mb-2.5 shadow-2xs">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#06b6d4] animate-pulse" />
+              QUẢN LÝ HỒ SƠ TRỰC TUYẾN
+            </span>
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0b1f3a] tracking-[-0.025em]">
+              Hồ sơ của tôi
+            </h1>
+            <p className="text-sm text-[#3b526b] mt-1 max-w-xl leading-relaxed">
+              Tạo nhiều phiên bản hồ sơ chuyên biệt cho từng vị trí ứng tuyển khác nhau (Fullstack, Frontend, Backend, AI...)
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => setIsCreateOpen(true)}
+            disabled={profiles.length >= 10}
+            className="inline-flex items-center justify-center gap-2 px-5 py-3 tc-btn-primary text-white font-extrabold text-sm rounded-2xl shrink-0 whitespace-nowrap w-full sm:w-auto disabled:opacity-50 disabled:pointer-events-none cursor-pointer"
+          >
+            <Plus size={17} />
+            <span>Tạo hồ sơ mới</span>
+          </button>
         </div>
-        <button
-          type="button"
-          onClick={() => setIsCreateOpen(true)}
-          disabled={profiles.length >= 10}
-          className="inline-flex items-center gap-2 px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm rounded-2xl shadow-md shadow-blue-500/20 active:scale-95 transition-all disabled:opacity-50 disabled:pointer-events-none cursor-pointer"
-        >
-          <Plus size={16} />
-          <span>Tạo hồ sơ mới</span>
-        </button>
-      </div>
+      </section>
 
-      {/* Profile Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        {profiles.map((profile) => {
-          const skillCount = profile.skills?.length ?? 0;
-          const expCount = profile.experiences?.length ?? 0;
-          const projCount = profile.projects?.length ?? 0;
-          const userName =
-            typeof profile.userId === "object" ? profile.userId?.name : "";
+      <div className="max-w-5xl mx-auto pt-8 px-4 sm:px-6 space-y-6">
+        {/* Profile Cards */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          {profiles.map((profile) => {
+            const skillCount = profile.skills?.length ?? 0;
+            const expCount = profile.experiences?.length ?? 0;
+            const projCount = profile.projects?.length ?? 0;
 
-          return (
-            <div
-              key={profile._id}
-              className={`relative bg-white rounded-2xl border shadow-xs p-5 flex flex-col gap-4 transition-all hover:shadow-md ${
-                profile.isDefault
-                  ? "border-blue-300 ring-1 ring-blue-200"
-                  : "border-slate-200"
-              }`}
-            >
-              {/* Default badge */}
-              {profile.isDefault && (
-                <div className="absolute top-3 right-3">
-                  <span className="inline-flex items-center gap-1 px-2 py-0.5 bg-blue-100 text-blue-700 text-[10px] font-bold rounded-full uppercase tracking-wide">
-                    <Star size={10} className="fill-blue-500 text-blue-500" />
-                    Mặc định
-                  </span>
-                </div>
-              )}
+            return (
+              <div
+                key={profile._id}
+                className={`relative overflow-hidden bg-white rounded-[24px] border p-5 sm:p-6 flex flex-col justify-between gap-4 transition-all duration-200 hover:-translate-y-1 ${
+                  profile.isDefault
+                    ? "border-[#93c5fd] shadow-[0_18px_44px_rgba(2,132,199,0.12)]"
+                    : "border-[#dce8f5] shadow-[0_14px_34px_rgba(11,31,58,0.06)] hover:border-[#93c5fd]"
+                }`}
+              >
+                {profile.isDefault && (
+                  <div className="absolute inset-x-0 top-0 h-1.5 tc-brand-gradient" />
+                )}
 
-              {/* Profile icon + name */}
-              <div className="flex items-start gap-3 pr-16">
-                <div className="p-2.5 bg-blue-50 rounded-xl shrink-0">
-                  <FileText size={20} className="text-blue-600" />
-                </div>
-                <div className="min-w-0">
-                  <h2 className="text-base font-bold text-slate-900 truncate">
-                    {profile.profileName}
-                  </h2>
-                  <p className="text-xs text-slate-500 mt-0.5 truncate">
-                    {profile.headline || "Chưa có chức danh"}
-                  </p>
-                </div>
-              </div>
+                <div className="space-y-4">
+                  {/* Profile icon + name + default badge */}
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex items-start gap-3.5 min-w-0">
+                      <div className="p-3 bg-[#eff8ff] border border-[#c7e2fb] rounded-2xl shrink-0">
+                        <FileText size={20} className="text-[#0052cc]" />
+                      </div>
+                      <div className="min-w-0">
+                        <h2
+                          className="text-base font-extrabold text-[#0b1f3a] leading-snug line-clamp-2 break-words"
+                          title={profile.profileName}
+                        >
+                          {profile.profileName}
+                        </h2>
+                        <p className="text-xs font-medium text-[#5b728a] mt-1 truncate">
+                          {profile.headline || "Chưa cập nhật chức danh nghề nghiệp"}
+                        </p>
+                      </div>
+                    </div>
 
-              {/* Stats */}
-              <div className="flex items-center gap-4 text-xs text-slate-500 font-medium">
-                <span className="flex items-center gap-1">
-                  <CheckCircle2 size={12} className="text-emerald-500" />
-                  {skillCount} kỹ năng
-                </span>
-                <span className="flex items-center gap-1">
-                  <CheckCircle2 size={12} className="text-emerald-500" />
-                  {expCount} kinh nghiệm
-                </span>
-                <span className="flex items-center gap-1">
-                  <CheckCircle2 size={12} className="text-emerald-500" />
-                  {projCount} dự án
-                </span>
-              </div>
-
-              {/* Action row */}
-              <div className="flex items-center gap-2 pt-1 border-t border-slate-100">
-                {/* Edit */}
-                <Link
-                  href={`/user/profile/${profile._id}`}
-                  className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 font-bold text-xs transition-colors"
-                >
-                  <Pencil size={13} />
-                  Chỉnh sửa
-                </Link>
-
-                {/* Set Default */}
-                {!profile.isDefault && (
-                  <button
-                    type="button"
-                    onClick={() => handleSetDefault(profile._id)}
-                    disabled={settingDefaultId === profile._id}
-                    className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-700 font-bold text-xs transition-colors disabled:opacity-50 cursor-pointer"
-                  >
-                    {settingDefaultId === profile._id ? (
-                      <Loader2 size={13} className="animate-spin" />
-                    ) : (
-                      <Star size={13} />
+                    {profile.isDefault && (
+                      <span className="inline-flex items-center gap-1 px-2.5 py-1 bg-[#eff8ff] border border-[#bae6fd] text-[#0052cc] text-[10.5px] font-extrabold rounded-full uppercase tracking-wide shrink-0 whitespace-nowrap">
+                        <Star size={11} className="fill-[#0284c7] text-[#0284c7]" />
+                        Mặc định
+                      </span>
                     )}
-                    Đặt mặc định
-                  </button>
-                )}
+                  </div>
 
-                {/* Delete */}
-                {profiles.length > 1 && (
-                  <button
-                    type="button"
-                    onClick={() => setDeletingId(profile._id)}
-                    className="p-2 rounded-xl text-slate-400 hover:text-rose-500 hover:bg-rose-50 transition-colors cursor-pointer"
-                    title="Xóa hồ sơ"
+                  {/* Stats Pills */}
+                  <div className="flex flex-wrap items-center gap-2 text-xs text-[#1e3a5f] font-semibold">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#f5f9fe] border border-[#e3eef9]">
+                      <CheckCircle2 size={12} className="text-[#06b6d4]" />
+                      {skillCount} kỹ năng
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#f5f9fe] border border-[#e3eef9]">
+                      <CheckCircle2 size={12} className="text-[#06b6d4]" />
+                      {expCount} kinh nghiệm
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#f5f9fe] border border-[#e3eef9]">
+                      <CheckCircle2 size={12} className="text-[#06b6d4]" />
+                      {projCount} dự án
+                    </span>
+                  </div>
+                </div>
+
+                {/* Action row */}
+                <div className="flex items-center gap-2.5 pt-3 border-t border-[#eef4fb]">
+                  <Link
+                    href={`/user/profile/${profile._id}`}
+                    className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-[#eff8ff] hover:bg-[#dff2fe] border border-[#c7e2fb] text-[#0052cc] font-extrabold text-xs transition-colors"
                   >
-                    <Trash2 size={15} />
-                  </button>
-                )}
+                    <Pencil size={13} />
+                    Chỉnh sửa
+                  </Link>
+
+                  {!profile.isDefault && (
+                    <button
+                      type="button"
+                      onClick={() => handleSetDefault(profile._id)}
+                      disabled={settingDefaultId === profile._id}
+                      className="flex-1 inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-[#f5f9fe] hover:bg-[#eaf2fa] border border-[#dce8f5] text-[#1e3a5f] font-bold text-xs transition-colors disabled:opacity-50 cursor-pointer"
+                    >
+                      {settingDefaultId === profile._id ? (
+                        <Loader2 size={13} className="animate-spin" />
+                      ) : (
+                        <Star size={13} />
+                      )}
+                      Đặt mặc định
+                    </button>
+                  )}
+
+                  {profiles.length > 1 && (
+                    <button
+                      type="button"
+                      onClick={() => setDeletingId(profile._id)}
+                      className="p-2.5 rounded-xl text-[#5b728a] hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
+                      title="Xóa hồ sơ"
+                    >
+                      <Trash2 size={15} />
+                    </button>
+                  )}
+                </div>
               </div>
-            </div>
-          );
-        })}
-      </div>
+            );
+          })}
+        </div>
 
       {/* Create Profile Modal */}
       {isCreateOpen && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
           <div className="fixed inset-0" onClick={() => setIsCreateOpen(false)} />
           <div
-            className="relative bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl z-10 animate-in zoom-in-95 duration-150"
+            className="relative bg-white rounded-[28px] border border-[#dce8f5] max-w-md w-full p-6 sm:p-8 shadow-2xl z-10 animate-in zoom-in-95 duration-150"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between border-b border-slate-100 pb-4 mb-5">
@@ -284,7 +296,7 @@ export default function ProfilesManager() {
                   onChange={(e) => setNewProfileName(e.target.value)}
                   placeholder="VD: Hồ sơ Frontend, Hồ sơ Fullstack..."
                   maxLength={80}
-                  className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:bg-white focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-none transition-all"
+                  className="w-full px-4 py-2.5 bg-white border border-[#c7dcf0] rounded-xl text-sm font-medium text-[#0b1f3a] placeholder:text-[#5b728a] focus:ring-4 focus:ring-cyan-500/12 focus:border-[#0284c7] outline-none transition-all"
                 />
               </div>
 
@@ -297,7 +309,7 @@ export default function ProfilesManager() {
                   <select
                     value={cloneFromId}
                     onChange={(e) => setCloneFromId(e.target.value)}
-                    className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-700 focus:bg-white focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-none transition-all"
+                    className="w-full px-4 py-2.5 bg-white border border-[#c7dcf0] rounded-xl text-sm font-medium text-[#0b1f3a] focus:ring-4 focus:ring-cyan-500/12 focus:border-[#0284c7] outline-none transition-all"
                   >
                     <option value="">— Tạo hồ sơ trống —</option>
                     {profiles.map((p) => (
@@ -327,7 +339,7 @@ export default function ProfilesManager() {
                 <button
                   type="submit"
                   disabled={isCreating || !newProfileName.trim()}
-                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-md shadow-blue-500/20 active:scale-95 disabled:opacity-50 disabled:pointer-events-none cursor-pointer transition-all"
+                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl tc-btn-primary text-white font-extrabold text-xs disabled:opacity-50 disabled:pointer-events-none cursor-pointer"
                 >
                   {isCreating ? (
                     <>
@@ -389,6 +401,7 @@ export default function ProfilesManager() {
           </div>
         </div>
       )}
+      </div>
     </div>
   );
 }

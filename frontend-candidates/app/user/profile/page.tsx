@@ -1,4 +1,3 @@
-import CandidateProfileView from "@/src/features/user/components/CandidateProfileView";
 import ProfilesManager from "@/src/features/user/components/ProfilesManager";
 import { Metadata } from "next";
 
@@ -9,7 +8,7 @@ export const metadata: Metadata = {
 
 export default function CandidateProfilePage() {
   return (
-    <div className="min-h-screen bg-[#f8fafc] text-slate-900 py-10 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#f6faff] text-[#0b1f3a] pb-16">
       <ProfilesManager />
     </div>
   );

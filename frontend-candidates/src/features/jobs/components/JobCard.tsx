@@ -48,8 +48,8 @@ export default function JobCard({ job }: JobCardProps) {
   return (
     <Link
       href={`/jobs/${job._id}`}
-      className={`group relative flex flex-col justify-between rounded-2xl bg-white border border-slate-200/80 p-6 shadow-xs hover:shadow-xl hover:border-blue-500/40 hover:-translate-y-1 transition-all duration-300 block ${
-        job.isNew ? "ring-2 ring-emerald-500/30 bg-emerald-50/10" : ""
+      className={`group relative flex flex-col justify-between rounded-2xl tc-card-interactive p-6 ${
+        job.isNew ? "ring-2 ring-emerald-500/35 bg-emerald-50/15" : ""
       }`}
     >
       {/* Real-time Glowing indicator for newly published jobs */}
@@ -84,31 +84,31 @@ export default function JobCard({ job }: JobCardProps) {
         </div>
 
         {/* Job Title */}
-        <h3 className="text-lg sm:text-xl font-bold text-slate-900 group-hover:text-blue-600 transition-colors line-clamp-2 mb-3 leading-snug">
+        <h3 className="text-lg font-extrabold text-slate-900 group-hover:text-[#0052cc] transition-colors line-clamp-2 mb-3 leading-snug">
           {job.title}
         </h3>
 
         {/* Salary Highlight Pill & Key Specs */}
-        <div className="flex flex-wrap items-center gap-2.5 mb-4">
+        <div className="flex flex-wrap items-center gap-2 mb-4">
           <div
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold border transition-colors ${
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-extrabold border whitespace-nowrap transition-colors ${
               isNegotiable
                 ? "bg-amber-50 border-amber-200/90 text-amber-700"
                 : "bg-emerald-50 border-emerald-200/90 text-emerald-700"
             }`}
           >
-            <Banknote size={15} className="shrink-0" />
+            <Banknote size={14} className="shrink-0" />
             <span>{formattedSalary}</span>
           </div>
 
-          <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium text-slate-600 bg-slate-50 border border-slate-200/60">
-            <MapPin size={13} className="text-slate-400 shrink-0" />
+          <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-[#3b526b] bg-[#f5f9fe] border border-[#dce8f5] whitespace-nowrap">
+            <MapPin size={13} className="text-[#0284c7] shrink-0" />
             <span>{job.location}</span>
           </div>
 
           {job.experienceLevel && (
-            <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium text-slate-600 bg-slate-50 border border-slate-200/60">
-              <Briefcase size={13} className="text-slate-400 shrink-0" />
+            <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-[#3b526b] bg-[#f5f9fe] border border-[#dce8f5] whitespace-nowrap">
+              <Briefcase size={13} className="text-[#0284c7] shrink-0" />
               <span>{job.experienceLevel}</span>
             </div>
           )}
@@ -122,14 +122,14 @@ export default function JobCard({ job }: JobCardProps) {
               return (
                 <span
                   key={idx}
-                  className="rounded-lg bg-slate-50 border border-slate-200/60 px-2.5 py-1 text-xs font-medium text-slate-600 hover:bg-slate-100 transition-colors"
+                  className="rounded-lg bg-[#f8fbff] border border-[#dce8f5] px-2.5 py-1 text-xs font-semibold text-[#1e3a5f] group-hover:border-[#bae6fd] transition-colors"
                 >
                   {name}
                 </span>
               );
             })}
             {job.requiredSkills.length > 4 && (
-              <span className="rounded-lg bg-slate-100 border border-slate-200/70 px-2 py-1 text-xs font-medium text-slate-500">
+              <span className="rounded-lg bg-[#eff8ff] border border-[#c7e2fb] px-2 py-1 text-xs font-bold text-[#0052cc]">
                 +{job.requiredSkills.length - 4}
               </span>
             )}
@@ -153,7 +153,7 @@ export default function JobCard({ job }: JobCardProps) {
           )}
         </div>
 
-        <span className="inline-flex items-center gap-1.5 text-xs font-bold text-blue-600 group-hover:text-white bg-blue-50 group-hover:bg-blue-600 border border-blue-100 group-hover:border-transparent px-3.5 py-2 rounded-xl transition-all duration-300 shadow-2xs group-hover:shadow-md group-hover:shadow-blue-500/20">
+        <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0052cc] group-hover:text-white bg-blue-50 group-hover:bg-[#0052cc] border border-blue-100 group-hover:border-transparent px-3.5 py-2 rounded-xl transition-all duration-300 shadow-2xs group-hover:shadow-md group-hover:shadow-blue-600/20">
           <span>Xem chi tiết</span>
           <ArrowUpRight size={14} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
         </span>

@@ -166,11 +166,10 @@ export function InvitationHeroBanner({ onApplicationCreated }: InvitationHeroBan
 
   return (
     <>
-      {/* Hero Banner with Deep Royal Navy / Indigo Palette */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-blue-950 to-indigo-950 p-6 sm:p-7 text-white shadow-xl shadow-blue-950/20 border border-blue-500/20 animate-in fade-in slide-in-from-top-2 duration-300">
-        {/* Glow decoration */}
-        <div className="absolute top-0 right-0 -mt-8 -mr-8 w-60 h-60 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-0 left-1/3 -mb-10 w-48 h-48 bg-indigo-500/10 rounded-full blur-2xl pointer-events-none" />
+      {/* Hero Banner with TalentCore Brand Gradient */}
+      <div className="relative overflow-hidden rounded-[26px] tc-brand-gradient p-6 sm:p-7 text-white shadow-[0_20px_48px_-12px_rgba(2,132,199,0.32)] animate-in fade-in slide-in-from-top-2 duration-300">
+        <div className="pointer-events-none absolute -right-14 -top-16 w-56 h-56 rounded-full border-[24px] border-white/10" />
+        <div className="pointer-events-none absolute bottom-0 left-1/3 -mb-10 w-48 h-48 bg-white/10 rounded-full blur-2xl" />
 
         <div className="relative z-10 flex flex-col gap-5">
           {/* Top meta row */}
@@ -254,7 +253,7 @@ export function InvitationHeroBanner({ onApplicationCreated }: InvitationHeroBan
 
               <button
                 onClick={openAcceptModal}
-                className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white text-xs font-bold shadow-lg shadow-blue-600/30 transition-all cursor-pointer text-center"
+                className="px-5 py-2.5 rounded-xl bg-white text-[#0052cc] hover:bg-blue-50 text-xs font-extrabold shadow-lg transition-all cursor-pointer text-center"
               >
                 Chấp nhận lời mời
               </button>

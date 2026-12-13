@@ -269,61 +269,74 @@ export default function CandidateProfileView({ profileId }: CandidateProfileView
   return (
     <ActiveProfileProvider profileId={profileId}>
       <div className="w-full">
-        <div className="max-w-[1560px] mx-auto space-y-3.5 pb-16 text-slate-900">
+        <div className="max-w-[1320px] mx-auto space-y-4 pb-16 text-[#0b1f3a]">
           {/* Profile Status Bar */}
           {profile?.profileName && (
-            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between bg-white border border-slate-200/90 rounded-2xl p-3 sm:px-5 sm:py-2.5 shadow-xs gap-2 sm:gap-4">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between bg-white border border-[#dce8f5] rounded-2xl p-3.5 sm:px-5 sm:py-3 shadow-2xs gap-2 sm:gap-4">
               <div className="flex flex-wrap items-center gap-2 sm:gap-3 min-w-0">
-                <div className="w-2 h-2 rounded-full bg-blue-500 shrink-0" />
-                <span className="text-xs sm:text-sm font-bold text-slate-800 truncate max-w-[200px] sm:max-w-none">
+                <div className="w-2 h-2 rounded-full bg-[#06b6d4] animate-pulse shrink-0" />
+                <span className="text-xs sm:text-sm font-bold text-[#1e3a5f] truncate max-w-[230px] sm:max-w-none">
                   Đang chỉnh sửa:{" "}
-                  <span className="text-blue-600 font-extrabold">{profile.profileName}</span>
+                  <span className="text-[#0052cc] font-extrabold">{profile.profileName}</span>
                 </span>
                 {profile.isDefault && (
-                  <span className="px-2 py-0.5 text-[10px] font-extrabold bg-emerald-100 text-emerald-700 rounded-full uppercase tracking-wide shrink-0 whitespace-nowrap">
-                    Mặc định
+                  <span className="px-2.5 py-0.5 text-[10px] font-extrabold bg-[#eff8ff] border border-[#bae6fd] text-[#0052cc] rounded-full uppercase tracking-wide shrink-0 whitespace-nowrap">
+                    ★ Mặc định
                   </span>
                 )}
               </div>
               <a
                 href="/user/profile"
-                className="text-[11px] sm:text-xs font-semibold text-slate-500 hover:text-blue-600 transition-colors shrink-0 whitespace-nowrap self-end sm:self-auto"
+                className="text-xs font-bold text-[#0284c7] hover:text-[#0052cc] transition-colors shrink-0 whitespace-nowrap self-end sm:self-auto"
               >
-                ← Quản lý hồ sơ
+                ← Quản lý danh sách hồ sơ
               </a>
             </div>
           )}
 
-          {/* AI CV Import Banner */}
-          <div className="bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 rounded-3xl p-5 sm:p-6 text-white shadow-lg shadow-blue-500/10 flex flex-col sm:flex-row items-center justify-between gap-5">
-            <div className="space-y-1 text-center sm:text-left">
-              <div className="inline-flex items-center gap-1.5 px-3 py-0.5 bg-white/20 backdrop-blur-md rounded-full text-xs font-bold text-blue-50 mb-0.5">
-                <Sparkles size={14} className="text-yellow-300 animate-spin" />
-                <span>Tính năng AI thông minh</span>
+          {/* AI CV Import Banner (Harmonized with Homepage Cobalt-Ocean-Cyan Brand Gradient) */}
+          <div className="relative overflow-hidden tc-brand-gradient rounded-[26px] p-5 sm:p-7 text-white shadow-[0_20px_48px_-12px_rgba(2,132,199,0.32)] flex flex-col sm:flex-row items-center justify-between gap-5">
+            <div className="pointer-events-none absolute -right-16 -top-20 w-64 h-64 rounded-full border-[28px] border-white/10" />
+            <div className="pointer-events-none absolute right-20 -bottom-24 w-48 h-48 rounded-full bg-white/10" />
+
+            <div className="relative z-10 flex items-center gap-4 text-center sm:text-left flex-col sm:flex-row">
+              <div className="hidden sm:flex w-14 h-14 rounded-full bg-white p-1.5 shadow-md ring-4 ring-white/20 shrink-0 items-center justify-center overflow-hidden">
+                <Image
+                  src="/images/landing/talentcore-ai-mascot.jpg"
+                  alt="TalentCore AI"
+                  width={56}
+                  height={56}
+                  className="w-full h-full object-contain rounded-full scale-105"
+                />
               </div>
-              <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight">
-                Tự động điền hồ sơ bằng CV sẵn có
-              </h2>
-              <p className="text-xs sm:text-sm text-blue-100 max-w-2xl font-medium">
-                Hỗ trợ tải lên file <strong>PDF, Word hoặc Ảnh CV</strong>. Hệ thống TalentCore sẽ
-                tự động trích xuất các thông tin chỉ trong vài giây.
-              </p>
+              <div className="space-y-1">
+                <div className="inline-flex items-center gap-1.5 px-3 py-0.5 bg-white/15 border border-white/25 backdrop-blur-md rounded-full text-[11px] font-extrabold uppercase tracking-wider text-cyan-100 mb-0.5">
+                  <Sparkles size={13} className="text-cyan-200" />
+                  <span>Trợ lý AI bóc tách hồ sơ</span>
+                </div>
+                <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-white">
+                  Tự động điền hồ sơ bằng CV sẵn có
+                </h2>
+                <p className="text-xs sm:text-sm text-blue-50/95 max-w-2xl font-medium">
+                  Hỗ trợ tải lên file <strong>PDF, Word hoặc Ảnh CV</strong>. Hệ thống TalentCore AI sẽ tự động trích xuất toàn bộ kinh nghiệm &amp; kỹ năng trong vài giây.
+                </p>
+              </div>
             </div>
 
-            <div className="shrink-0 w-full sm:w-auto">
+            <div className="relative z-10 shrink-0 w-full sm:w-auto">
               <label
-                className={`inline-flex items-center justify-center gap-2 px-6 py-3 bg-white text-blue-700 hover:bg-blue-50 active:scale-95 text-xs font-extrabold rounded-2xl shadow-md cursor-pointer transition-all w-full sm:w-auto ${
+                className={`inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-white text-[#0052cc] hover:bg-blue-50 active:scale-95 text-xs sm:text-[13px] font-extrabold rounded-2xl shadow-[0_10px_24px_rgba(7,26,53,0.16)] cursor-pointer transition-all w-full sm:w-auto ${
                   isParsingCv ? 'opacity-75 pointer-events-none' : ''
                 }`}
               >
                 {isParsingCv ? (
                   <>
-                    <Loader2 size={16} className="animate-spin text-blue-600" />
+                    <Loader2 size={16} className="animate-spin text-[#0052cc]" />
                     <span>AI đang phân tích CV...</span>
                   </>
                 ) : (
                   <>
-                    <UploadCloud size={18} className="text-blue-600" />
+                    <UploadCloud size={18} className="text-[#0284c7]" />
                     <span>Tải lên CV (PDF, DOCX, Ảnh)</span>
                   </>
                 )}
@@ -339,13 +352,13 @@ export default function CandidateProfileView({ profileId }: CandidateProfileView
           </div>
 
           <div className="flex flex-col lg:flex-row items-start gap-5">
-            {/* Profile Navigation Sidebar */}
-            <div className="hidden lg:block w-72 xl:w-80 shrink-0 self-stretch">
+            {/* Profile Navigation Sidebar (Responsive: Progress + Quick Pills on Mobile, Sticky Sidebar on Desktop) */}
+            <div className="w-full lg:w-72 xl:w-80 shrink-0 lg:self-stretch">
               <ProfileNavSidebar profile={profile} />
             </div>
 
             {/* UNIFIED CONTINUOUS PROFILE CONTAINER CARD */}
-            <div className="flex-1 min-w-0 w-full bg-white rounded-3xl border border-slate-200/90 shadow-xs divide-y divide-slate-100 overflow-hidden">
+            <div className="flex-1 min-w-0 w-full bg-white rounded-[28px] border border-[#dce8f5] shadow-[0_18px_44px_-10px_rgba(11,31,58,0.06)] divide-y divide-[#eef4fb] overflow-hidden">
               {/* 1. THÔNG TIN CÁ NHÂN (PERMANENTLY OPEN HEADER SECTION - NO COLLAPSE TOGGLE) */}
               <section id="section-personal-info" className="p-6 sm:p-8">
                 <div className="flex flex-col sm:flex-row items-start justify-between gap-6">
@@ -407,7 +420,7 @@ export default function CandidateProfileView({ profileId }: CandidateProfileView
                   <button
                     type="button"
                     onClick={() => setIsPersonalModalOpen(true)}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 border border-blue-600 text-blue-600 text-xs font-bold rounded-full hover:bg-blue-50 transition-all cursor-pointer shrink-0"
+                    className="inline-flex items-center justify-center gap-1.5 w-9 h-9 sm:w-auto sm:h-auto sm:px-4 sm:py-2 bg-[#eff8ff] hover:bg-[#dff2fe] border border-[#c7e2fb] text-[#0052cc] text-xs font-extrabold rounded-full transition-all cursor-pointer shrink-0 whitespace-nowrap"
                   >
                     <Pencil size={13} />
                     <span>Chỉnh sửa</span>
@@ -430,7 +443,7 @@ export default function CandidateProfileView({ profileId }: CandidateProfileView
               <section id="section-career-objective" className="p-4 sm:p-6 md:p-8">
                 <div className="flex items-start justify-between gap-4">
                   <div className="flex items-start gap-4">
-                    <div className="p-3 bg-blue-50 text-blue-600 rounded-2xl shrink-0">
+                    <div className="p-2.5 sm:p-3 bg-[#eff8ff] border border-[#d5e8fa] text-[#0052cc] rounded-2xl shrink-0">
                       <Target className="w-7 h-7" />
                     </div>
                     <div>
@@ -453,17 +466,17 @@ export default function CandidateProfileView({ profileId }: CandidateProfileView
                     {!hasCareerObjective && (
                       <button
                         type="button"
-                        className="inline-flex items-center gap-1.5 px-4 py-2 border border-blue-600 text-blue-600 text-xs font-bold rounded-full hover:bg-blue-50 transition-all cursor-pointer"
+                        className="inline-flex items-center justify-center gap-1.5 w-9 h-9 sm:w-auto sm:h-auto sm:px-4 sm:py-2 bg-[#eff8ff] hover:bg-[#dff2fe] border border-[#c7e2fb] text-[#0052cc] text-xs font-extrabold rounded-full transition-all cursor-pointer shrink-0 whitespace-nowrap"
                         onClick={() => setIsObjectiveModalOpen(true)}
                       >
                         <Plus size={15} />
-                        <span>Thêm mới</span>
+                        <span className="hidden sm:inline">Thêm mới</span>
                       </button>
                     )}
                     <button
                       type="button"
                       onClick={() => toggleSection('careerObjective')}
-                      className="p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-xl transition-all cursor-pointer"
+                      className="w-9 h-9 rounded-full bg-[#eef4fb] hover:bg-[#dff2fe] text-[#1e3a5f] flex items-center justify-center transition-all cursor-pointer shrink-0"
                       title={isCollapsed('careerObjective') ? 'Mở rộng' : 'Thu gọn'}
                     >
                       <ChevronDown
@@ -524,7 +537,7 @@ export default function CandidateProfileView({ profileId }: CandidateProfileView
               <section id="section-education" className="p-4 sm:p-6 md:p-8">
                 <div className="flex items-start justify-between gap-4">
                   <div className="flex items-start gap-4">
-                    <div className="p-3 bg-blue-50 text-blue-600 rounded-2xl shrink-0">
+                    <div className="p-2.5 sm:p-3 bg-[#eff8ff] border border-[#d5e8fa] text-[#0052cc] rounded-2xl shrink-0">
                       <GraduationCap className="w-7 h-7" />
                     </div>
                     <div>
@@ -547,15 +560,15 @@ export default function CandidateProfileView({ profileId }: CandidateProfileView
                     <button
                       type="button"
                       onClick={handleOpenAddEdu}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 border border-blue-600 text-blue-600 text-xs font-bold rounded-full hover:bg-blue-50 transition-all cursor-pointer"
+                      className="inline-flex items-center justify-center gap-1.5 w-9 h-9 sm:w-auto sm:h-auto sm:px-4 sm:py-2 bg-[#eff8ff] hover:bg-[#dff2fe] border border-[#c7e2fb] text-[#0052cc] text-xs font-extrabold rounded-full transition-all cursor-pointer shrink-0 whitespace-nowrap"
                     >
                       <Plus size={15} />
-                      <span>Thêm mới</span>
+                      <span className="hidden sm:inline">Thêm mới</span>
                     </button>
                     <button
                       type="button"
                       onClick={() => toggleSection('education')}
-                      className="p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-xl transition-all cursor-pointer"
+                      className="w-9 h-9 rounded-full bg-[#eef4fb] hover:bg-[#dff2fe] text-[#1e3a5f] flex items-center justify-center transition-all cursor-pointer shrink-0"
                       title={isCollapsed('education') ? 'Mở rộng' : 'Thu gọn'}
                     >
                       <ChevronDown
@@ -634,7 +647,7 @@ export default function CandidateProfileView({ profileId }: CandidateProfileView
               <section id="section-skills" className="p-4 sm:p-6 md:p-8">
                 <div className="flex items-start justify-between gap-4">
                   <div className="flex items-start gap-4">
-                    <div className="p-3 bg-blue-50 text-blue-600 rounded-2xl shrink-0">
+                    <div className="p-2.5 sm:p-3 bg-[#eff8ff] border border-[#d5e8fa] text-[#0052cc] rounded-2xl shrink-0">
                       <Cpu className="w-7 h-7" />
                     </div>
                     <div>
@@ -655,15 +668,15 @@ export default function CandidateProfileView({ profileId }: CandidateProfileView
                     <button
                       type="button"
                       onClick={() => setIsSkillsModalOpen(true)}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 border border-blue-600 text-blue-600 text-xs font-bold rounded-full hover:bg-blue-50 transition-all cursor-pointer"
+                      className="inline-flex items-center justify-center gap-1.5 w-9 h-9 sm:w-auto sm:h-auto sm:px-4 sm:py-2 bg-[#eff8ff] hover:bg-[#dff2fe] border border-[#c7e2fb] text-[#0052cc] text-xs font-extrabold rounded-full transition-all cursor-pointer shrink-0 whitespace-nowrap"
                     >
                       {hasSkills ? <Pencil size={13} /> : <Plus size={15} />}
-                      <span>{hasSkills ? 'Chỉnh sửa' : 'Thêm mới'}</span>
+                      <span className="hidden sm:inline">{hasSkills ? 'Chỉnh sửa' : 'Thêm mới'}</span>
                     </button>
                     <button
                       type="button"
                       onClick={() => toggleSection('skills')}
-                      className="p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-xl transition-all cursor-pointer"
+                      className="w-9 h-9 rounded-full bg-[#eef4fb] hover:bg-[#dff2fe] text-[#1e3a5f] flex items-center justify-center transition-all cursor-pointer shrink-0"
                       title={isCollapsed('skills') ? 'Mở rộng' : 'Thu gọn'}
                     >
                       <ChevronDown
@@ -729,7 +742,7 @@ export default function CandidateProfileView({ profileId }: CandidateProfileView
               <section id="section-experience" className="p-4 sm:p-6 md:p-8">
                 <div className="flex items-start justify-between gap-4">
                   <div className="flex items-start gap-4">
-                    <div className="p-3 bg-blue-50 text-blue-600 rounded-2xl shrink-0">
+                    <div className="p-2.5 sm:p-3 bg-[#eff8ff] border border-[#d5e8fa] text-[#0052cc] rounded-2xl shrink-0">
                       <Briefcase className="w-7 h-7" />
                     </div>
                     <div>
@@ -750,15 +763,15 @@ export default function CandidateProfileView({ profileId }: CandidateProfileView
                     <button
                       type="button"
                       onClick={handleOpenAddExp}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 border border-blue-600 text-blue-600 text-xs font-bold rounded-full hover:bg-blue-50 transition-all cursor-pointer"
+                      className="inline-flex items-center justify-center gap-1.5 w-9 h-9 sm:w-auto sm:h-auto sm:px-4 sm:py-2 bg-[#eff8ff] hover:bg-[#dff2fe] border border-[#c7e2fb] text-[#0052cc] text-xs font-extrabold rounded-full transition-all cursor-pointer shrink-0 whitespace-nowrap"
                     >
                       <Plus size={15} />
-                      <span>Thêm mới</span>
+                      <span className="hidden sm:inline">Thêm mới</span>
                     </button>
                     <button
                       type="button"
                       onClick={() => toggleSection('experience')}
-                      className="p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-xl transition-all cursor-pointer"
+                      className="w-9 h-9 rounded-full bg-[#eef4fb] hover:bg-[#dff2fe] text-[#1e3a5f] flex items-center justify-center transition-all cursor-pointer shrink-0"
                       title={isCollapsed('experience') ? 'Mở rộng' : 'Thu gọn'}
                     >
                       <ChevronDown
@@ -853,7 +866,7 @@ export default function CandidateProfileView({ profileId }: CandidateProfileView
               <section id="section-projects" className="p-4 sm:p-6 md:p-8">
                 <div className="flex items-start justify-between gap-4">
                   <div className="flex items-start gap-4">
-                    <div className="p-3 bg-blue-50 text-blue-600 rounded-2xl shrink-0">
+                    <div className="p-2.5 sm:p-3 bg-[#eff8ff] border border-[#d5e8fa] text-[#0052cc] rounded-2xl shrink-0">
                       <FolderGit2 className="w-7 h-7" />
                     </div>
                     <div>
@@ -874,15 +887,15 @@ export default function CandidateProfileView({ profileId }: CandidateProfileView
                     <button
                       type="button"
                       onClick={handleOpenAddProject}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 border border-blue-600 text-blue-600 text-xs font-bold rounded-full hover:bg-blue-50 transition-all cursor-pointer"
+                      className="inline-flex items-center justify-center gap-1.5 w-9 h-9 sm:w-auto sm:h-auto sm:px-4 sm:py-2 bg-[#eff8ff] hover:bg-[#dff2fe] border border-[#c7e2fb] text-[#0052cc] text-xs font-extrabold rounded-full transition-all cursor-pointer shrink-0 whitespace-nowrap"
                     >
                       <Plus size={15} />
-                      <span>Thêm mới</span>
+                      <span className="hidden sm:inline">Thêm mới</span>
                     </button>
                     <button
                       type="button"
                       onClick={() => toggleSection('projects')}
-                      className="p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-xl transition-all cursor-pointer"
+                      className="w-9 h-9 rounded-full bg-[#eef4fb] hover:bg-[#dff2fe] text-[#1e3a5f] flex items-center justify-center transition-all cursor-pointer shrink-0"
                       title={isCollapsed('projects') ? 'Mở rộng' : 'Thu gọn'}
                     >
                       <ChevronDown
@@ -1001,7 +1014,7 @@ export default function CandidateProfileView({ profileId }: CandidateProfileView
               <section id="section-certifications" className="p-4 sm:p-6 md:p-8">
                 <div className="flex items-center justify-between gap-4 mb-4">
                   <div className="flex items-center gap-3">
-                    <div className="p-3 bg-blue-50 text-blue-600 rounded-2xl shrink-0">
+                    <div className="p-2.5 sm:p-3 bg-[#eff8ff] border border-[#d5e8fa] text-[#0052cc] rounded-2xl shrink-0">
                       <Award className="w-7 h-7" />
                     </div>
                     <div>
@@ -1015,7 +1028,7 @@ export default function CandidateProfileView({ profileId }: CandidateProfileView
                   <button
                     type="button"
                     onClick={() => toggleSection('certifications')}
-                    className="p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-xl transition-all cursor-pointer"
+                    className="w-9 h-9 rounded-full bg-[#eef4fb] hover:bg-[#dff2fe] text-[#1e3a5f] flex items-center justify-center transition-all cursor-pointer shrink-0"
                     title={isCollapsed('certifications') ? 'Mở rộng' : 'Thu gọn'}
                   >
                     <ChevronDown
@@ -1167,7 +1180,7 @@ export default function CandidateProfileView({ profileId }: CandidateProfileView
               <section id="section-custom" className="p-4 sm:p-6 md:p-8">
                 <div className="flex items-start justify-between gap-4">
                   <div className="flex items-start gap-4">
-                    <div className="p-3 bg-blue-50 text-blue-600 rounded-2xl shrink-0">
+                    <div className="p-2.5 sm:p-3 bg-[#eff8ff] border border-[#d5e8fa] text-[#0052cc] rounded-2xl shrink-0">
                       <FileText className="w-7 h-7" />
                     </div>
                     <div>
@@ -1182,15 +1195,15 @@ export default function CandidateProfileView({ profileId }: CandidateProfileView
                     <button
                       type="button"
                       onClick={handleOpenAddCustomSection}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 border border-blue-600 text-blue-600 text-xs font-bold rounded-full hover:bg-blue-50 transition-all cursor-pointer"
+                      className="inline-flex items-center justify-center gap-1.5 w-9 h-9 sm:w-auto sm:h-auto sm:px-4 sm:py-2 bg-[#eff8ff] hover:bg-[#dff2fe] border border-[#c7e2fb] text-[#0052cc] text-xs font-extrabold rounded-full transition-all cursor-pointer shrink-0 whitespace-nowrap"
                     >
                       <Plus size={15} />
-                      <span>Thêm mục</span>
+                      <span className="hidden sm:inline">Thêm mục</span>
                     </button>
                     <button
                       type="button"
                       onClick={() => toggleSection('custom')}
-                      className="p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-xl transition-all cursor-pointer"
+                      className="w-9 h-9 rounded-full bg-[#eef4fb] hover:bg-[#dff2fe] text-[#1e3a5f] flex items-center justify-center transition-all cursor-pointer shrink-0"
                       title={isCollapsed('custom') ? 'Mở rộng' : 'Thu gọn'}
                     >
                       <ChevronDown

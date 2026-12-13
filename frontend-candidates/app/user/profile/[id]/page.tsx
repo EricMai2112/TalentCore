@@ -14,7 +14,7 @@ export default async function EditProfileByIdPage({ params }: PageProps) {
   const { id } = await params
 
   return (
-    <div className="min-h-screen bg-[#f8fafc] text-slate-900 pt-3 pb-8 px-2 sm:px-4 lg:px-6 xl:px-8">
+    <div className="min-h-screen bg-[#f6faff] text-[#0b1f3a] pt-4 pb-12 px-3 sm:px-5 lg:px-8">
       <CandidateProfileView profileId={id} />
     </div>
   )

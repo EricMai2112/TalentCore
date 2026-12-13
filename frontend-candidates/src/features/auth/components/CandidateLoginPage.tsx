@@ -3,10 +3,10 @@
 import { useState, useEffect } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import Link from 'next/link'
-import Image from 'next/image'
 import { Eye, EyeOff, AlertTriangle, CheckCircle2, RefreshCw, Loader2 } from 'lucide-react'
 import { useAuth } from '@/src/providers/AuthProvider'
 import { authApi } from '../service/auth.api'
+import AuthVisualShowcase from './AuthVisualShowcase'
 
 export default function CandidateLoginPage() {
   const router = useRouter()
@@ -74,23 +74,23 @@ export default function CandidateLoginPage() {
   }
 
   return (
-    <div className="w-full max-w-5xl mx-auto py-4 sm:py-8">
-      {/* Khung Auth Card rộng rãi, phong cách hiện đại nền sáng */}
-      <div className="w-full bg-white rounded-3xl border border-slate-200/90 shadow-2xl shadow-slate-200/60 overflow-hidden flex flex-col md:flex-row min-h-[580px]">
+    <div className="w-full max-w-[1040px] mx-auto py-2 sm:py-6">
+      <div className="w-full bg-white rounded-[28px] border border-[#dce8f5] shadow-[0_26px_65px_-12px_rgba(11,31,58,0.1)] overflow-hidden flex flex-col md:flex-row min-h-[560px]">
         {/* Cột trái: Form Đăng nhập */}
-        <div className="w-full md:w-1/2 p-8 sm:p-12 lg:p-14 flex flex-col justify-between bg-white">
+        <div className="w-full md:w-1/2 p-7 sm:p-11 lg:p-12 flex flex-col justify-between bg-white">
           <div>
-            {/* Header Brand */}
-            <div className="text-center mb-8">
-              <Link href="/" className="inline-flex items-center gap-2.5 mb-3 group">
-                <span className="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-500 flex items-center justify-center text-white font-extrabold text-lg shadow-lg shadow-blue-500/20 group-hover:scale-105 transition-transform duration-200">
-                  TC
-                </span>
-                <span className="text-2xl font-bold tracking-tight text-slate-900 group-hover:text-blue-600 transition-colors">
-                  Talent<span className="text-blue-600">Core</span>
-                </span>
-              </Link>
-              <p className="text-sm font-medium text-slate-500">Đăng nhập tài khoản Ứng viên</p>
+            {/* Header Eyebrow + Title */}
+            <div className="text-left mb-7">
+              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#eff8ff] border border-[#c7e2fb] text-[11px] font-extrabold uppercase tracking-[0.08em] text-[#0052cc]">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#06b6d4] animate-pulse" />
+                CỔNG ỨNG VIÊN TALENTCORE
+              </span>
+              <h1 className="text-[26px] sm:text-[30px] font-extrabold tracking-[-0.025em] text-[#0b1f3a] mt-3">
+                Chào mừng trở lại
+              </h1>
+              <p className="text-sm font-medium text-[#3b526b] mt-1">
+                Đăng nhập để quản lý hồ sơ, lịch phỏng vấn và thư mời nhận việc
+              </p>
             </div>
 
             {/* Form */}
@@ -132,24 +132,24 @@ export default function CandidateLoginPage() {
 
               {/* Email */}
               <div className="space-y-1.5">
-                <label className="block text-xs font-bold text-slate-700">Email</label>
+                <label className="block text-xs font-bold text-[#1e3a5f]">Email</label>
                 <input
                   type="email"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="candidate@example.com"
-                  className="w-full px-4 py-3 bg-slate-50 border border-slate-200/90 rounded-xl text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-500 focus:bg-white focus:ring-2 focus:ring-blue-500/20 transition-all font-medium"
+                  className="w-full h-[46px] px-4 bg-white border border-[#c7dcf0] rounded-xl text-sm text-[#0b1f3a] placeholder-[#5b728a] focus:outline-none focus:border-[#0284c7] focus:ring-4 focus:ring-cyan-500/12 transition-all font-medium"
                 />
               </div>
 
               {/* Mật khẩu */}
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between">
-                  <label className="block text-xs font-bold text-slate-700">Mật khẩu</label>
+                  <label className="block text-xs font-bold text-[#1e3a5f]">Mật khẩu</label>
                   <Link
                     href="/forgot-password"
-                    className="text-xs font-semibold text-blue-600 hover:text-blue-700 hover:underline"
+                    className="text-xs font-bold text-[#0052cc] hover:text-[#0284c7] hover:underline"
                   >
                     Quên mật khẩu?
                   </Link>
@@ -161,11 +161,12 @@ export default function CandidateLoginPage() {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="••••••••"
-                    className="w-full px-4 py-3 bg-slate-50 border border-slate-200/90 rounded-xl text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-500 focus:bg-white focus:ring-2 focus:ring-blue-500/20 transition-all pr-11 font-medium"
+                    className="w-full h-[46px] px-4 bg-white border border-[#c7dcf0] rounded-xl text-sm text-[#0b1f3a] placeholder-[#5b728a] focus:outline-none focus:border-[#0284c7] focus:ring-4 focus:ring-cyan-500/12 transition-all pr-11 font-medium"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
+                    aria-label={showPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
                     className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 transition-colors cursor-pointer"
                   >
                     {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
@@ -177,7 +178,7 @@ export default function CandidateLoginPage() {
               <button
                 type="submit"
                 disabled={isLoading}
-                className="w-full py-3.5 bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white text-sm font-bold rounded-xl transition-all shadow-lg shadow-blue-500/25 disabled:opacity-50 cursor-pointer mt-2"
+                className="w-full h-[48px] tc-btn-primary text-white text-sm font-extrabold rounded-xl disabled:opacity-50 cursor-pointer mt-2"
               >
                 {isLoading ? 'Đang đăng nhập...' : 'Đăng nhập'}
               </button>
@@ -196,7 +197,7 @@ export default function CandidateLoginPage() {
             {/* Nút Tiếp tục với Google */}
             <a
               href={`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4000'}/auth/google?state=candidates`}
-              className="w-full py-3 px-4 bg-white hover:bg-slate-50 active:scale-[0.99] border border-slate-200/90 rounded-xl text-sm font-semibold text-slate-700 flex items-center justify-center gap-3 transition-all shadow-sm hover:shadow hover:border-slate-300 cursor-pointer"
+              className="w-full h-[46px] px-4 bg-[#f8fbff] hover:bg-[#eff8ff] border border-[#c7dcf0] hover:border-[#93c5fd] rounded-xl text-sm font-bold text-[#1e3a5f] flex items-center justify-center gap-3 transition-all cursor-pointer"
             >
               <svg className="w-5 h-5 shrink-0" viewBox="0 0 24 24">
                 <path
@@ -229,35 +230,21 @@ export default function CandidateLoginPage() {
           </div>
 
           {/* Footer Policy */}
-          <div className="mt-8 text-center text-xs text-slate-400 leading-relaxed">
+          <div className="mt-8 text-center text-xs text-slate-500 leading-relaxed">
             Bằng việc tiếp tục, bạn đồng ý với{' '}
-            <a href="#" className="underline hover:text-slate-600">
-              Điều khoản
-            </a>{' '}
+            <Link href="/terms" className="font-semibold text-slate-700 underline hover:text-[#0052cc] transition-colors">
+              Điều khoản sử dụng
+            </Link>{' '}
             và{' '}
-            <a href="#" className="underline hover:text-slate-600">
+            <Link href="/privacy" className="font-semibold text-slate-700 underline hover:text-[#0052cc] transition-colors">
               Chính sách bảo mật
-            </a>{' '}
+            </Link>{' '}
             của TalentCore.
           </div>
         </div>
 
-        {/* Cột phải: Banner đồng bộ tông màu sáng */}
-        <div className="hidden md:flex md:w-1/2 bg-gradient-to-br from-blue-50/60 via-slate-50 to-indigo-50/40 border-l border-slate-200/80 p-6 lg:p-8 items-center justify-center relative overflow-hidden">
-          {/* Hiệu ứng đốm sáng trang trí */}
-          <div className="absolute -top-12 -right-12 w-52 h-52 bg-blue-200/50 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute -bottom-12 -left-12 w-52 h-52 bg-indigo-200/50 rounded-full blur-3xl pointer-events-none" />
-
-          <div className="relative w-full h-full min-h-[440px] flex items-center justify-center">
-            <Image
-              src="/login-page.png"
-              alt="TalentCore Careers"
-              fill
-              className="object-cover rounded-2xl border border-slate-200/90 shadow-xl shadow-slate-200/60"
-              priority
-            />
-          </div>
-        </div>
+        {/* Cột phải: Minh họa Light-First đồng bộ Trang chủ */}
+        <AuthVisualShowcase />
       </div>
     </div>
   )

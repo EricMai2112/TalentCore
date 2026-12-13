@@ -1,31 +1,38 @@
 import Hero from "@/src/features/landing/components/Hero";
 import About from "@/src/features/landing/components/About";
-import CoreValues from "@/src/features/landing/components/CoreValues";
 import Products from "@/src/features/landing/components/Products";
 import Careers from "@/src/features/landing/components/Careers";
 import News from "@/src/features/landing/components/News";
+import FaqSection from "@/src/features/landing/components/FaqSection";
+import CtaBanner from "@/src/features/landing/components/CtaBanner";
+import FloatingCareerBuddy from "@/src/features/landing/components/FloatingCareerBuddy";
 
 export default function Home() {
   return (
     <>
-      {/* Hero section with branding, intro & dynamic background */}
+      {/* Section 0: Light Mesh Hero + Multi-Device Ecosystem Showcase + 4 Animated Stats */}
       <Hero />
 
-      {/* About TalentCore stats & brief intro */}
+      {/* Section 1: About TalentCore & Rotating Conic-Gradient AI Orb */}
       <About />
 
-      {/* Core Values defining the business culture */}
-      <CoreValues />
-
-      {/* Products & Solutions showcase */}
+      {/* Section 2: 4 Large Zig-Zag Ecosystem & Core Values Cards */}
       <Products />
 
-      {/* Career paths and cultural fit highlights */}
+      {/* Section 3: Culture & Engineers Voices Horizontal Scroll-Snap Carousel */}
       <Careers />
 
-      {/* News updates & Newsletter subscription block */}
+      {/* Section 4: Latest 2026 News & Light Pastel Newsletter Box */}
       <News />
+
+      {/* Section 5: Candidate & Corporate FAQ Accordion */}
+      <FaqSection />
+
+      {/* Section 6: Pre-Footer Brand Gradient CTA Banner */}
+      <CtaBanner />
+
+      {/* Dismissible Bottom-Right Floating Career Buddy */}
+      <FloatingCareerBuddy />
     </>
   );
 }
-

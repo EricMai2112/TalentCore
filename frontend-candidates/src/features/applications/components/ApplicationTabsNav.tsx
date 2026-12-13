@@ -14,16 +14,16 @@ export function ApplicationTabsNav({
   offerCount = 0
 }: ApplicationTabsNavProps) {
   return (
-    <div className="sticky top-20 z-30 bg-white border-b border-slate-200/80 shadow-2xs">
+    <div className="sticky top-16 lg:top-[73px] z-30 bg-white/95 backdrop-blur-md border-b border-[#dce8f5] shadow-[0_6px_20px_-10px_rgba(11,31,58,0.06)]">
       <div className="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 sm:py-3">
-        <div className="grid grid-cols-3 gap-1.5 sm:flex sm:items-center sm:justify-center sm:gap-6 overflow-hidden">
+        <div className="grid grid-cols-3 gap-1.5 sm:flex sm:items-center sm:justify-center sm:gap-3 overflow-hidden">
           <button
             type="button"
             onClick={() => onChangeTab('my_applications')}
-            className={`w-full sm:w-auto px-2 sm:px-5 py-2 rounded-2xl text-[11px] sm:text-sm font-bold transition-all cursor-pointer text-center justify-center flex items-center whitespace-nowrap ${
+            className={`w-full sm:w-auto px-2 sm:px-5 py-2 rounded-xl text-[11.5px] sm:text-sm transition-all cursor-pointer text-center justify-center flex items-center whitespace-nowrap ${
               activeTab === 'my_applications'
-                ? 'bg-indigo-50 text-indigo-700 border border-indigo-100 shadow-2xs'
-                : 'text-slate-500 hover:text-slate-900 font-medium'
+                ? 'bg-[#eff8ff] text-[#0052cc] border border-[#bae6fd] font-extrabold shadow-2xs'
+                : 'text-[#3b526b] hover:text-[#0b1f3a] hover:bg-[#f5f9fe] font-semibold'
             }`}
           >
             Ứng tuyển của tôi
@@ -32,18 +32,18 @@ export function ApplicationTabsNav({
           <button
             type="button"
             onClick={() => onChangeTab('interviews')}
-            className={`w-full sm:w-auto px-2 sm:px-5 py-2 rounded-2xl text-[11px] sm:text-sm font-bold transition-all cursor-pointer text-center justify-center flex items-center gap-1 sm:gap-1.5 whitespace-nowrap ${
+            className={`w-full sm:w-auto px-2 sm:px-5 py-2 rounded-xl text-[11.5px] sm:text-sm transition-all cursor-pointer text-center justify-center flex items-center gap-1 sm:gap-1.5 whitespace-nowrap ${
               activeTab === 'interviews'
-                ? 'bg-indigo-50 text-indigo-700 border border-indigo-100 shadow-2xs'
-                : 'text-slate-500 hover:text-slate-900 font-medium'
+                ? 'bg-[#eff8ff] text-[#0052cc] border border-[#bae6fd] font-extrabold shadow-2xs'
+                : 'text-[#3b526b] hover:text-[#0b1f3a] hover:bg-[#f5f9fe] font-semibold'
             }`}
           >
             <span>Lịch phỏng vấn</span>
             {interviewCount > 0 && (
               <span className={`px-1.5 sm:px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] ${
                 activeTab === 'interviews'
-                  ? 'bg-indigo-600 text-white font-extrabold'
-                  : 'bg-slate-100 text-slate-600 font-bold'
+                  ? 'bg-[#0052cc] text-white font-extrabold'
+                  : 'bg-[#eef4fb] text-[#1e3a5f] font-bold'
               }`}>
                 {interviewCount}
               </span>
@@ -53,10 +53,10 @@ export function ApplicationTabsNav({
           <button
             type="button"
             onClick={() => onChangeTab('offers')}
-            className={`w-full sm:w-auto px-2 sm:px-5 py-2 rounded-2xl text-[11px] sm:text-sm font-bold transition-all cursor-pointer text-center justify-center flex items-center gap-1 sm:gap-1.5 whitespace-nowrap ${
+            className={`w-full sm:w-auto px-2 sm:px-5 py-2 rounded-xl text-[11.5px] sm:text-sm transition-all cursor-pointer text-center justify-center flex items-center gap-1 sm:gap-1.5 whitespace-nowrap ${
               activeTab === 'offers'
-                ? 'bg-indigo-50 text-indigo-700 border border-indigo-100 shadow-2xs'
-                : 'text-slate-500 hover:text-slate-900 font-medium'
+                ? 'bg-[#eff8ff] text-[#0052cc] border border-[#bae6fd] font-extrabold shadow-2xs'
+                : 'text-[#3b526b] hover:text-[#0b1f3a] hover:bg-[#f5f9fe] font-semibold'
             }`}
           >
             <span>Offer</span>
@@ -64,7 +64,7 @@ export function ApplicationTabsNav({
               <span className={`px-1.5 sm:px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] ${
                 activeTab === 'offers'
                   ? 'bg-emerald-600 text-white font-extrabold'
-                  : 'bg-slate-100 text-slate-600 font-bold'
+                  : 'bg-[#eef4fb] text-[#1e3a5f] font-bold'
               }`}>
                 {offerCount}
               </span>

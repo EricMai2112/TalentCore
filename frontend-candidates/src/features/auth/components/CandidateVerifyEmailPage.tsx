@@ -89,17 +89,13 @@ export default function CandidateVerifyEmailPage() {
 
   return (
     <div className="w-full max-w-lg mx-auto py-8 px-4">
-      <div className="w-full bg-white rounded-3xl border border-slate-200/90 shadow-2xl shadow-slate-200/60 p-8 sm:p-10 space-y-6 text-center">
-        {/* Brand */}
-        <div>
-          <Link href="/" className="inline-flex items-center gap-2.5 group">
-            <span className="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-500 flex items-center justify-center text-white font-extrabold text-lg shadow-lg shadow-blue-500/20">
-              TC
-            </span>
-            <span className="text-2xl font-bold tracking-tight text-slate-900">
-              Talent<span className="text-blue-600">Core</span>
-            </span>
-          </Link>
+      <div className="w-full bg-white rounded-[28px] border border-[#dce8f5] shadow-[0_24px_60px_-12px_rgba(11,31,58,0.1)] p-8 sm:p-10 space-y-6 text-center">
+        {/* Eyebrow */}
+        <div className="flex justify-center">
+          <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#eff8ff] border border-[#c7e2fb] text-[11px] font-extrabold uppercase tracking-[0.08em] text-[#0052cc]">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#06b6d4] animate-pulse" />
+            XÁC THỰC TÀI KHOẢN TALENTCORE
+          </span>
         </div>
 
         {/* Status Display */}
@@ -135,7 +131,7 @@ export default function CandidateVerifyEmailPage() {
 
             <Link
               href="/login"
-              className="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold rounded-xl transition-all shadow-lg shadow-blue-500/25 inline-flex items-center justify-center gap-2"
+              className="w-full h-[46px] tc-btn-primary text-white text-sm font-extrabold rounded-xl inline-flex items-center justify-center gap-2"
             >
               <CheckCircle2 size={16} />
               <span>Đăng nhập ngay</span>
@@ -168,7 +164,7 @@ export default function CandidateVerifyEmailPage() {
                 required
                 value={resendEmail}
                 onChange={(e) => setResendEmail(e.target.value)}
-                placeholder="candidate@gmail.com"
+                placeholder="candidate@example.com"
                 className="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
               />
 
@@ -192,7 +188,7 @@ export default function CandidateVerifyEmailPage() {
               <button
                 type="submit"
                 disabled={resendCooldown > 0 || isResending}
-                className="w-full py-2.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-xl transition-all flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
+                className="w-full h-[42px] tc-btn-primary text-white text-xs font-extrabold rounded-xl flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
               >
                 {isResending ? (
                   <Loader2 size={14} className="animate-spin" />

@@ -382,12 +382,12 @@ export default function CvParsingPreviewModal({
         </div>
 
         {/* Action Buttons */}
-        <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-100 shrink-0">
+        <div className="flex items-center justify-end gap-3 pt-4 border-t border-[#e6eff8] shrink-0">
           <button
             type="button"
             onClick={onClose}
             disabled={isApplying}
-            className="px-5 py-2.5 rounded-xl border border-slate-200 text-slate-600 font-semibold text-xs hover:bg-slate-50 disabled:opacity-50 cursor-pointer transition-colors"
+            className="px-5 py-2.5 rounded-xl border border-[#c7dcf0] text-[#3b526b] font-bold text-xs hover:bg-[#f5f9fe] disabled:opacity-50 cursor-pointer transition-colors"
           >
             Hủy bỏ
           </button>
@@ -395,7 +395,7 @@ export default function CvParsingPreviewModal({
             type="button"
             onClick={handleApply}
             disabled={isApplying}
-            className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold text-xs shadow-md shadow-blue-500/20 active:scale-95 disabled:opacity-50 cursor-pointer flex items-center gap-2 transition-all"
+            className="px-6 py-2.5 rounded-xl tc-btn-primary text-white font-extrabold text-xs disabled:opacity-50 cursor-pointer flex items-center gap-2"
           >
             {isApplying ? (
               <>

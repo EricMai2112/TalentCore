@@ -6,6 +6,7 @@ import { useAuth } from '@/src/providers/AuthProvider'
 import { authApi } from '@/src/features/auth/service/auth.api'
 import { Loader2, AlertCircle } from 'lucide-react'
 import Link from 'next/link'
+import Image from 'next/image'
 
 function OAuthCallbackContent() {
   const router = useRouter()
@@ -51,9 +52,16 @@ function OAuthCallbackContent() {
   }, [searchParams, router, setUser])
 
   return (
-    <div className="min-h-[60vh] flex flex-col items-center justify-center p-6 text-center">
-      <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-500 flex items-center justify-center text-white font-extrabold text-2xl shadow-xl shadow-blue-500/25 mb-6 animate-pulse">
-        TC
+    <div className="min-h-[60vh] flex flex-col items-center justify-center p-6 text-center bg-slate-50">
+      <div className="mb-6 animate-pulse">
+        <Image
+          src="/favicon-talentcore.png"
+          alt="TalentCore"
+          width={64}
+          height={64}
+          priority
+          className="w-16 h-16 object-contain drop-shadow-lg"
+        />
       </div>
 
       {errorMessage ? (

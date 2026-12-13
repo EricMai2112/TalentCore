@@ -219,27 +219,28 @@ export const OfferLetterModal: React.FC<OfferLetterModalProps> = ({
         }}
         className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/60 backdrop-blur-xs p-4 sm:p-6 overflow-hidden"
       >
-        <div className="bg-white rounded-3xl shadow-2xl w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden animate-in fade-in zoom-in duration-200">
+        <div className="bg-white rounded-[28px] border border-[#dce8f5] shadow-2xl w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden animate-in fade-in zoom-in duration-200">
           {/* Header (Pinned) */}
-          <div className="shrink-0 flex items-center justify-between px-6 py-4 border-b border-slate-100 bg-slate-50/70">
+          <div className="shrink-0 flex items-center justify-between px-6 py-4 border-b border-[#e6eff8] bg-[#f8fbff]">
             <div className="flex items-center gap-3">
-              <div className="p-2.5 rounded-2xl bg-emerald-50 text-emerald-600">
+              <div className="p-2.5 rounded-2xl bg-[#eff8ff] border border-[#c7e2fb] text-[#0052cc]">
                 <FileText className="w-5 h-5" />
               </div>
               <div>
-                <h2 className="text-lg font-bold text-slate-900">
+                <h2 className="text-lg font-extrabold text-[#0b1f3a]">
                   Thư Mời Nhận Việc (Job Offer)
                 </h2>
-                <p className="text-xs text-slate-500">
-                  Vị trí: <strong className="text-slate-700">{offer.positionTitle}</strong> • {dept?.name || 'TalentCore'}
+                <p className="text-xs text-[#5b728a]">
+                  Vị trí: <strong className="text-[#0b1f3a]">{offer.positionTitle}</strong> • {dept?.name || 'TalentCore'}
                 </p>
               </div>
             </div>
             <button
               onClick={onClose}
-              className="p-2 text-slate-400 hover:text-slate-600 rounded-full hover:bg-slate-100 transition-colors cursor-pointer"
+              aria-label="Đóng thư mời nhận việc"
+              className="w-9 h-9 flex items-center justify-center text-[#5b728a] hover:text-[#0b1f3a] rounded-full bg-[#eef4fb] hover:bg-[#dff2fe] transition-colors cursor-pointer"
             >
-              <X className="w-5 h-5" />
+              <X className="w-4 h-4" />
             </button>
           </div>
 
@@ -356,16 +357,16 @@ export const OfferLetterModal: React.FC<OfferLetterModalProps> = ({
             )}
 
             {/* Letter Content Container */}
-            <div className="border border-slate-200 rounded-3xl p-6 sm:p-8 bg-white shadow-xs">
+            <div className="border border-[#dce8f5] rounded-[24px] p-6 sm:p-8 bg-white shadow-[0_10px_28px_rgba(11,31,58,0.04)]">
               <div
-                className="prose prose-slate max-w-none text-slate-800 text-sm leading-relaxed"
+                className="prose prose-slate max-w-none text-[#0b1f3a] text-sm leading-relaxed"
                 dangerouslySetInnerHTML={{ __html: offer.offerLetterHtml }}
               />
             </div>
           </div>
 
           {/* Modal Footer (Pinned) */}
-          <div className="shrink-0 px-4 sm:px-6 py-3.5 sm:py-4 border-t border-slate-100 bg-slate-50/70 flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
+          <div className="shrink-0 px-4 sm:px-6 py-3.5 sm:py-4 border-t border-[#e6eff8] bg-[#f8fbff] flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
             <button
               type="button"
               onClick={onClose}
