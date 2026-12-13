@@ -135,6 +135,34 @@ export class CandidateService {
     };
   }
 
+  private normalizeAndValidatePhone(rawPhone: unknown): string {
+    const normalized =
+      typeof rawPhone === 'string'
+        ? rawPhone.replace(/[\s.-]/g, '').trim()
+        : '';
+
+    if (!normalized) {
+      throw new BadRequestException(
+        'Số điện thoại không được để trống. Vui lòng nhập số điện thoại hợp lệ để nhận mã OTP.',
+      );
+    }
+
+    const vnPhoneRegex = /^(0|\+?84)(3|5|7|8|9)\d{8}$/;
+    const e164Regex = /^\+[1-9]\d{7,14}$/;
+
+    if (!vnPhoneRegex.test(normalized) && !e164Regex.test(normalized)) {
+      throw new BadRequestException(
+        'Số điện thoại không đúng định dạng (VD: 0987654321 hoặc +84987654321).',
+      );
+    }
+
+    if (normalized.startsWith('84')) {
+      return `+${normalized}`;
+    }
+
+    return normalized;
+  }
+
   async updateProfile(
     userId: string,
     profileId: string,
@@ -153,7 +181,9 @@ export class CandidateService {
 
     const userUpdates: Record<string, string> = {};
     if (name !== undefined && name !== null) userUpdates.name = name.trim();
-    if (phone !== undefined && phone !== null) userUpdates.phone = phone.trim();
+    if (phone !== undefined) {
+      userUpdates.phone = this.normalizeAndValidatePhone(phone);
+    }
     if (Object.keys(userUpdates).length > 0) {
       await this.userService.updateUserById(userId, userUpdates);
     }

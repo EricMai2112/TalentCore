@@ -385,11 +385,20 @@ export default function CandidateProfileView({ profileId }: CandidateProfileView
                             {candidateEmail}
                           </span>
                         )}
-                        {candidatePhone && (
+                        {candidatePhone ? (
                           <span className="flex items-center gap-1.5">
                             <Phone size={14} className="text-slate-400" />
                             {candidatePhone}
                           </span>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={() => setIsPersonalModalOpen(true)}
+                            className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-700 hover:bg-amber-100 font-bold cursor-pointer transition-colors"
+                          >
+                            <Phone size={12} />
+                            <span>Chưa cập nhật SĐT</span>
+                          </button>
                         )}
                         <span className="flex items-center gap-1.5">
                           <MapPin size={14} className="text-slate-400" />
