@@ -76,7 +76,7 @@ export default function CustomActionMenu({
   const getItemVariantClasses = (variant?: ActionItemVariant) => {
     switch (variant) {
       case 'primary':
-        return 'text-[#3B82F6] hover:bg-blue-50'
+        return 'text-[#0052cc] hover:bg-[#eff8ff]'
       case 'success':
         return 'text-emerald-700 hover:bg-emerald-50'
       case 'warning':
@@ -84,19 +84,19 @@ export default function CustomActionMenu({
       case 'danger':
         return 'text-rose-600 hover:bg-rose-50'
       case 'indigo':
-        return 'text-indigo-700 hover:bg-indigo-50'
+        return 'text-[#0284c7] hover:bg-[#eff8ff]'
       case 'purple':
-        return 'text-purple-700 hover:bg-purple-50'
+        return 'text-[#7c3aed] hover:bg-violet-50'
       case 'default':
       default:
-        return 'text-slate-700 hover:bg-slate-100/80'
+        return 'text-[#1e3a5f] hover:bg-[#eff8ff]/80'
     }
   }
 
   const getItemIconClasses = (variant?: ActionItemVariant) => {
     switch (variant) {
       case 'primary':
-        return 'text-[#3B82F6]'
+        return 'text-[#0052cc]'
       case 'success':
         return 'text-emerald-600'
       case 'warning':
@@ -104,12 +104,12 @@ export default function CustomActionMenu({
       case 'danger':
         return 'text-rose-500'
       case 'indigo':
-        return 'text-indigo-600'
+        return 'text-[#0284c7]'
       case 'purple':
-        return 'text-purple-600'
+        return 'text-[#7c3aed]'
       case 'default':
       default:
-        return 'text-slate-500'
+        return 'text-[#5b728a]'
     }
   }
 
@@ -124,8 +124,8 @@ export default function CustomActionMenu({
         onClick={handleToggle}
         className={`w-8 h-8 rounded-xl flex items-center justify-center transition-all cursor-pointer ${
           isOpen
-            ? 'bg-[#3B82F6] text-white shadow-xs border border-[#3B82F6]'
-            : 'text-slate-400 hover:text-[#3B82F6] hover:bg-white/80 hover:border hover:border-white shadow-2xs'
+            ? 'tc-brand-gradient text-white shadow-xs border border-white/30'
+            : 'text-[#5b728a] hover:text-[#0052cc] hover:bg-white/85 border border-transparent hover:border-[#dce8f5] shadow-2xs'
         }`}
         title={triggerTitle}
       >
@@ -158,7 +158,7 @@ export default function CustomActionMenu({
                   ? { bottom: `${window.innerHeight - rect.top + 6}px` }
                   : { top: `${rect.bottom + 6}px` })
               }}
-              className={`${menuWidthClass} bg-white/95 backdrop-blur-md border border-white/80 rounded-2xl shadow-xl shadow-blue-500/10 p-1.5 text-left animate-in fade-in zoom-in-95 duration-150`}
+              className={`${menuWidthClass} bg-white/95 backdrop-blur-xl border border-[#dce8f5] rounded-2xl shadow-xl shadow-[#0284c7]/12 p-1.5 text-left animate-in fade-in zoom-in-95 duration-150`}
             >
               {visibleItems.map((item) => {
                 const variantClass = getItemVariantClasses(item.variant)
@@ -166,7 +166,7 @@ export default function CustomActionMenu({
 
                 return (
                   <React.Fragment key={item.id}>
-                    {item.dividerAbove && <div className="my-1 border-t border-slate-100" />}
+                    {item.dividerAbove && <div className="my-1 border-t border-[#dce8f5]/80" />}
 
                     {item.href ? (
                       item.target === '_blank' || item.href.startsWith('http') || item.href.startsWith('mailto:') ? (

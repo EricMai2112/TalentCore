@@ -564,7 +564,7 @@ export default function CreateOfferPageContent({
   return (
     <div className="space-y-4 pb-6">
       {/* Top Navigation Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white/70 backdrop-blur-md p-3.5 sm:p-4 rounded-2xl border border-slate-200/80 shadow-xs">
+      <div className="glass-card flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 sm:p-4 rounded-2xl">
         <div className="flex items-center gap-3">
           <CustomButton
             type="button"
@@ -577,10 +577,10 @@ export default function CreateOfferPageContent({
             <ArrowLeft className="w-5 h-5" />
           </CustomButton>
           <div>
-            <h1 className="text-lg sm:text-xl font-bold text-slate-800 tracking-tight">
+            <h1 className="text-lg sm:text-xl font-extrabold text-[#0b1f3a] tracking-tight">
               {isEditMode ? 'Chỉnh Sửa Đề Nghị Nhận Việc' : 'Soạn Đề Nghị Nhận Việc'}
             </h1>
-            <p className="text-2xs sm:text-xs text-slate-500 mt-0.5">
+            <p className="text-2xs sm:text-xs text-[#5b728a] mt-0.5">
               {isEditMode
                 ? 'Cập nhật điều khoản tuyển dụng và xuất bản lại thư mời nhận việc cho ứng viên'
                 : 'Thiết lập điều khoản tuyển dụng và xuất bản thư mời nhận việc chính thức gửi ứng viên'}
@@ -626,12 +626,12 @@ export default function CreateOfferPageContent({
         {/* Left Column: Form Configuration (7 cols) */}
         <div className="lg:col-span-7 space-y-3.5">
           {/* Card 1: Candidate Selection & Info */}
-          <div className="bg-white rounded-2xl border border-slate-200/80 p-4 sm:p-5 shadow-2xs space-y-3.5">
-            <div className="flex items-center gap-2.5 border-b border-slate-100 pb-2.5">
-              <div className="p-1.5 rounded-lg bg-blue-50 text-blue-600">
+          <div className="glass-card rounded-2xl p-4 sm:p-5 space-y-3.5">
+            <div className="flex items-center gap-2.5 border-b border-[#dce8f5]/80 pb-2.5">
+              <div className="p-1.5 rounded-lg bg-[#eff8ff] text-[#0052cc] border border-[#c3daf2]/60">
                 <User className="w-4 h-4" />
               </div>
-              <h2 className="text-xs sm:text-sm font-bold text-slate-800 uppercase tracking-wider">
+              <h2 className="text-xs sm:text-sm font-bold text-[#0b1f3a] uppercase tracking-wider">
                 1. Thông tin Ứng viên & Hồ sơ
               </h2>
             </div>
@@ -673,9 +673,9 @@ export default function CreateOfferPageContent({
 
               {/* Suggestions Dropdown */}
               {isCandidateDropdownOpen && (
-                <div className="absolute top-full left-0 right-0 mt-1.5 max-h-60 overflow-y-auto bg-white/95 backdrop-blur-xl border border-slate-200/90 rounded-2xl shadow-xl shadow-blue-500/10 z-50 py-1.5 [scrollbar-width:thin]">
+                <div className="absolute top-full left-0 right-0 mt-1.5 max-h-60 overflow-y-auto bg-white/95 backdrop-blur-xl border border-[#c3daf2] rounded-2xl shadow-xl shadow-[#0052cc]/10 z-50 py-1.5 [scrollbar-width:thin]">
                   {filteredApplications.length === 0 ? (
-                    <div className="px-4 py-3 text-xs text-slate-400 text-center">
+                    <div className="px-4 py-3 text-xs text-[#5b728a] text-center">
                       Không tìm thấy hồ sơ ứng viên phù hợp
                     </div>
                   ) : (
@@ -700,17 +700,17 @@ export default function CreateOfferPageContent({
                           key={appId}
                           type="button"
                           onClick={() => handleSelectCandidate(app)}
-                          className={`w-full text-left px-4 py-2.5 hover:bg-blue-50/80 transition-colors flex items-center justify-between gap-3 text-xs cursor-pointer ${
-                            isSelected ? 'bg-blue-50/60 font-bold text-blue-700' : 'text-slate-700'
+                          className={`w-full text-left px-4 py-2.5 hover:bg-[#eff8ff] transition-colors flex items-center justify-between gap-3 text-xs cursor-pointer ${
+                            isSelected ? 'bg-[#eff8ff]/80 font-bold text-[#0052cc]' : 'text-[#3b526b]'
                           }`}
                         >
                           <div>
-                            <p className="font-semibold text-slate-800">{name}</p>
-                            <p className="text-2xs text-slate-400 mt-0.5">
+                            <p className="font-semibold text-[#0b1f3a]">{name}</p>
+                            <p className="text-2xs text-[#5b728a] mt-0.5">
                               {title} • {dept} {email ? `• ${email}` : ''}
                             </p>
                           </div>
-                          {isSelected && <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0" />}
+                          {isSelected && <CheckCircle2 className="w-4 h-4 text-[#0052cc] shrink-0" />}
                         </button>
                       )
                     })
@@ -721,23 +721,23 @@ export default function CreateOfferPageContent({
 
             {/* Candidate Card Summary */}
             {(selectedApp || initialOffer) && (
-              <div className="p-3 sm:p-3.5 rounded-xl bg-gradient-to-r from-blue-50/70 to-indigo-50/50 border border-blue-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="p-3 sm:p-3.5 rounded-xl bg-gradient-to-r from-[#eff8ff] to-[#e0f2fe]/50 border border-[#c3daf2]/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-blue-600 text-white font-extrabold text-sm flex items-center justify-center shadow-xs">
+                  <div className="tc-brand-gradient w-10 h-10 rounded-xl text-white font-extrabold text-sm flex items-center justify-center shadow-xs shrink-0">
                     {candidateName.charAt(0)}
                   </div>
                   <div>
-                    <h3 className="font-bold text-slate-900 text-xs sm:text-sm">{candidateName}</h3>
-                    <div className="flex flex-wrap items-center gap-3 text-2xs sm:text-xs text-slate-500 mt-0.5">
+                    <h3 className="font-bold text-[#0b1f3a] text-xs sm:text-sm">{candidateName}</h3>
+                    <div className="flex flex-wrap items-center gap-3 text-2xs sm:text-xs text-[#5b728a] mt-0.5">
                       {candidateEmail && (
                         <span className="flex items-center gap-1">
-                          <Mail className="w-3.5 h-3.5" />
+                          <Mail className="w-3.5 h-3.5 text-[#0052cc]" />
                           {candidateEmail}
                         </span>
                       )}
                       {candidatePhone && (
                         <span className="flex items-center gap-1">
-                          <Phone className="w-3.5 h-3.5" />
+                          <Phone className="w-3.5 h-3.5 text-[#0052cc]" />
                           {candidatePhone}
                         </span>
                       )}
@@ -746,23 +746,23 @@ export default function CreateOfferPageContent({
                 </div>
 
                 <div className="text-left sm:text-right">
-                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-2xs font-bold">
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-2xs font-bold">
                     <CheckCircle2 className="w-3 h-3 text-emerald-600" />
                     Đạt yêu cầu phỏng vấn
                   </span>
-                  <p className="text-2xs sm:text-xs text-slate-500 mt-0.5 font-medium">{departmentName}</p>
+                  <p className="text-2xs sm:text-xs text-[#5b728a] mt-0.5 font-medium">{departmentName}</p>
                 </div>
               </div>
             )}
           </div>
 
           {/* Card 2: Work Conditions & Compensation */}
-          <div className="bg-white rounded-2xl border border-slate-200/80 p-4 sm:p-5 shadow-2xs space-y-3.5">
-            <div className="flex items-center gap-2.5 border-b border-slate-100 pb-2.5">
-              <div className="p-1.5 rounded-lg bg-emerald-50 text-emerald-600">
+          <div className="glass-card rounded-2xl p-4 sm:p-5 space-y-3.5">
+            <div className="flex items-center gap-2.5 border-b border-[#dce8f5]/80 pb-2.5">
+              <div className="p-1.5 rounded-lg bg-emerald-50 text-emerald-600 border border-emerald-200/60">
                 <DollarSign className="w-4 h-4" />
               </div>
-              <h2 className="text-xs sm:text-sm font-bold text-slate-800 uppercase tracking-wider">
+              <h2 className="text-xs sm:text-sm font-bold text-[#0b1f3a] uppercase tracking-wider">
                 2. Vị trí, Địa điểm & Chế độ Lương thưởng
               </h2>
             </div>
@@ -869,12 +869,12 @@ export default function CreateOfferPageContent({
           </div>
 
           {/* Card 3: Benefits & Internal Notes */}
-          <div className="bg-white rounded-2xl border border-slate-200/80 p-4 sm:p-5 shadow-2xs space-y-3.5">
-            <div className="flex items-center gap-2.5 border-b border-slate-100 pb-2.5">
-              <div className="p-1.5 rounded-lg bg-purple-50 text-purple-600">
+          <div className="glass-card rounded-2xl p-4 sm:p-5 space-y-3.5">
+            <div className="flex items-center gap-2.5 border-b border-[#dce8f5]/80 pb-2.5">
+              <div className="p-1.5 rounded-lg bg-violet-50 text-[#7c3aed] border border-violet-200/60">
                 <Briefcase className="w-4 h-4" />
               </div>
-              <h2 className="text-xs sm:text-sm font-bold text-slate-800 uppercase tracking-wider">
+              <h2 className="text-xs sm:text-sm font-bold text-[#0b1f3a] uppercase tracking-wider">
                 3. Chế độ Phúc Lợi & Ghi chú nội bộ
               </h2>
             </div>
@@ -904,11 +904,11 @@ export default function CreateOfferPageContent({
 
         {/* Right Column: Live Letter Preview (5 cols) */}
         <div className="lg:col-span-5 sticky top-4 space-y-3.5">
-          <div className="bg-white rounded-2xl border border-slate-200/80 p-4 sm:p-5 shadow-2xs space-y-3.5">
-            <div className="flex items-center justify-between border-b border-slate-100 pb-2.5">
+          <div className="glass-card rounded-2xl p-4 sm:p-5 space-y-3.5">
+            <div className="flex items-center justify-between border-b border-[#dce8f5]/80 pb-2.5">
               <div className="flex items-center gap-2">
-                <FileText className="w-4 h-4 text-blue-600" />
-                <h3 className="text-xs sm:text-sm font-bold text-slate-800 uppercase tracking-wider">
+                <FileText className="w-4 h-4 text-[#0052cc]" />
+                <h3 className="text-xs sm:text-sm font-bold text-[#0b1f3a] uppercase tracking-wider">
                   Xem trước Thư mời
                 </h3>
               </div>
@@ -924,9 +924,9 @@ export default function CreateOfferPageContent({
             </div>
 
             {/* Letter Preview Frame */}
-            <div className="rounded-xl border border-slate-200 bg-slate-50/50 p-3.5">
+            <div className="rounded-xl border border-[#dce8f5] bg-[#f2f7fc]/80 p-3.5">
               <div
-                className="bg-white p-4.5 rounded-lg border border-slate-100 shadow-2xs max-h-[560px] overflow-y-auto text-xs leading-relaxed [scrollbar-width:thin]"
+                className="bg-white p-4.5 rounded-lg border border-[#dce8f5]/70 shadow-2xs max-h-[560px] overflow-y-auto text-xs leading-relaxed [scrollbar-width:thin]"
                 dangerouslySetInnerHTML={{ __html: offerLetterHtml }}
               />
             </div>

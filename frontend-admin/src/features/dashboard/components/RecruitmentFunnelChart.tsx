@@ -9,31 +9,37 @@ interface Props {
   funnel?: RecruitmentFunnel;
 }
 
-// Bảng màu gradient tươi sáng, đồng bộ hoàn toàn với palette của Tiến độ Phòng ban & Dashboard
+// Bảng màu gradient tươi sáng, đồng bộ hoàn toàn với palette TalentCore
 const STAGE_GRADIENTS: Record<number, { gradient: string; dotColor: string }> = {
-  1: { gradient: 'from-blue-500 to-indigo-400', dotColor: '#3B82F6' },
-  2: { gradient: 'from-sky-400 to-cyan-400', dotColor: '#06B6D4' },
-  3: { gradient: 'from-violet-500 to-purple-400', dotColor: '#8B5CF6' },
-  4: { gradient: 'from-rose-500 to-pink-400', dotColor: '#F43F5E' },
-  5: { gradient: 'from-amber-500 to-orange-400', dotColor: '#F59E0B' },
-  6: { gradient: 'from-emerald-500 to-teal-400', dotColor: '#10B981' },
+  1: { gradient: 'from-[#0052cc] to-[#0284c7]', dotColor: '#0052cc' },
+  2: { gradient: 'from-[#0284c7] to-[#06b6d4]', dotColor: '#0284c7' },
+  3: { gradient: 'from-[#06b6d4] to-teal-400', dotColor: '#06b6d4' },
+  4: { gradient: 'from-[#7c3aed] to-violet-400', dotColor: '#7c3aed' },
+  5: { gradient: 'from-amber-500 to-orange-400', dotColor: '#f59e0b' },
+  6: { gradient: 'from-emerald-500 to-teal-400', dotColor: '#10b981' },
 };
+
+function formatStageShortLabel(name: string): string {
+  if (name === 'Trúng tuyển chính thức') return 'Đã tuyển';
+  if (name.startsWith('Đề nghị nhận việc')) return 'Đề nghị nhận việc';
+  return name;
+}
 
 export default function RecruitmentFunnelChart({ funnel }: Props) {
   const [hoveredStage, setHoveredStage] = useState<{ stage: FunnelStage; dotColor: string } | null>(null);
 
   if (!funnel || funnel.isEmpty || funnel.totalApplications === 0) {
     return (
-      <div className="bg-white/55 backdrop-blur-md border border-white/70 rounded-2xl p-3.5 
-                      shadow-sm shadow-blue-500/5 h-full flex flex-col min-h-0">
+      <div className="bg-white/65 backdrop-blur-md border border-white/85 rounded-2xl p-3.5 
+                      shadow-[0_10px_28px_-8px_rgba(11,31,58,0.07)] h-full flex flex-col min-h-0">
         <div className="flex items-center justify-between mb-2 shrink-0">
           <div className="flex items-center gap-2">
-            <div className="w-7 h-7 rounded-lg bg-indigo-100/90 text-indigo-600 border border-indigo-200/60 flex items-center justify-center">
+            <div className="w-7 h-7 rounded-lg bg-[#eff8ff] text-[#0052cc] border border-[#c3daf2] flex items-center justify-center">
               <Filter size={14} className="stroke-[2.2]" />
             </div>
             <div>
-              <h3 className="text-xs font-bold leading-tight text-slate-800">Phễu Tuyển Dụng</h3>
-              <p className="text-[10px] text-slate-400">Tiến trình chuyển đổi ứng viên theo pipeline</p>
+              <h3 className="text-xs font-extrabold leading-tight text-[#0b1f3a]">Phễu Tuyển Dụng</h3>
+              <p className="text-[10px] text-[#5b728a]">Tiến trình chuyển đổi ứng viên theo pipeline</p>
             </div>
           </div>
         </div>
@@ -50,21 +56,21 @@ export default function RecruitmentFunnelChart({ funnel }: Props) {
   const maxCount = stages[0]?.count || totalApps || 1;
 
   return (
-    <div className="bg-white/55 backdrop-blur-md border border-white/70 rounded-2xl p-3.5 
-                    shadow-sm shadow-blue-500/5 h-full flex flex-col justify-between min-h-0 relative">
+    <div className="bg-white/65 backdrop-blur-md border border-white/85 rounded-2xl p-3.5 
+                    shadow-[0_10px_28px_-8px_rgba(11,31,58,0.07)] h-full flex flex-col justify-between min-h-0 relative">
       {/* ─── Header đồng bộ với Tiến độ Phòng ban ───────────── */}
       <div className="flex items-center justify-between mb-2 shrink-0">
         <div className="flex items-center gap-2">
-          <div className="w-7 h-7 rounded-lg bg-indigo-100/90 text-indigo-600 border border-indigo-200/60 flex items-center justify-center">
+          <div className="w-7 h-7 rounded-lg bg-[#eff8ff] text-[#0052cc] border border-[#c3daf2] flex items-center justify-center">
             <Filter size={14} className="stroke-[2.2]" />
           </div>
           <div>
-            <h3 className="text-xs font-bold leading-tight text-slate-800">Phễu Tuyển Dụng</h3>
-            <p className="text-[10px] text-slate-400">Theo quy trình tuyển dụng chuẩn</p>
+            <h3 className="text-xs font-extrabold leading-tight text-[#0b1f3a]">Phễu Tuyển Dụng</h3>
+            <p className="text-[10px] text-[#5b728a]">Theo quy trình tuyển dụng chuẩn</p>
           </div>
         </div>
         <div className="flex items-center gap-1.5 shrink-0">
-          <span className="text-[10px] font-medium text-slate-400">
+          <span className="text-[10px] font-semibold text-[#5b728a]">
             {totalApps.toLocaleString()} hồ sơ
           </span>
           <span className="text-[9.5px] font-bold px-1.5 py-0.2 rounded-md border text-emerald-700 bg-emerald-50 border-emerald-200/80">
@@ -90,24 +96,27 @@ export default function RecruitmentFunnelChart({ funnel }: Props) {
               key={stage.id || index}
               className={`flex items-center justify-between gap-2 px-1 py-0.5 rounded-lg 
                           transition-all duration-200 cursor-pointer group ${
-                            isHovered ? 'bg-slate-100/60' : 'hover:bg-slate-50/70'
+                            isHovered ? 'bg-[#eff8ff]' : 'hover:bg-[#eff8ff]/70'
                           }`}
               onMouseEnter={() => setHoveredStage({ stage, dotColor: style.dotColor })}
               onMouseLeave={() => setHoveredStage(null)}
             >
-              {/* CỘT TRÁI: Tên giai đoạn (Chiếm 42% chiều ngang) */}
-              <div className="w-[42%] flex items-center gap-1.5 min-w-0 shrink-0">
+              {/* CỘT TRÁI: Tên giai đoạn (Chiếm 48% chiều ngang) */}
+              <div
+                className="w-[48%] flex items-center gap-1.5 min-w-0 shrink-0"
+                title={stage.name}
+              >
                 <span
                   className="w-2 h-2 rounded-full shrink-0 transition-transform group-hover:scale-125"
                   style={{ backgroundColor: style.dotColor }}
                 />
-                <span className="text-[10.5px] font-semibold text-slate-700 truncate group-hover:text-slate-900 leading-tight">
-                  {stage.name === 'Trúng tuyển chính thức' ? 'Đã tuyển' : stage.name}
+                <span className="text-[10.5px] font-semibold text-[#1e3a5f] truncate group-hover:text-[#0b1f3a] leading-tight">
+                  {formatStageShortLabel(stage.name)}
                 </span>
               </div>
 
-              {/* CỘT PHẢI: Khối phễu căn giữa (Chiếm 58% chiều ngang) */}
-              <div className="w-[58%] flex items-center justify-center">
+              {/* CỘT PHẢI: Khối phễu căn giữa (Chiếm 52% chiều ngang) */}
+              <div className="w-[52%] flex items-center justify-center">
                 <div
                   className={`h-5.5 sm:h-6 rounded-lg flex items-center justify-center px-1.5 
                              transition-all duration-300 shadow-xs select-none relative overflow-hidden

@@ -86,7 +86,7 @@ export default function CandidateKanbanCard({
     if (isRejected || isInterviewCancelled) return "#f43f5e";
     if (stageColor) return stageColor;
     const found = stages.find((s) => s._id === application.currentStageId);
-    return found?.color || "#6366f1";
+    return found?.color || "#0052cc";
   }, [isRejected, isInterviewCancelled, stageColor, stages, application.currentStageId]);
 
   // Current, previous, and next stage calculation
@@ -124,12 +124,12 @@ export default function CandidateKanbanCard({
       {...(isRejected || isInterviewCancelled ? {} : attributes)}
       {...(isRejected || isInterviewCancelled ? {} : listeners)}
       onClick={() => onSelect && onSelect(application)}
-      className={`bg-white/75 border rounded-2xl overflow-hidden transition-all flex flex-col justify-between group select-none relative min-h-[152px] ${
+      className={`bg-white/82 border rounded-2xl overflow-hidden transition-all flex flex-col justify-between group select-none relative min-h-[152px] ${
         isRejected || isInterviewCancelled
           ? "opacity-80 bg-slate-100/70 border-rose-200/90 hover:bg-slate-100/90 shadow-2xs cursor-pointer"
           : isOverlay
-          ? "border-indigo-400/80 bg-white/95 backdrop-blur-md shadow-2xl ring-2 ring-indigo-500/30 scale-[1.02] rotate-1 cursor-grabbing"
-          : "hover:bg-white/95 backdrop-blur-sm border-slate-200/60 hover:border-slate-300 shadow-2xs hover:shadow-md cursor-grab active:cursor-grabbing"
+          ? "border-[#0284c7] bg-white/95 backdrop-blur-md shadow-2xl ring-2 ring-[#0284c7]/30 scale-[1.02] rotate-1 cursor-grabbing"
+          : "hover:bg-white/95 backdrop-blur-sm border-[#dce8f5] hover:border-[#93c5fd] shadow-2xs hover:shadow-md cursor-grab active:cursor-grabbing"
       }`}
     >
       {/* Top Accent Strip */}
@@ -152,8 +152,8 @@ export default function CandidateKanbanCard({
             <div className="flex-1 min-w-0 pr-1">
               <div className="flex items-center gap-1.5 flex-wrap">
                 <h4
-                  className={`text-[14px] font-black truncate leading-snug transition-colors ${
-                    isRejected || isInterviewCancelled ? "text-slate-600 line-through decoration-slate-400" : "text-gray-900 group-hover:text-indigo-600"
+                  className={`text-[14px] font-extrabold truncate leading-snug transition-colors ${
+                    isRejected || isInterviewCancelled ? "text-slate-600 line-through decoration-slate-400" : "text-[#0b1f3a] group-hover:text-[#0052cc]"
                   }`}
                   title={name}
                 >
@@ -175,10 +175,10 @@ export default function CandidateKanbanCard({
                   </span>
                 ) : null}
               </div>
-              <div className="flex items-center gap-1.5 text-xs text-gray-500 pt-0.5 min-w-0">
-                <Briefcase size={12} className={isRejected || isInterviewCancelled ? "text-slate-400 shrink-0" : "text-indigo-500 shrink-0"} />
+              <div className="flex items-center gap-1.5 text-xs text-[#5b728a] pt-0.5 min-w-0">
+                <Briefcase size={12} className={isRejected || isInterviewCancelled ? "text-slate-400 shrink-0" : "text-[#0284c7] shrink-0"} />
                 <span
-                  className="truncate font-semibold text-slate-600 text-[11.5px]"
+                  className="truncate font-semibold text-[#3b526b] text-[11.5px]"
                   title={jobTitle}
                 >
                   {jobTitle}
@@ -296,7 +296,7 @@ export default function CandidateKanbanCard({
                     e.stopPropagation();
                     onCreateInterview(application);
                   }}
-                  className="w-6 h-6 rounded-lg bg-indigo-50 hover:bg-indigo-600 text-indigo-600 hover:text-white border border-indigo-200/90 hover:border-indigo-600 flex items-center justify-center transition-all shadow-2xs active:scale-90 cursor-pointer shrink-0"
+                  className="w-6 h-6 rounded-lg bg-[#eff8ff] hover:bg-[#0052cc] text-[#0052cc] hover:text-white border border-[#c3daf2] hover:border-[#0052cc] flex items-center justify-center transition-all shadow-2xs active:scale-90 cursor-pointer shrink-0"
                   title="Tạo Lịch Phỏng Vấn"
                 >
                   <CalendarPlus size={13} />
@@ -363,7 +363,7 @@ export default function CandidateKanbanCard({
             className={`w-8 h-8 rounded-xl border flex items-center justify-center transition-all duration-150 shrink-0 ${
               !prevStage || isRejected || isInterviewCancelled
                 ? "bg-slate-50 text-slate-300 border-slate-200/60 cursor-not-allowed opacity-35 select-none"
-                : "bg-indigo-50/80 hover:bg-indigo-600 text-indigo-600 hover:text-white border-indigo-200/70 hover:border-indigo-600 shadow-2xs hover:shadow-xs active:scale-90 cursor-pointer"
+                : "bg-[#eff8ff] hover:bg-[#0052cc] text-[#0052cc] hover:text-white border-[#c3daf2] hover:border-[#0052cc] shadow-2xs hover:shadow-xs active:scale-90 cursor-pointer"
             }`}
             title={
               isInterviewCancelled
@@ -414,7 +414,7 @@ export default function CandidateKanbanCard({
             className={`w-8 h-8 rounded-xl border flex items-center justify-center transition-all duration-150 shrink-0 ${
               !nextStage || isRejected || isInterviewCancelled
                 ? "bg-slate-50 text-slate-300 border-slate-200/60 cursor-not-allowed opacity-35"
-                : "bg-indigo-50/80 hover:bg-indigo-600 text-indigo-600 hover:text-white border-indigo-200/70 hover:border-indigo-600 shadow-2xs hover:shadow-xs active:scale-90 cursor-pointer"
+                : "bg-[#eff8ff] hover:bg-[#0052cc] text-[#0052cc] hover:text-white border-[#c3daf2] hover:border-[#0052cc] shadow-2xs hover:shadow-xs active:scale-90 cursor-pointer"
             }`}
             title={isInterviewCancelled ? "Không thể chuyển giai đoạn khi lịch phỏng vấn đã bị hủy" : isRejected ? "Không thể chuyển giai đoạn hồ sơ đã từ chối" : nextStage ? `Chuyển tiếp: ${nextStage.name}` : "Đang ở giai đoạn cuối cùng"}
           >

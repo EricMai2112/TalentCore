@@ -101,25 +101,25 @@ export default function InterviewCard({
 
   return (
     <tr
-      className={`transition-colors group hover:bg-white/50 border-b border-slate-200/40 last:border-b-0 ${
-        index % 2 === 0 ? '' : 'bg-white/15'
+      className={`transition-colors group hover:bg-[#eff8ff]/70 border-b border-[#dce8f5]/50 last:border-b-0 ${
+        index % 2 === 0 ? '' : 'bg-white/25'
       } ${item.isEscalated ? 'bg-rose-500/5' : ''}`}
     >
       {/* 1. Candidate Name & Email */}
-      <td className="px-4 py-4 align-middle">
-        <div className="flex items-center gap-3">
+      <td className="px-4 py-3.5 align-middle">
+        <div className="flex items-center gap-2.5">
           <CustomAvatar
             name={candName}
             src={typeof cand === 'object' ? (cand as any)?.avatar || (cand as any)?.userId?.avatar : undefined}
           />
-          <div className="min-w-0 max-w-[180px]">
+          <div className="min-w-0 max-w-[165px]">
             <p
-              className="text-[13px] font-bold text-slate-900 group-hover:text-[#3B82F6] transition-colors truncate"
+              className="text-[13px] font-bold text-[#0b1f3a] group-hover:text-[#0052cc] transition-colors truncate"
               title={candName}
             >
               {candName}
             </p>
-            <p className="text-slate-400 font-medium text-[11px] truncate" title={candEmail}>
+            <p className="text-[#5b728a] font-medium text-[11px] truncate" title={candEmail}>
               {candEmail}
             </p>
           </div>
@@ -127,65 +127,65 @@ export default function InterviewCard({
       </td>
 
       {/* 2. Position Title */}
-      <td className="px-4 py-4 align-middle">
-        <p className="text-[13px] font-bold text-slate-900 truncate max-w-[160px]" title={jobTitle}>
+      <td className="px-3.5 py-3.5 align-middle">
+        <p className="text-[13px] font-bold text-[#0b1f3a] truncate max-w-[155px]" title={jobTitle}>
           {jobTitle}
         </p>
       </td>
 
       {/* 3. Department Name */}
-      <td className="px-4 py-4 align-middle font-medium text-slate-700 text-[13px]">
-        <span className="truncate block max-w-[130px] font-semibold text-slate-800">
+      <td className="px-3.5 py-3.5 align-middle font-medium text-[#1e3a5f] text-[13px]">
+        <span className="truncate block max-w-[125px] font-semibold text-[#1e3a5f]">
           {deptName}
         </span>
       </td>
 
       {/* 4. Date, Time & Location */}
-      <td className="px-4 py-4 align-middle whitespace-nowrap">
+      <td className="px-3.5 py-3.5 align-middle whitespace-nowrap">
         {item.confirmationStatus === 'WAITING_DEPT_SCHEDULE' || !item.date || !item.startTime ? (
           <div className="inline-flex items-center gap-1.5 font-bold text-amber-700 bg-amber-50 px-2.5 py-1 rounded-xl border border-amber-200 text-[11.5px] shadow-2xs whitespace-nowrap">
             <Clock size={13} className="text-amber-500 shrink-0" />
             <span>Chưa xếp lịch</span>
           </div>
         ) : item.confirmationStatus === 'WAITING_HR_APPROVAL' ? (
-          <div className="space-y-1 text-slate-600 text-[11px] font-medium">
-            <div className="flex items-center gap-1.5 font-bold text-sky-800 text-[13px] whitespace-nowrap">
-              <Clock size={12} className="text-sky-500 shrink-0" />
+          <div className="space-y-1 text-[#3b526b] text-[11px] font-medium">
+            <div className="flex items-center gap-1.5 font-bold text-[#0052cc] text-[13px] whitespace-nowrap tabular-nums">
+              <Clock size={12} className="text-[#0284c7] shrink-0" />
               <span>
                 {item.startTime} - {item.endTime}
               </span>
             </div>
-            <div className="flex items-center gap-1.5 text-slate-500 whitespace-nowrap">
-              <CalendarIcon size={12} className="text-slate-400 shrink-0" />
+            <div className="flex items-center gap-1.5 text-[#5b728a] whitespace-nowrap tabular-nums">
+              <CalendarIcon size={12} className="text-[#5b728a] shrink-0" />
               <span>{formatDate(item.date)}</span>
             </div>
-            <span className="inline-block text-[10px] font-extrabold text-sky-700 bg-sky-50 px-2 py-0.5 rounded-full border border-sky-200 whitespace-nowrap">
+            <span className="inline-block text-[10px] font-extrabold text-[#0284c7] bg-[#eff8ff] px-2 py-0.5 rounded-full border border-[#c3daf2] whitespace-nowrap">
               Dự kiến (Chờ HR duyệt)
             </span>
           </div>
         ) : (
-          <div className="space-y-1 text-slate-600 text-[11px] font-medium">
-            <div className="flex items-center gap-1.5 font-bold text-slate-900 text-[13px] whitespace-nowrap">
-              <Clock size={12} className="text-[#3B82F6] shrink-0" />
+          <div className="space-y-1 text-[#3b526b] text-[11px] font-medium">
+            <div className="flex items-center gap-1.5 font-bold text-[#0b1f3a] text-[13px] whitespace-nowrap tabular-nums">
+              <Clock size={12} className="text-[#0052cc] shrink-0" />
               <span>
                 {item.startTime} - {item.endTime}
               </span>
             </div>
-            <div className="flex items-center gap-1.5 text-slate-500 whitespace-nowrap">
-              <CalendarIcon size={12} className="text-slate-400 shrink-0" />
+            <div className="flex items-center gap-1.5 text-[#5b728a] whitespace-nowrap tabular-nums">
+              <CalendarIcon size={12} className="text-[#5b728a] shrink-0" />
               <span>{formatDate(item.date)}</span>
             </div>
-            <div className="flex items-center gap-1.5 text-slate-600 whitespace-nowrap">
+            <div className="flex items-center gap-1.5 text-[#3b526b] whitespace-nowrap">
               {item.locationType === LocationType.OFFSITE ? (
                 <>
                   <Building2 size={12} className="text-amber-500 shrink-0" />
-                  <span className="truncate max-w-[130px]" title={item.offsiteLocation || 'Offsite'}>
+                  <span className="truncate max-w-[125px]" title={item.offsiteLocation || 'Offsite'}>
                     {item.offsiteLocation || 'Offsite'}
                   </span>
                 </>
               ) : (
                 <>
-                  <Video size={12} className="text-indigo-500 shrink-0" />
+                  <Video size={12} className="text-[#0284c7] shrink-0" />
                   <span>Online</span>
                 </>
               )}
@@ -195,12 +195,12 @@ export default function InterviewCard({
       </td>
 
       {/* 5. Interviewer Name */}
-      <td className="px-4 py-4 align-middle font-semibold text-slate-800 text-[13px]">
-        <span className="truncate block max-w-[150px]">{interviewerName}</span>
+      <td className="px-3.5 py-3.5 align-middle font-semibold text-[#0b1f3a] text-[13px]">
+        <span className="truncate block max-w-[140px]">{interviewerName}</span>
       </td>
 
       {/* 6. Status (Clean & Compact) */}
-      <td className="px-4 py-4 text-left align-middle w-[170px] whitespace-nowrap">
+      <td className="px-3.5 py-3.5 text-left align-middle whitespace-nowrap">
         <div className="flex items-center justify-start">
           <InterviewWorkflowStatusBadge
             status={item.status}
@@ -210,7 +210,7 @@ export default function InterviewCard({
       </td>
 
       {/* 7. Actions */}
-      <td className="px-5 py-4 text-center align-middle">
+      <td className="px-4 py-3.5 text-center align-middle">
         <div className="flex items-center justify-center">
           <CustomActionMenu
             menuWidthClass="min-w-[210px]"

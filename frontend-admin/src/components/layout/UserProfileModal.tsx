@@ -55,23 +55,23 @@ export default function UserProfileModal({ isOpen, onClose }: UserProfileModalPr
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs animate-in fade-in duration-150">
-      <div className="bg-white rounded-3xl shadow-2xl border border-slate-200/80 w-full max-w-lg overflow-hidden animate-in zoom-in-95 duration-200">
+    <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-[#0b1f3a]/35 backdrop-blur-sm animate-in fade-in duration-150">
+      <div className="glass-modal rounded-3xl w-full max-w-lg overflow-hidden animate-in zoom-in-95 duration-200">
         {/* Header */}
-        <div className="px-6 py-4.5 border-b border-slate-100 flex items-center justify-between bg-gradient-to-r from-blue-50/50 via-indigo-50/30 to-white">
+        <div className="px-6 py-4.5 border-b border-[#dce8f5]/85 flex items-center justify-between bg-gradient-to-r from-[#eff8ff]/90 via-white/80 to-white/90">
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center shadow-xs">
+            <div className="w-9 h-9 rounded-xl tc-brand-gradient text-white flex items-center justify-center shadow-xs">
               <User size={18} />
             </div>
             <div>
-              <h3 className="text-base font-bold text-slate-900 leading-tight">Hồ sơ cá nhân</h3>
-              <p className="text-xs text-slate-500 font-medium">Xem và chỉnh sửa thông tin tài khoản</p>
+              <h3 className="text-base font-extrabold text-[#0b1f3a] tracking-[-0.015em] leading-tight">Hồ sơ cá nhân</h3>
+              <p className="text-xs text-[#5b728a] font-medium">Xem và chỉnh sửa thông tin tài khoản</p>
             </div>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="text-slate-400 hover:text-slate-600 p-1.5 rounded-full hover:bg-slate-100 transition-colors cursor-pointer"
+            className="text-[#5b728a] hover:text-[#0b1f3a] p-1.5 rounded-xl hover:bg-[#eff8ff] transition-colors cursor-pointer"
           >
             <X size={18} />
           </button>
@@ -80,25 +80,25 @@ export default function UserProfileModal({ isOpen, onClose }: UserProfileModalPr
         {/* Content & Form */}
         <form onSubmit={handleSubmit} className="p-6 space-y-5">
           {/* Top User Overview Card */}
-          <div className="flex items-center gap-4 p-4 rounded-2xl bg-slate-50/80 border border-slate-100">
+          <div className="flex items-center gap-4 p-4 rounded-2xl bg-[#eff8ff]/70 border border-[#dce8f5]">
             <CustomAvatar
               name={user.name}
               src={user.avatar}
               size="xl"
               rounded="rounded-2xl"
-              className="ring-2 ring-blue-500/20"
+              className="ring-2 ring-[#0284c7]/25"
             />
             <div className="min-w-0 flex-1">
-              <h4 className="text-base font-extrabold text-slate-900 truncate leading-tight">
+              <h4 className="text-base font-extrabold text-[#0b1f3a] truncate leading-tight">
                 {user.name}
               </h4>
-              <p className="text-xs text-slate-500 truncate mt-0.5">{user.email}</p>
+              <p className="text-xs text-[#5b728a] truncate mt-0.5">{user.email}</p>
               <div className="flex items-center gap-2 mt-2 flex-wrap">
-                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-blue-50 text-blue-700 border border-blue-200/60">
+                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#eff8ff] text-[#0052cc] border border-[#c3daf2]">
                   <ShieldCheck size={12} />
                   <span>{roleName}</span>
                 </span>
-                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600">
+                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white/80 text-[#3b526b] border border-[#dce8f5]">
                   <Building2 size={12} />
                   <span>{deptName}</span>
                 </span>
@@ -109,71 +109,68 @@ export default function UserProfileModal({ isOpen, onClose }: UserProfileModalPr
           {/* Form Fields */}
           <div className="space-y-4">
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">
+              <label className="block text-xs font-bold text-[#1e3a5f] mb-1.5">
                 Họ và tên <span className="text-rose-500">*</span>
               </label>
               <div className="relative flex items-center">
-                <User size={16} className="absolute left-3.5 z-10 text-slate-400 pointer-events-none" />
+                <User size={16} className="absolute left-3.5 z-10 text-[#0284c7] pointer-events-none" />
                 <input
                   type="text"
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Nhập họ và tên..."
-                  style={{ paddingLeft: '2.75rem' }}
-                  className="w-full pl-11 pr-4 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-800 placeholder-slate-400 focus:outline-hidden focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all font-medium"
+                  className="w-full pl-11 pr-4 py-2.5 rounded-xl bg-white/80 border border-[#dce8f5] text-sm text-[#0b1f3a] placeholder-[#5b728a]/65 focus:outline-hidden focus:bg-white focus:border-[#0284c7] focus:ring-3 focus:ring-[#0284c7]/15 transition-all font-medium"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">
-                Email đăng nhập <span className="text-slate-400 font-normal">(Cố định)</span>
+              <label className="block text-xs font-bold text-[#1e3a5f] mb-1.5">
+                Email đăng nhập <span className="text-[#5b728a] font-normal">(Cố định)</span>
               </label>
               <div className="relative flex items-center">
-                <Mail size={16} className="absolute left-3.5 z-10 text-slate-400 pointer-events-none" />
+                <Mail size={16} className="absolute left-3.5 z-10 text-[#5b728a] pointer-events-none" />
                 <input
                   type="email"
                   disabled
                   value={user.email}
-                  style={{ paddingLeft: '2.75rem' }}
-                  className="w-full pl-11 pr-4 py-2.5 rounded-xl border border-slate-200 bg-slate-100/70 text-sm text-slate-500 font-medium cursor-not-allowed select-none"
+                  className="w-full pl-11 pr-4 py-2.5 rounded-xl border border-[#dce8f5] bg-[#f2f7fc] text-sm text-[#5b728a] font-medium cursor-not-allowed select-none"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">
+              <label className="block text-xs font-bold text-[#1e3a5f] mb-1.5">
                 Số điện thoại liên hệ
               </label>
               <div className="relative flex items-center">
-                <Phone size={16} className="absolute left-3.5 z-10 text-slate-400 pointer-events-none" />
+                <Phone size={16} className="absolute left-3.5 z-10 text-[#0284c7] pointer-events-none" />
                 <input
                   type="tel"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="Ví dụ: 0912345678"
-                  style={{ paddingLeft: '2.75rem' }}
-                  className="w-full pl-11 pr-4 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-800 placeholder-slate-400 focus:outline-hidden focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all font-medium"
+                  className="w-full pl-11 pr-4 py-2.5 rounded-xl bg-white/80 border border-[#dce8f5] text-sm text-[#0b1f3a] placeholder-[#5b728a]/65 focus:outline-hidden focus:bg-white focus:border-[#0284c7] focus:ring-3 focus:ring-[#0284c7]/15 transition-all font-medium"
                 />
               </div>
             </div>
           </div>
 
           {/* Action Buttons */}
-          <div className="pt-3 border-t border-slate-100 flex items-center justify-end gap-2.5">
+          <div className="pt-3 border-t border-[#dce8f5]/80 flex items-center justify-end gap-2.5">
             <button
               type="button"
               onClick={onClose}
               disabled={isSubmitting}
-              className="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl transition-colors cursor-pointer"
+              className="px-4 py-2.5 text-xs font-bold text-[#3b526b] hover:text-[#0b1f3a] bg-white/75 hover:bg-white border border-[#dce8f5] rounded-xl transition-colors cursor-pointer"
             >
               Hủy
             </button>
             <button
               type="submit"
               disabled={isSubmitting}
-              className="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-md shadow-blue-500/20 transition-all flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+              className="tc-btn-primary px-5 py-2.5 rounded-xl font-bold text-xs flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
             >
               {isSubmitting ? (
                 <>

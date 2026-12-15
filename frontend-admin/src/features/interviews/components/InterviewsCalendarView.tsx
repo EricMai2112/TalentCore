@@ -200,7 +200,7 @@ export default function InterviewsCalendarView({
       case InterviewStatus.UPCOMING:
         return 'bg-[#0284c7] hover:bg-[#0369a1] text-white border-2 border-white'
       case InterviewStatus.IN_PROGRESS:
-        return 'bg-[#2563eb] hover:bg-[#1d4ed8] text-white border-2 border-white'
+        return 'bg-[#0052cc] hover:bg-[#003d99] text-white border-2 border-white'
       case InterviewStatus.COMPLETED:
         return 'bg-[#059669] hover:bg-[#047857] text-white border-2 border-white'
       case InterviewStatus.CANCELLED:
@@ -490,7 +490,7 @@ export default function InterviewsCalendarView({
   return (
     <div className="relative flex flex-col gap-3 lg:flex-row">
       {/* LEFT COLUMN: Mini Month Calendar Sidebar & Vertical Timeline Today Schedule */}
-      <div className="w-full p-3 space-y-3 border shadow-xl lg:w-56 shrink-0 bg-white/20 border-white/70 shadow-blue-500/5 rounded-3xl">
+      <div className="w-full p-3 space-y-3 border shadow-lg lg:w-56 shrink-0 bg-white/60 backdrop-blur-md border-white/85 rounded-3xl">
         {/* Mini Calendar Header */}
         <div className="flex items-center justify-between">
           <h3 className="text-xs font-extrabold tracking-tight text-slate-800">
@@ -549,13 +549,13 @@ export default function InterviewsCalendarView({
                   }}
                   className={`w-6 h-6 flex items-center justify-center rounded-full text-[10.5px] font-bold transition-all cursor-pointer ${
                     isToday
-                      ? 'bg-[#3B82F6] text-white shadow-sm shadow-blue-500/30'
+                      ? 'tc-brand-gradient text-white shadow-sm shadow-[#0284c7]/30'
                       : isSelected
-                        ? 'bg-blue-100 text-blue-900 ring-2 ring-[#3B82F6]'
+                        ? 'bg-[#e0f2fe] text-[#0052cc] ring-2 ring-[#0052cc]'
                         : isInActiveWeek
-                          ? 'bg-blue-50/80 text-blue-900 font-extrabold'
+                          ? 'bg-[#eff8ff] text-[#0052cc] font-extrabold'
                           : dayObj.isCurrentMonth
-                            ? 'text-slate-700 hover:bg-white/60'
+                            ? 'text-[#1e3a5f] hover:bg-white/80'
                             : 'text-slate-400/60'
                   }`}
                   title={hasInterview ? `${dayObj.date.getDate()}: Có lịch phỏng vấn` : undefined}
@@ -566,7 +566,7 @@ export default function InterviewsCalendarView({
                   {hasInterview && (
                     <span
                       className={`w-1 h-1 rounded-full ${
-                        dayObj.isCurrentMonth ? 'bg-[#3B82F6]' : 'bg-blue-300/80'
+                        dayObj.isCurrentMonth ? 'bg-[#0052cc]' : 'bg-sky-300/80'
                       }`}
                     />
                   )}
@@ -580,7 +580,7 @@ export default function InterviewsCalendarView({
         <div className="pt-2.5 border-t border-white/60 space-y-2">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-1.5">
-              <div className="p-1 bg-[#3B82F6]/15 text-[#3B82F6] rounded-lg border border-blue-400/30">
+              <div className="p-1 bg-[#eff8ff] text-[#0052cc] rounded-lg border border-[#c3daf2]">
                 <CalendarIcon size={13} />
               </div>
               <div>
@@ -654,13 +654,13 @@ export default function InterviewsCalendarView({
 
                     {/* Content Column */}
                     <div className="flex-1 min-w-0 transition-all group-hover:translate-x-0.5">
-                      <div className="text-[10px] font-extrabold text-[#3B82F6] flex items-center justify-between leading-none">
+                      <div className="text-[10px] font-extrabold text-[#0052cc] flex items-center justify-between leading-none">
                         <span>
                           {item.startTime} - {item.endTime}
                         </span>
                         {statusBadge}
                       </div>
-                      <div className="text-[11px] font-extrabold text-slate-900 truncate leading-tight mt-0.5 group-hover:text-[#3B82F6] transition-colors">
+                      <div className="text-[11px] font-extrabold text-[#0b1f3a] truncate leading-tight mt-0.5 group-hover:text-[#0052cc] transition-colors">
                         {candName}
                       </div>
                       {jobTitle && (
@@ -682,7 +682,7 @@ export default function InterviewsCalendarView({
       </div>
 
       {/* RIGHT COLUMN: Google Calendar 8 AM - 5 PM Weekly Time-Grid */}
-      <div className="flex flex-col flex-1 p-3 space-y-2 overflow-hidden border shadow-xl bg-white/20 border-white/70 shadow-blue-500/5 rounded-3xl">
+      <div className="flex flex-col flex-1 p-3 space-y-2 overflow-hidden border shadow-lg bg-white/60 backdrop-blur-md border-white/85 rounded-3xl">
         {/* Top Header Controls + Horizontal Legend Indicators */}
         <div className="flex items-center justify-between gap-2 pb-0.5">
           <div className="flex items-center gap-2.5">
@@ -761,8 +761,8 @@ export default function InterviewsCalendarView({
                     <span
                       className={`text-xs font-extrabold w-5 h-5 flex items-center justify-center rounded-full mt-0.5 ${
                         isToday
-                          ? 'bg-[#3B82F6] text-white shadow-md shadow-blue-500/30'
-                          : 'text-slate-800'
+                          ? 'tc-brand-gradient text-white shadow-md shadow-[#0284c7]/30'
+                          : 'text-[#0b1f3a]'
                       }`}
                     >
                       {day.getDate()}

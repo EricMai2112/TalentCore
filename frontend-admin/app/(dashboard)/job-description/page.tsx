@@ -1,4 +1,10 @@
+import type { Metadata } from "next";
 import JobRequestManager from "@/src/features/job-description/components/JobRequestManager";
+
+export const metadata: Metadata = {
+  title: "Tin tuyển dụng",
+  description: "Quản lý yêu cầu tuyển dụng và mô tả công việc",
+};
 import { jobDescriptionApi } from "@/src/features/job-description/services/job-description.api";
 import {
   JobDescription,

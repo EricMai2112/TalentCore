@@ -16,15 +16,15 @@ export default function PipelineCard({
   isDefault,
 }: PipelineCardProps) {
   return (
-    <div className="bg-white/70 backdrop-blur-md border border-white/80 rounded-3xl p-5 sm:p-6 shadow-xs hover:shadow-md hover:bg-white/85 transition-all flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <div className="glass-card glass-card-hover rounded-3xl p-5 sm:p-6 transition-all flex flex-col md:flex-row md:items-center justify-between gap-4">
       <div className="space-y-3 flex-grow min-w-0">
         {/* Title & Badge */}
         <div className="flex items-center gap-2.5">
-          <h3 className="font-bold text-slate-900 text-base truncate">
+          <h3 className="font-bold text-[#0b1f3a] text-base truncate">
             {template.name}
           </h3>
           {isDefault && (
-            <span className="text-[10px] font-extrabold bg-blue-50 text-blue-600 border border-blue-100 px-2.5 py-0.5 rounded-full uppercase tracking-wider">
+            <span className="text-[10px] font-extrabold bg-[#eff8ff] text-[#0052cc] border border-[#c3daf2] px-2.5 py-0.5 rounded-full uppercase tracking-wider whitespace-nowrap">
               Mặc định
             </span>
           )}
@@ -36,10 +36,10 @@ export default function PipelineCard({
             .sort((a, b) => a.order - b.order)
             .map((stage, idx) => (
               <div key={stage._id || idx} className="flex items-center gap-1.5 shrink-0">
-                {idx > 0 && <ChevronRight size={14} className="text-slate-300" />}
+                {idx > 0 && <ChevronRight size={14} className="text-[#c3daf2]" />}
                 <span
                   style={getStageColorStyle(stage.color)}
-                  className="px-3 py-1 text-xs font-semibold rounded-xl border shadow-3xs"
+                  className="px-3 py-1 text-xs font-bold rounded-xl border shadow-3xs whitespace-nowrap"
                 >
                   {stage.name}
                 </span>
@@ -49,11 +49,11 @@ export default function PipelineCard({
       </div>
 
       {/* Actions */}
-      <div className="flex items-center gap-1 border-t border-slate-100 pt-3 md:border-t-0 md:pt-0 shrink-0 self-end md:self-center">
+      <div className="flex items-center gap-1 border-t border-[#dce8f5]/80 pt-3 md:border-t-0 md:pt-0 shrink-0 self-end md:self-center">
         <button
           type="button"
           onClick={onEdit}
-          className="p-2 text-slate-500 hover:text-blue-600 hover:bg-blue-50 rounded-xl transition-all cursor-pointer shadow-2xs"
+          className="p-2 text-[#5b728a] hover:text-[#0052cc] hover:bg-[#eff8ff] rounded-xl transition-all cursor-pointer shadow-2xs"
           title="Chỉnh sửa template"
         >
           <Pencil size={16} />
@@ -62,7 +62,7 @@ export default function PipelineCard({
           <button
             type="button"
             onClick={onDelete}
-            className="p-2 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-xl transition-all cursor-pointer shadow-2xs"
+            className="p-2 text-[#5b728a] hover:text-rose-600 hover:bg-rose-50 rounded-xl transition-all cursor-pointer shadow-2xs"
             title="Xóa template"
           >
             <Trash2 size={16} />

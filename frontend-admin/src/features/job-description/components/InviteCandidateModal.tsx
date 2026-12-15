@@ -113,22 +113,22 @@ export default function InviteCandidateModal({
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[9999] flex items-center justify-center p-4 overflow-y-auto bg-slate-950/45 backdrop-blur-xs transition-opacity animate-in fade-in duration-200"
+      className="fixed inset-0 z-[9999] flex items-center justify-center p-4 overflow-y-auto bg-[#0b1f3a]/35 backdrop-blur-sm transition-opacity animate-in fade-in duration-200"
       onClick={isSubmitting ? undefined : onClose}
     >
       <div
-        className="relative bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-100 flex flex-col z-10 animate-in zoom-in-95 duration-200 my-auto"
+        className="relative glass-modal rounded-3xl max-w-lg w-full overflow-hidden flex flex-col z-10 animate-in zoom-in-95 duration-200 my-auto"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Header */}
-        <div className="px-6 py-5 border-b border-slate-100 flex items-center justify-between bg-gradient-to-r from-blue-50/70 via-indigo-50/50 to-white">
+        <div className="px-6 py-5 border-b border-[#dce8f5]/85 flex items-center justify-between bg-gradient-to-r from-[#eff8ff]/90 via-white/80 to-white/90">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-blue-600 text-white flex items-center justify-center shadow-md shadow-blue-500/20">
+            <div className="w-10 h-10 rounded-2xl tc-brand-gradient text-white flex items-center justify-center shadow-md shadow-[#0284c7]/25">
               <Sparkles size={20} />
             </div>
             <div>
-              <h3 className="text-base font-bold text-slate-900">Mời tái ứng tuyển cơ hội mới</h3>
-              <p className="text-xs text-slate-500 mt-0.5">
+              <h3 className="text-base font-extrabold text-[#0b1f3a]">Mời tái ứng tuyển cơ hội mới</h3>
+              <p className="text-xs text-[#5b728a] mt-0.5">
                 Gợi ý dựa trên điểm đánh giá xuất sắc ở đợt tuyển trước
               </p>
             </div>
@@ -137,7 +137,7 @@ export default function InviteCandidateModal({
             type="button"
             onClick={onClose}
             disabled={isSubmitting}
-            className="w-8 h-8 rounded-full flex items-center justify-center text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-all cursor-pointer disabled:opacity-50"
+            className="w-8 h-8 rounded-xl flex items-center justify-center text-[#5b728a] hover:text-[#0b1f3a] hover:bg-[#eff8ff] transition-all cursor-pointer disabled:opacity-50"
             title="Đóng modal"
           >
             <X size={18} />
@@ -154,20 +154,20 @@ export default function InviteCandidateModal({
           )}
 
           {/* Candidate Card Summary */}
-          <div className="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 flex items-center justify-between">
+          <div className="bg-[#eff8ff]/65 border border-[#dce8f5] rounded-2xl p-4 flex items-center justify-between">
             <div>
-              <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
+              <span className="text-[11px] font-bold text-[#5b728a] uppercase tracking-wider block">
                 Ứng viên Á quân được chọn
               </span>
-              <p className="text-sm font-bold text-slate-900 mt-0.5">{candidate.name}</p>
-              <p className="text-xs text-slate-500">{candidate.email}</p>
+              <p className="text-sm font-extrabold text-[#0b1f3a] mt-0.5">{candidate.name}</p>
+              <p className="text-xs text-[#5b728a]">{candidate.email}</p>
             </div>
             <div className="text-right">
               <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/80 shadow-2xs">
                 <Sparkles size={12} className="text-emerald-600" />
                 {candidate.previousAiFitScore}% Fit Score
               </span>
-              <span className="text-[11px] text-slate-400 block mt-1">
+              <span className="text-[11px] text-[#5b728a] block mt-1">
                 Từ: {candidate.previousJobTitle}
               </span>
             </div>
@@ -175,18 +175,18 @@ export default function InviteCandidateModal({
 
           {/* Target Job Title */}
           <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1.5">
+            <label className="block text-xs font-bold text-[#1e3a5f] mb-1.5">
               Vị trí tuyển dụng áp dụng
             </label>
-            <div className="px-3.5 py-2.5 bg-slate-100/80 rounded-xl text-xs font-bold text-slate-800 border border-slate-200/60">
+            <div className="px-3.5 py-2.5 bg-[#f2f7fc] rounded-xl text-xs font-bold text-[#0b1f3a] border border-[#dce8f5]">
               {jobTitle}
             </div>
           </div>
 
           {/* Expiration Days */}
           <div>
-            <label className="block text-xs font-bold text-slate-700 mb-1.5 flex items-center gap-1.5">
-              <Clock size={13} className="text-blue-600" />
+            <label className="block text-xs font-bold text-[#1e3a5f] mb-1.5 flex items-center gap-1.5">
+              <Clock size={13} className="text-[#0052cc]" />
               Thời hạn phản hồi của lời mời
             </label>
             <div className="grid grid-cols-3 gap-2">
@@ -197,15 +197,15 @@ export default function InviteCandidateModal({
                   onClick={() => setExpireDays(days)}
                   className={`py-2 px-3 text-xs font-bold rounded-xl border transition-all cursor-pointer text-center ${
                     expireDays === days
-                      ? "bg-blue-600 text-white border-blue-600 shadow-sm shadow-blue-500/20"
-                      : "bg-white text-slate-700 border-slate-200 hover:border-slate-300 hover:bg-slate-50"
+                      ? "tc-brand-gradient text-white border-transparent shadow-sm shadow-[#0284c7]/25"
+                      : "bg-white/85 text-[#1e3a5f] border-[#dce8f5] hover:border-[#93c5fd] hover:bg-[#eff8ff]"
                   }`}
                 >
                   {days} ngày
                 </button>
               ))}
             </div>
-            <p className="text-[11px] text-slate-400 mt-1">
+            <p className="text-[11px] text-[#5b728a] mt-1">
               Sau thời gian này, lời mời sẽ tự động hết hạn nếu ứng viên không phản hồi.
             </p>
           </div>
@@ -213,15 +213,15 @@ export default function InviteCandidateModal({
           {/* Custom Note with Quick Templates */}
           <div>
             <div className="flex items-center justify-between mb-1.5">
-              <label className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
-                <FileText size={13} className="text-blue-600" />
+              <label className="text-xs font-bold text-[#1e3a5f] flex items-center gap-1.5">
+                <FileText size={13} className="text-[#0052cc]" />
                 Lời nhắn riêng của HR (Đã điền sẵn mẫu)
               </label>
               {note && (
                 <button
                   type="button"
                   onClick={() => setNote("")}
-                  className="text-[11px] text-slate-400 hover:text-slate-600 transition-colors cursor-pointer"
+                  className="text-[11px] text-[#5b728a] hover:text-[#0b1f3a] transition-colors cursor-pointer"
                 >
                   Xóa lời nhắn
                 </button>
@@ -230,7 +230,7 @@ export default function InviteCandidateModal({
 
             {/* Quick Template Chips */}
             <div className="flex flex-wrap items-center gap-1.5 mb-2">
-              <span className="text-[10px] font-semibold text-slate-400">Chọn mẫu nhanh:</span>
+              <span className="text-[10px] font-semibold text-[#5b728a]">Chọn mẫu nhanh:</span>
               {sampleTemplates.map((tpl) => {
                 const isSelected = note === tpl.text;
                 return (
@@ -240,8 +240,8 @@ export default function InviteCandidateModal({
                     onClick={() => setNote(tpl.text)}
                     className={`px-2.5 py-1 rounded-xl text-[11px] transition-all cursor-pointer border ${
                       isSelected
-                        ? "bg-blue-50 text-blue-700 border-blue-300 font-bold shadow-2xs"
-                        : "bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100 hover:text-slate-800 font-medium"
+                        ? "bg-[#eff8ff] text-[#0052cc] border-[#93c5fd] font-bold shadow-2xs"
+                        : "bg-white/80 text-[#3b526b] border-[#dce8f5] hover:bg-[#eff8ff] hover:text-[#0052cc] font-medium"
                     }`}
                   >
                     {tpl.label}
@@ -255,15 +255,15 @@ export default function InviteCandidateModal({
               value={note}
               onChange={(e) => setNote(e.target.value)}
               placeholder="Nhập lời nhắn riêng gửi đến ứng viên..."
-              className="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-xs text-slate-800 placeholder:text-slate-400 focus:outline-hidden focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 transition-all resize-none leading-relaxed"
+              className="w-full px-3.5 py-2.5 bg-white/85 border border-[#dce8f5] rounded-xl text-xs text-[#0b1f3a] placeholder:text-[#5b728a]/70 focus:outline-hidden focus:border-[#0284c7] focus:ring-3 focus:ring-[#0284c7]/15 transition-all resize-none leading-relaxed"
             />
           </div>
 
           {/* Delivery Note */}
-          <div className="bg-blue-50/60 border border-blue-100 rounded-2xl p-3 flex items-start gap-2.5">
-            <Mail size={16} className="text-blue-600 shrink-0 mt-0.5" />
-            <div className="text-xs text-blue-900 leading-relaxed">
-              Hệ thống sẽ đồng thời gửi <strong className="font-bold">Email thông báo</strong> và hiển thị <strong className="font-bold">Hero Card lời mời</strong> trên trang Đơn ứng tuyển của ứng viên.
+          <div className="bg-[#eff8ff] border border-[#dce8f5] rounded-2xl p-3 flex items-start gap-2.5">
+            <Mail size={16} className="text-[#0052cc] shrink-0 mt-0.5" />
+            <div className="text-xs text-[#1e3a5f] leading-relaxed">
+              Hệ thống sẽ đồng thời gửi <strong className="font-bold text-[#0b1f3a]">Email thông báo</strong> và hiển thị <strong className="font-bold text-[#0b1f3a]">Hero Card lời mời</strong> trên trang Đơn ứng tuyển của ứng viên.
             </div>
           </div>
 
@@ -273,14 +273,14 @@ export default function InviteCandidateModal({
               type="button"
               onClick={onClose}
               disabled={isSubmitting}
-              className="px-4 py-2.5 text-xs font-bold text-slate-600 hover:bg-slate-100 rounded-xl transition-all cursor-pointer"
+              className="px-4 py-2.5 text-xs font-bold text-[#3b526b] bg-white/80 hover:bg-white border border-[#dce8f5] rounded-xl transition-all cursor-pointer"
             >
               Hủy bỏ
             </button>
             <button
               type="submit"
               disabled={isSubmitting}
-              className="px-5 py-2.5 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white text-xs font-bold rounded-xl shadow-md shadow-blue-500/20 flex items-center gap-2 transition-all cursor-pointer disabled:opacity-50"
+              className="tc-btn-primary px-5 py-2.5 text-xs font-bold rounded-xl flex items-center gap-2 cursor-pointer disabled:opacity-50"
             >
               {isSubmitting ? (
                 <>

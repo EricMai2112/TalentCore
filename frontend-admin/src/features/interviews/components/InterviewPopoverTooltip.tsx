@@ -99,7 +99,7 @@ export default function InterviewPopoverTooltip({
             ? 'bg-emerald-500'
             : item.status === InterviewStatus.CANCELLED
               ? 'bg-rose-500'
-              : 'bg-indigo-600'
+              : 'tc-brand-gradient'
         }`}
       />
 
@@ -119,7 +119,7 @@ export default function InterviewPopoverTooltip({
         {/* Details List */}
         <div className="pt-2 space-y-2 text-xs font-medium border-t text-slate-600 border-slate-100">
           <div className="flex items-center gap-2">
-            <Clock size={13} className="text-indigo-600 shrink-0" />
+            <Clock size={13} className="text-[#0052cc] shrink-0" />
             <span>
               {formatDate(item.date)} ({item.startTime} - {item.endTime})
             </span>
@@ -149,7 +149,7 @@ export default function InterviewPopoverTooltip({
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={(e) => e.stopPropagation()}
-                      className="ml-2 py-0.5 px-3 bg-[#3B82F6] hover:bg-blue-600 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 shadow-xs hover:shadow transition-all pointer-events-auto cursor-pointer"
+                      className="tc-btn-primary ml-2 py-0.5 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 pointer-events-auto cursor-pointer"
                       title="Mở đường link phỏng vấn trực tuyến"
                     >
                       <Video size={13} />

@@ -50,7 +50,7 @@ export const USER_ROLE_LABEL: Record<UserRole, string> = {
 };
 
 export const USER_ROLE_COLOR: Record<UserRole, string> = {
-  [UserRole.HR_ADMIN]: "text-violet-600",
-  [UserRole.DEPARTMENT_MANAGER]: "text-orange-500",
-  [UserRole.EMPLOYEE]: "text-indigo-500",
+  [UserRole.HR_ADMIN]: "text-[#7c3aed]",
+  [UserRole.DEPARTMENT_MANAGER]: "text-[#0052cc]",
+  [UserRole.EMPLOYEE]: "text-[#0284c7]",
 };

@@ -78,22 +78,22 @@ export default function JobRequestDetailsView({ job }: JobRequestDetailsViewProp
       case JobStatus.REJECTED:
         return { label: "Từ chối", style: "bg-rose-50 text-rose-700 border-rose-200" };
       case JobStatus.COMPLETED:
-        return { label: "Hoàn thành", style: "bg-blue-50 text-blue-700 border-blue-200" };
+        return { label: "Hoàn thành", style: "bg-cyan-50 text-cyan-700 border-cyan-200" };
       case JobStatus.JD_CREATED:
       default:
-        return { label: "Đã tạo JD", style: "bg-indigo-50 text-indigo-700 border-indigo-200" };
+        return { label: "Đã tạo JD", style: "bg-[#eff8ff] text-[#0052cc] border-[#c3daf2]" };
     }
   };
 
   const getPriorityConfig = (priority: JobPriority) => {
     switch (priority) {
       case JobPriority.HIGH:
-        return { label: "▲ Gấp", style: "bg-red-50 text-red-700 border-red-100" };
+        return { label: "▲ Gấp", style: "bg-rose-50 text-rose-700 border-rose-200" };
       case JobPriority.LOW:
-        return { label: "Thấp", style: "bg-gray-50 text-gray-500 border-gray-200" };
+        return { label: "Thấp", style: "bg-[#f2f7fc] text-[#5b728a] border-[#dce8f5]" };
       case JobPriority.MEDIUM:
       default:
-        return { label: "Bình thường", style: "bg-blue-50 text-blue-700 border-blue-100" };
+        return { label: "Bình thường", style: "bg-[#eff8ff] text-[#0284c7] border-[#c3daf2]" };
     }
   };
 
@@ -209,7 +209,7 @@ export default function JobRequestDetailsView({ job }: JobRequestDetailsViewProp
           {isHrAdmin && currentJob.status === JobStatus.APPROVED && (
             <button
               onClick={handlePromote}
-              className="flex items-center gap-1.5 px-3.5 py-2 bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs sm:text-sm rounded-xl transition-all shadow-xs cursor-pointer"
+              className="tc-btn-primary flex items-center gap-1.5 px-3.5 py-2 font-bold text-xs sm:text-sm rounded-xl cursor-pointer"
             >
               <Briefcase size={15} />
               Chuyển thành Job
@@ -220,7 +220,7 @@ export default function JobRequestDetailsView({ job }: JobRequestDetailsViewProp
           {isHrAdmin && (currentJob.status === JobStatus.APPROVED || currentJob.status === JobStatus.JD_CREATED) && (
             <button
               onClick={handleComplete}
-              className="flex items-center gap-1.5 px-3.5 py-2 bg-[#3B82F6] hover:bg-blue-600 text-white font-bold text-xs sm:text-sm rounded-xl transition-all shadow-xs cursor-pointer"
+              className="flex items-center gap-1.5 px-3.5 py-2 bg-[#0284c7] hover:bg-[#0052cc] text-white font-bold text-xs sm:text-sm rounded-xl transition-all shadow-xs cursor-pointer"
             >
               <CheckCircle2 size={15} />
               Đánh dấu Hoàn thành
@@ -259,10 +259,10 @@ export default function JobRequestDetailsView({ job }: JobRequestDetailsViewProp
             {/* Header & Badges */}
             <div className="flex flex-wrap items-center justify-between gap-2.5 pb-3 border-b border-slate-200/60">
               <div className="flex items-center gap-2.5">
-                <div className="p-2 bg-blue-50 text-[#3B82F6] border border-blue-100 rounded-xl">
+                <div className="p-2 bg-[#eff8ff] text-[#0052cc] border border-[#c3daf2] rounded-xl">
                   <Briefcase size={18} />
                 </div>
-                <h2 className="text-base font-bold text-slate-900">Thông tin chung</h2>
+                <h2 className="text-base font-extrabold text-[#0b1f3a]">Thông tin chung</h2>
               </div>
               <div className="flex items-center gap-2">
                 <span className={`px-2.5 py-1 rounded-xl border text-xs font-bold shadow-2xs ${statusConf.style}`}>

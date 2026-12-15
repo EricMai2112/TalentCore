@@ -125,7 +125,7 @@ export default function EmailManager({ initialTemplates }: EmailManagerProps) {
             }}
             placeholder="Tìm theo tên mẫu, loại hoặc tiêu đề email..."
             icon={<Search size={15} />}
-            className="!py-1.5 !rounded-xl text-xs"
+            size="sm"
           />
         </div>
         <div className="text-xs font-semibold text-slate-500">
@@ -136,7 +136,7 @@ export default function EmailManager({ initialTemplates }: EmailManagerProps) {
       {/* Templates List */}
       <div className="space-y-3">
         {filteredTemplates.length === 0 ? (
-          <div className="flex flex-col items-center justify-center px-6 py-16 text-center border shadow-xl bg-white/50 border-white/70 rounded-3xl backdrop-blur-md shadow-blue-500/5">
+          <div className="flex flex-col items-center justify-center px-6 py-16 text-center border shadow-xl bg-white/50 border-[#dce8f5] rounded-3xl shadow-blue-500/5">
             <div className="p-4 mb-4 rounded-2xl bg-slate-100/80 text-slate-400 shadow-2xs">
               {searchQuery ? <Search size={36} /> : <Mail size={36} />}
             </div>
@@ -163,7 +163,7 @@ export default function EmailManager({ initialTemplates }: EmailManagerProps) {
             </div>
 
             {filteredTemplates.length > pageSize && (
-              <div className="overflow-hidden border shadow-xs rounded-2xl border-white/70">
+              <div className="overflow-hidden border shadow-xs rounded-2xl border-[#dce8f5]">
                 <CustomPagination
                   currentPage={safeCurrentPage}
                   totalPages={totalPages}

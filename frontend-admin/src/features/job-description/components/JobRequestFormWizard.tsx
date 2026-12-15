@@ -1142,7 +1142,7 @@ export default function JobRequestFormWizard({
           </div>
 
           {/* Right Action Area: Step Navigation Pills */}
-          <div className="flex items-center gap-1.5 bg-slate-100/80 p-1.5 rounded-2xl border border-slate-200/60 shadow-2xs">
+          <div className="flex items-center gap-1.5 bg-[#f2f7fc] p-1.5 rounded-2xl border border-[#dce8f5] shadow-2xs">
             {[
               { stepNum: 1, label: 'Thông tin & Tiêu chí AI' },
               { stepNum: 2, label: 'Nội dung công việc' },
@@ -1157,20 +1157,20 @@ export default function JobRequestFormWizard({
                 }}
                 className={`px-3.5 py-2 rounded-xl text-xs transition-all flex items-center gap-2 cursor-pointer whitespace-nowrap ${
                   step === sItem.stepNum
-                    ? 'bg-[#3B82F6] text-white shadow-sm font-bold'
+                    ? 'tc-brand-gradient text-white shadow-sm font-bold'
                     : step > sItem.stepNum
-                      ? 'bg-blue-500/10 text-[#3B82F6] hover:bg-blue-500/20 font-bold border border-blue-500/20'
-                      : 'text-slate-600 hover:bg-white/80 font-medium'
+                      ? 'bg-[#eff8ff] text-[#0052cc] hover:bg-[#e0f2fe] font-bold border border-[#c3daf2]'
+                      : 'text-[#5b728a] hover:bg-white/80 font-medium'
                 }`}
               >
                 {step > sItem.stepNum ? (
-                  <Check size={14} className="text-[#3B82F6]" />
+                  <Check size={14} className="text-[#0052cc]" />
                 ) : (
                   <span
                     className={`w-4 h-4 rounded-full text-center leading-4 text-[11px] font-bold ${
                       step === sItem.stepNum
-                        ? 'bg-white/20 text-white'
-                        : 'bg-slate-200 text-slate-600'
+                        ? 'bg-white/25 text-white'
+                        : 'bg-[#dce8f5] text-[#1e3a5f]'
                     }`}
                   >
                     {sItem.stepNum}
@@ -1408,8 +1408,8 @@ export default function JobRequestFormWizard({
                             onClick={() => handleToggleSkill(sk._id)}
                             className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer flex items-center gap-1.5 ${
                               isSelected
-                                ? 'bg-[#3B82F6] text-white shadow-xs font-bold'
-                                : 'bg-white border border-slate-200/80 text-slate-700 hover:bg-blue-50 hover:border-blue-300 hover:text-blue-700 shadow-2xs'
+                                ? 'tc-brand-gradient text-white shadow-xs font-bold'
+                                : 'bg-white border border-[#dce8f5] text-[#1e3a5f] hover:bg-[#eff8ff] hover:border-[#93c5fd] hover:text-[#0052cc] shadow-2xs'
                             }`}
                           >
                             {sk.name}
@@ -1447,7 +1447,7 @@ export default function JobRequestFormWizard({
                       type="button"
                       onClick={handleAiSuggestWeights}
                       disabled={criteria.length === 0 || isAiSuggesting}
-                      className="px-4 py-2 bg-gradient-to-r from-[#8B5CF6] via-[#3B82F6] to-[#06B6D4] hover:opacity-90 text-white font-bold text-xs rounded-xl transition-all cursor-pointer flex items-center gap-2 shadow-xs border border-white/30 disabled:opacity-40"
+                      className="px-4 py-2 bg-gradient-to-r from-[#7c3aed] via-[#0052cc] to-[#06b6d4] hover:opacity-95 text-white font-bold text-xs rounded-xl transition-all cursor-pointer flex items-center gap-2 shadow-xs border border-white/30 disabled:opacity-40"
                       title="AI phân tích vị trí và kinh nghiệm để tự động gợi ý trọng số tối ưu"
                     >
                       {isAiSuggesting ? (
@@ -1528,7 +1528,7 @@ export default function JobRequestFormWizard({
                       <button
                         type="button"
                         onClick={handleAddCriteriaRow}
-                        className="px-4 py-2 bg-[#3B82F6] hover:bg-blue-600 text-white font-bold rounded-xl text-xs inline-flex items-center gap-1.5 cursor-pointer shadow-xs"
+                        className="tc-btn-primary px-4 py-2 font-bold rounded-xl text-xs inline-flex items-center gap-1.5 cursor-pointer"
                       >
                         <Plus size={14} />
                         Thêm tiêu chí mới
@@ -1610,20 +1610,20 @@ export default function JobRequestFormWizard({
                                       Math.max(0, Math.min(100, Number(e.target.value)))
                                     )
                                   }
-                                  className="!w-16 !px-2 !py-1.5 !rounded-xl text-xs font-bold text-center text-[#3B82F6]"
+                                  className="!w-16 !px-2 !py-1.5 !rounded-xl text-xs font-bold text-center text-[#0052cc]"
                                 />
-                                <span className="ml-1 text-xs font-bold text-slate-500">%</span>
+                                <span className="ml-1 text-xs font-bold text-[#5b728a]">%</span>
                               </div>
 
                               {/* Inline Visual Progress Bar */}
-                              <div className="w-16 h-1.5 bg-slate-100 border border-slate-200/60 rounded-full overflow-hidden mt-1">
+                              <div className="w-16 h-1.5 bg-[#f2f7fc] border border-[#dce8f5] rounded-full overflow-hidden mt-1">
                                 <div
                                   className={`h-full rounded-full transition-all duration-300 ${
                                     item.weight > 50
                                       ? 'bg-amber-500'
                                       : item.requirementType === CriteriaRequirementType.MANDATORY
                                         ? 'bg-rose-500'
-                                        : 'bg-[#3B82F6]'
+                                        : 'bg-[#0052cc]'
                                   }`}
                                   style={{ width: `${Math.min(100, item.weight)}%` }}
                                 />
@@ -1693,7 +1693,7 @@ export default function JobRequestFormWizard({
                   type="button"
                   onClick={() => handleAiGenerateJdContent('all')}
                   disabled={isAiGeneratingContent}
-                  className="px-4 py-2 bg-gradient-to-r from-[#8B5CF6] via-[#3B82F6] to-[#06B6D4] hover:opacity-95 text-white font-bold text-xs rounded-xl transition-all cursor-pointer flex items-center gap-2 shadow-xs border border-white/30 disabled:opacity-40 shrink-0"
+                  className="px-4 py-2 bg-gradient-to-r from-[#7c3aed] via-[#0052cc] to-[#06b6d4] hover:opacity-95 text-white font-bold text-xs rounded-xl transition-all cursor-pointer flex items-center gap-2 shadow-xs border border-white/30 disabled:opacity-40 shrink-0"
                   title="AI tự động soạn thảo toàn bộ nội dung công việc"
                 >
                   {isAiGeneratingContent && aiGeneratingSection === 'all' ? (
@@ -1814,7 +1814,7 @@ export default function JobRequestFormWizard({
                         className="p-3.5 bg-white border border-slate-200/80 rounded-xl flex items-center justify-between shadow-2xs hover:border-slate-300 transition-all"
                       >
                         <div className="flex items-center gap-3">
-                          <span className="w-6 h-6 rounded-full bg-blue-500/10 border border-blue-500/20 text-[#3B82F6] font-bold text-xs flex items-center justify-center">
+                          <span className="w-6 h-6 rounded-full bg-[#eff8ff] border border-[#c3daf2] text-[#0052cc] font-bold text-xs flex items-center justify-center">
                             {idx + 1}
                           </span>
                           <span className="text-xs font-bold text-slate-800">{stg.name}</span>
@@ -1894,7 +1894,7 @@ export default function JobRequestFormWizard({
                   type="button"
                   onClick={executeSave}
                   disabled={isSubmitting}
-                  className="flex items-center gap-2 px-5 py-2.5 bg-[#3B82F6] hover:bg-blue-600 text-white font-bold text-xs rounded-xl transition-all shadow-xs cursor-pointer disabled:opacity-50"
+                  className="tc-btn-primary flex items-center gap-2 px-5 py-2.5 font-bold text-xs rounded-xl cursor-pointer disabled:opacity-50"
                 >
                   {isSubmitting ? (
                     <>
@@ -1948,7 +1948,7 @@ export default function JobRequestFormWizard({
             <button
               type="button"
               onClick={handleNextStep}
-              className="flex items-center gap-2 px-5 py-2.5 bg-[#3B82F6] hover:bg-blue-600 text-white font-bold text-xs rounded-xl transition-all shadow-xs cursor-pointer"
+              className="tc-btn-primary flex items-center gap-2 px-5 py-2.5 font-bold text-xs rounded-xl cursor-pointer"
             >
               Tiếp theo (Bước {step + 1})
               <ArrowRight size={15} />
@@ -1957,7 +1957,7 @@ export default function JobRequestFormWizard({
             <button
               type="submit"
               disabled={isSubmitting}
-              className="flex items-center gap-2 px-6 py-2.5 bg-[#3B82F6] hover:bg-blue-600 text-white font-bold text-xs rounded-xl transition-all shadow-xs cursor-pointer disabled:opacity-50"
+              className="tc-btn-primary flex items-center gap-2 px-6 py-2.5 font-bold text-xs rounded-xl cursor-pointer disabled:opacity-50"
             >
               {isSubmitting ? (
                 <>

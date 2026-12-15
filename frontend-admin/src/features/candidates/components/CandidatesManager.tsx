@@ -283,10 +283,10 @@ export default function CandidatesManager({
       <CandidateStatCards applications={scopedApplications} />
 
       {/* Filter Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-2.5 flex-1 min-w-0">
+      <div className="flex flex-wrap items-center justify-between gap-2.5">
+        <div className="flex flex-wrap items-center gap-2 flex-1 min-w-0">
           {/* Search Input for Candidate Name & Email & Position */}
-          <div className="w-full sm:w-64 lg:w-72">
+          <div className="w-full sm:w-60 lg:w-64">
             <CustomInput
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
@@ -306,7 +306,7 @@ export default function CandidatesManager({
             isLocked={isRestrictedDept}
             icon={<Building2 size={14} />}
             size="sm"
-            className="w-full sm:w-auto"
+            className="w-full sm:w-44"
           />
 
           {/* Position Select */}
@@ -317,7 +317,7 @@ export default function CandidatesManager({
             placeholder="Tất cả vị trí"
             icon={<Briefcase size={14} />}
             size="sm"
-            className="w-full sm:w-auto"
+            className="w-full sm:w-48"
           />
 
           {/* Stage Select */}
@@ -328,17 +328,17 @@ export default function CandidatesManager({
             placeholder="Tất cả giai đoạn"
             icon={<Layers size={14} />}
             size="sm"
-            className="w-full sm:w-auto"
+            className="w-full sm:w-44"
           />
 
           {/* Reset Filters Button */}
           <button
             type="button"
             onClick={handleResetFilters}
-            className="px-3 py-1.5 rounded-xl border border-white/80 bg-white/60 hover:bg-white text-slate-600 hover:text-rose-600 text-xs font-semibold flex items-center gap-1.5 shadow-2xs transition-all cursor-pointer shrink-0"
+            className="px-3 py-1.5 rounded-xl border border-[#dce8f5] bg-white/85 hover:bg-white text-[#1e3a5f] hover:text-[#0052cc] hover:border-[#93c5fd] text-xs font-bold flex items-center gap-1.5 shadow-2xs transition-all cursor-pointer shrink-0 whitespace-nowrap"
             title="Đặt lại tất cả bộ lọc"
           >
-            <RotateCcw size={14} />
+            <RotateCcw size={13} className="text-[#0052cc]" />
             <span>Đặt lại</span>
           </button>
         </div>
@@ -361,18 +361,18 @@ export default function CandidatesManager({
         emptyIcon={<Users className="w-8 h-8 stroke-[1.5]" />}
       >
         <table className="w-full text-xs text-left border-collapse">
-          <thead className="sticky top-0 z-10 border-b shadow-sm bg-white/80 backdrop-blur-lg border-slate-200/60">
-            <tr className="text-[11px] font-semibold text-slate-600 uppercase tracking-wider">
-              <th className="px-5 py-3.5">Ứng viên</th>
-              <th className="px-4 py-3.5">Vị trí</th>
-              <th className="px-4 py-3.5 text-center">AI Score</th>
-              <th className="px-4 py-3.5 text-center">Giai đoạn</th>
-              <th className="px-4 py-3.5">Người phụ trách</th>
-              <th className="px-4 py-3.5">Ngày ứng tuyển</th>
-              <th className="px-5 py-3.5 text-center">Thao tác</th>
+          <thead className="sticky top-0 z-10 border-b shadow-2xs bg-[#f4f9ff]/95 backdrop-blur-md border-[#dce8f5]">
+            <tr className="text-[11px] font-bold text-[#1e3a5f] uppercase tracking-wider">
+              <th className="px-5 py-3.5 whitespace-nowrap">Ứng viên</th>
+              <th className="px-4 py-3.5 whitespace-nowrap">Vị trí</th>
+              <th className="px-4 py-3.5 text-center whitespace-nowrap">AI Score</th>
+              <th className="px-4 py-3.5 text-center whitespace-nowrap">Giai đoạn</th>
+              <th className="px-4 py-3.5 whitespace-nowrap">Người phụ trách</th>
+              <th className="px-4 py-3.5 whitespace-nowrap">Ngày ứng tuyển</th>
+              <th className="px-5 py-3.5 text-center whitespace-nowrap">Thao tác</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-200/40">
+          <tbody className="divide-y divide-[#dce8f5]/60">
             {filteredApplications
               .slice((currentPage - 1) * pageSize, currentPage * pageSize)
               .map((app, idx) => {
@@ -384,50 +384,49 @@ export default function CandidatesManager({
                 const aiScore = app.aiFitScore ?? app.aiEvaluation?.aiFitScore
                 const interviewer = getInterviewerName(app)
                 const appliedDate = formatDate(app.appliedAt)
-                const initials = getInitials(name)
 
                 return (
                   <tr
                     key={app._id}
-                    className={`hover:bg-white/50 transition-all duration-150 group border-b border-slate-200/40 ${
-                      idx % 2 === 0 ? '' : 'bg-white/15'
+                    className={`hover:bg-[#eff8ff]/70 transition-all duration-150 group border-b border-[#dce8f5]/50 ${
+                      idx % 2 === 0 ? '' : 'bg-white/25'
                     }`}
                   >
                     {/* Candidate Name & Avatar */}
-                    <td className="px-5 py-4">
-                      <div className="flex items-center gap-3">
+                    <td className="px-5 py-3.5 max-w-[260px]">
+                      <div className="flex items-center gap-3 min-w-0">
                         <CustomAvatar name={name} src={u?.avatar} />
                         <div className="min-w-0">
-                          <p className="text-[13px] font-bold text-slate-900 group-hover:text-[#3B82F6] transition-colors truncate">
+                          <p className="text-[13px] font-bold text-[#0b1f3a] group-hover:text-[#0052cc] transition-colors truncate" title={name}>
                             {name}
                           </p>
-                          <p className="text-slate-400 font-medium text-[11px] truncate">{email}</p>
+                          <p className="text-[#5b728a] font-medium text-[11px] truncate" title={email}>{email}</p>
                         </div>
                       </div>
                     </td>
 
                     {/* Position */}
-                    <td className="px-4 py-4 font-semibold text-slate-700 text-[13px]">
+                    <td className="px-4 py-3.5 font-semibold text-[#1e3a5f] text-[13px]">
                       {position}
                     </td>
 
                     {/* AI Score */}
-                    <td className="px-4 py-4 text-center">{getAiScoreBadge(aiScore)}</td>
+                    <td className="px-4 py-3.5 text-center whitespace-nowrap">{getAiScoreBadge(aiScore)}</td>
 
                     {/* Stage Badge */}
-                    <td className="px-4 py-4 text-center">{getStageBadge(app)}</td>
+                    <td className="px-4 py-3.5 text-center whitespace-nowrap">{getStageBadge(app)}</td>
 
                     {/* Person in charge */}
-                    <td className="px-4 py-4 font-medium text-slate-600 text-[13px]">
+                    <td className="px-4 py-3.5 font-medium text-[#3b526b] text-[13px] whitespace-nowrap">
                       {interviewer === 'Chưa phân công' ? (
-                        <span className="italic text-slate-400">{interviewer}</span>
+                        <span className="italic text-[#5b728a]">{interviewer}</span>
                       ) : (
-                        <span className="font-semibold text-slate-800">{interviewer}</span>
+                        <span className="font-semibold text-[#0b1f3a]">{interviewer}</span>
                       )}
                     </td>
 
                     {/* Applied Date */}
-                    <td className="px-4 py-4 text-xs font-medium text-slate-500">{appliedDate}</td>
+                    <td className="px-4 py-3.5 text-xs font-medium text-[#5b728a] whitespace-nowrap tabular-nums">{appliedDate}</td>
 
                     {/* Actions */}
                     <td className="px-5 py-4 text-center">

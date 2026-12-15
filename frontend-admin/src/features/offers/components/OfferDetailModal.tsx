@@ -59,42 +59,42 @@ export const OfferDetailModal: React.FC<OfferDetailModalProps> = ({
     switch (status) {
       case OfferStatus.DRAFT:
         return (
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[#f2f7fc] text-[#3b526b] border border-[#dce8f5] whitespace-nowrap">
             <Clock className="w-3.5 h-3.5" />
             Bản nháp
           </span>
         )
       case OfferStatus.SENT:
         return (
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200 whitespace-nowrap">
             <Send className="w-3.5 h-3.5" />
             Đang chờ phản hồi
           </span>
         )
       case OfferStatus.ACCEPTED:
         return (
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 whitespace-nowrap">
             <CheckCircle2 className="w-3.5 h-3.5" />
             Đã đồng ý nhận việc
           </span>
         )
       case OfferStatus.DECLINED:
         return (
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200 whitespace-nowrap">
             <XCircle className="w-3.5 h-3.5" />
             Đã từ chối offer
           </span>
         )
       case OfferStatus.CANCELLED:
         return (
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-gray-100 text-gray-500">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-[#5b728a] border border-slate-200/80 whitespace-nowrap">
             <Ban className="w-3.5 h-3.5" />
             Đã thu hồi
           </span>
         )
       case OfferStatus.EXPIRED:
         return (
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-orange-50 text-orange-600">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-orange-50 text-orange-700 border border-orange-200/80 whitespace-nowrap">
             <Clock className="w-3.5 h-3.5" />
             Đã hết hạn
           </span>
@@ -140,27 +140,27 @@ export const OfferDetailModal: React.FC<OfferDetailModalProps> = ({
 
   return createPortal(
     <>
-      <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/60 backdrop-blur-xs p-4 overflow-y-auto">
-        <div className="w-full max-w-4xl my-8 overflow-hidden duration-200 bg-white shadow-2xl rounded-3xl animate-in fade-in zoom-in">
+      <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-[#0b1f3a]/35 backdrop-blur-sm p-4 overflow-y-auto">
+        <div className="glass-modal w-full max-w-4xl my-8 overflow-hidden duration-200 rounded-3xl animate-in fade-in zoom-in">
           {/* Header */}
-          <div className="flex items-center justify-between px-6 py-4 border-b border-slate-100 bg-slate-50/50">
+          <div className="flex items-center justify-between px-6 py-4 border-b border-[#dce8f5]/80 bg-white/60">
             <div className="flex items-center gap-3">
-              <div className="p-2.5 rounded-2xl bg-indigo-50 text-indigo-600">
+              <div className="p-2.5 rounded-2xl bg-[#eff8ff] text-[#0052cc] border border-[#c3daf2]/70">
                 <FileText className="w-5 h-5" />
               </div>
               <div>
                 <div className="flex items-center gap-2.5">
-                  <h2 className="text-lg font-bold text-slate-800">Chi Tiết Lời Mời Nhận Việc</h2>
+                  <h2 className="text-lg font-extrabold text-[#0b1f3a]">Chi Tiết Lời Mời Nhận Việc</h2>
                   {getStatusBadge(offer.status)}
                 </div>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-[#5b728a]">
                   Ngày tạo {new Date(offer.createdAt).toLocaleDateString('vi-VN')}
                 </p>
               </div>
             </div>
             <button
               onClick={onClose}
-              className="p-2 transition-colors rounded-full text-slate-400 hover:text-slate-600 hover:bg-slate-100"
+              className="p-2 transition-colors rounded-full text-[#5b728a] hover:text-[#0b1f3a] hover:bg-[#eff8ff] cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
@@ -169,23 +169,23 @@ export const OfferDetailModal: React.FC<OfferDetailModalProps> = ({
           {/* Modal Body */}
           <div className="p-6 max-h-[75vh] overflow-y-auto space-y-6">
             {/* Candidate & Position Banner */}
-            <div className="flex flex-col justify-between gap-4 p-4 border border-blue-100 rounded-2xl bg-gradient-to-r from-blue-50/60 to-indigo-50/40 sm:flex-row sm:items-center">
+            <div className="flex flex-col justify-between gap-4 p-4 border border-[#c3daf2]/80 rounded-2xl bg-gradient-to-r from-[#eff8ff]/90 to-[#e0f2fe]/50 sm:flex-row sm:items-center">
               <div className="flex items-center gap-3.5">
-                <div className="flex items-center justify-center w-12 h-12 text-lg font-bold text-white bg-blue-600 shadow-xs rounded-2xl">
+                <div className="tc-brand-gradient flex items-center justify-center w-12 h-12 text-lg font-extrabold text-white shadow-xs rounded-2xl shrink-0">
                   {candidateName.charAt(0)}
                 </div>
                 <div>
-                  <h3 className="text-base font-bold text-slate-800">{candidateName}</h3>
-                  <div className="flex items-center gap-3 mt-1 text-xs text-slate-500">
+                  <h3 className="text-base font-bold text-[#0b1f3a]">{candidateName}</h3>
+                  <div className="flex items-center gap-3 mt-1 text-xs text-[#5b728a]">
                     {candidateUser?.email && (
                       <span className="flex items-center gap-1">
-                        <Mail className="w-3.5 h-3.5" />
+                        <Mail className="w-3.5 h-3.5 text-[#0052cc]" />
                         {candidateUser.email}
                       </span>
                     )}
                     {candidateUser?.phone && (
                       <span className="flex items-center gap-1">
-                        <Phone className="w-3.5 h-3.5" />
+                        <Phone className="w-3.5 h-3.5 text-[#0052cc]" />
                         {candidateUser.phone}
                       </span>
                     )}
@@ -193,10 +193,10 @@ export const OfferDetailModal: React.FC<OfferDetailModalProps> = ({
                 </div>
               </div>
 
-              <div className="pt-2 text-left border-t border-blue-100 sm:text-right sm:border-t-0 sm:pt-0">
-                <span className="text-xs font-medium text-slate-500">Vị trí đề nghị</span>
-                <p className="text-sm font-bold text-slate-800">{offer.positionTitle}</p>
-                <p className="text-xs text-slate-500">{department?.name || 'Phòng ban'}</p>
+              <div className="pt-2 text-left border-t border-[#dce8f5] sm:text-right sm:border-t-0 sm:pt-0">
+                <span className="text-xs font-medium text-[#5b728a]">Vị trí đề nghị</span>
+                <p className="text-sm font-bold text-[#0b1f3a]">{offer.positionTitle}</p>
+                <p className="text-xs text-[#5b728a]">{department?.name || 'Phòng ban'}</p>
               </div>
             </div>
 
@@ -243,62 +243,62 @@ export const OfferDetailModal: React.FC<OfferDetailModalProps> = ({
             {/* Offer Terms Grid */}
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {/* Card 1: Official Salary */}
-              <div className="p-3 sm:p-3.5 rounded-xl bg-slate-50/80 border border-slate-200/70 hover:bg-white hover:border-slate-300 transition-all flex flex-col justify-between">
+              <div className="p-3 sm:p-3.5 rounded-xl bg-white/75 border border-[#dce8f5] hover:bg-white hover:border-[#93c5fd] transition-all flex flex-col justify-between">
                 <div>
                   <div className="flex items-center gap-2 mb-1.5">
                     <div className="flex items-center justify-center w-6 h-6 border rounded-lg bg-emerald-50 text-emerald-600 border-emerald-100 shrink-0">
                       <DollarSign className="w-3.5 h-3.5 stroke-[2.2]" />
                     </div>
-                    <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider truncate">
+                    <span className="text-[10px] font-bold text-[#5b728a] uppercase tracking-wider truncate">
                       Mức lương chính thức
                     </span>
                   </div>
-                  <p className="text-sm font-extrabold leading-snug tracking-tight sm:text-base text-emerald-600">
+                  <p className="text-sm font-extrabold leading-snug tracking-tight sm:text-base text-emerald-600 tabular-nums">
                     {formattedSalary} {offer.currency}
                   </p>
                 </div>
-                <p className="text-[11px] text-slate-400 mt-1 font-medium truncate">
+                <p className="text-[11px] text-[#5b728a] mt-1 font-medium truncate">
                   Lương Gross hàng tháng
                 </p>
               </div>
 
               {/* Card 2: Probation Salary */}
-              <div className="p-3 sm:p-3.5 rounded-xl bg-slate-50/80 border border-slate-200/70 hover:bg-white hover:border-slate-300 transition-all flex flex-col justify-between">
+              <div className="p-3 sm:p-3.5 rounded-xl bg-white/75 border border-[#dce8f5] hover:bg-white hover:border-[#93c5fd] transition-all flex flex-col justify-between">
                 <div>
                   <div className="flex items-center gap-2 mb-1.5">
-                    <div className="flex items-center justify-center w-6 h-6 text-indigo-600 border border-indigo-100 rounded-lg bg-indigo-50 shrink-0">
+                    <div className="flex items-center justify-center w-6 h-6 text-[#7c3aed] border border-violet-100 rounded-lg bg-violet-50 shrink-0">
                       <Percent className="w-3.5 h-3.5 stroke-[2.2]" />
                     </div>
-                    <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider truncate">
+                    <span className="text-[10px] font-bold text-[#5b728a] uppercase tracking-wider truncate">
                       Lương thử việc
                     </span>
                   </div>
-                  <p className="text-sm font-extrabold leading-snug tracking-tight sm:text-base text-slate-800">
+                  <p className="text-sm font-extrabold leading-snug tracking-tight sm:text-base text-[#0b1f3a] tabular-nums">
                     {formattedProbationSalary} {offer.currency}
                   </p>
                 </div>
-                <p className="text-[11px] text-slate-400 mt-1 font-medium truncate">
+                <p className="text-[11px] text-[#5b728a] mt-1 font-medium truncate">
                   {offer.probationSalaryPercentage}% trong {offer.probationDurationMonths} tháng
                 </p>
               </div>
 
               {/* Card 3: Start Date */}
-              <div className="p-3 sm:p-3.5 rounded-xl bg-slate-50/80 border border-slate-200/70 hover:bg-white hover:border-slate-300 transition-all flex flex-col justify-between">
+              <div className="p-3 sm:p-3.5 rounded-xl bg-white/75 border border-[#dce8f5] hover:bg-white hover:border-[#93c5fd] transition-all flex flex-col justify-between">
                 <div>
                   <div className="flex items-center gap-2 mb-1.5">
-                    <div className="flex items-center justify-center w-6 h-6 text-blue-600 border border-blue-100 rounded-lg bg-blue-50 shrink-0">
+                    <div className="flex items-center justify-center w-6 h-6 text-[#0052cc] border border-[#c3daf2]/70 rounded-lg bg-[#eff8ff] shrink-0">
                       <Calendar className="w-3.5 h-3.5 stroke-[2.2]" />
                     </div>
-                    <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider truncate">
+                    <span className="text-[10px] font-bold text-[#5b728a] uppercase tracking-wider truncate">
                       Ngày bắt đầu
                     </span>
                   </div>
-                  <p className="text-sm font-extrabold leading-snug tracking-tight text-blue-600 sm:text-base">
+                  <p className="text-sm font-extrabold leading-snug tracking-tight text-[#0052cc] sm:text-base tabular-nums">
                     {new Date(offer.startDate).toLocaleDateString('vi-VN')}
                   </p>
                 </div>
                 <p
-                  className="text-[11px] text-slate-400 mt-1 font-medium truncate"
+                  className="text-[11px] text-[#5b728a] mt-1 font-medium truncate"
                   title={offer.workLocation}
                 >
                   Địa điểm: {offer.workLocation}
@@ -306,21 +306,21 @@ export const OfferDetailModal: React.FC<OfferDetailModalProps> = ({
               </div>
 
               {/* Card 4: Response Deadline */}
-              <div className="p-3 sm:p-3.5 rounded-xl bg-slate-50/80 border border-slate-200/70 hover:bg-white hover:border-slate-300 transition-all flex flex-col justify-between">
+              <div className="p-3 sm:p-3.5 rounded-xl bg-white/75 border border-[#dce8f5] hover:bg-white hover:border-[#93c5fd] transition-all flex flex-col justify-between">
                 <div>
                   <div className="flex items-center gap-2 mb-1.5">
                     <div className="flex items-center justify-center w-6 h-6 border rounded-lg bg-amber-50 text-amber-600 border-amber-100 shrink-0">
                       <Clock className="w-3.5 h-3.5 stroke-[2.2]" />
                     </div>
-                    <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider truncate">
+                    <span className="text-[10px] font-bold text-[#5b728a] uppercase tracking-wider truncate">
                       Hạn chót phản hồi
                     </span>
                   </div>
-                  <p className="text-sm font-extrabold leading-snug tracking-tight sm:text-base text-amber-600">
+                  <p className="text-sm font-extrabold leading-snug tracking-tight sm:text-base text-amber-600 tabular-nums">
                     {new Date(offer.expirationDate).toLocaleDateString('vi-VN')}
                   </p>
                 </div>
-                <p className="text-[11px] text-slate-400 mt-1 font-medium truncate">
+                <p className="text-[11px] text-[#5b728a] mt-1 font-medium truncate">
                   {offer.sentAt
                     ? `Đã gửi lúc ${new Date(offer.sentAt).toLocaleDateString('vi-VN')}`
                     : 'Chưa gửi'}
@@ -331,14 +331,14 @@ export const OfferDetailModal: React.FC<OfferDetailModalProps> = ({
             {/* Benefits */}
             {offer.benefits && offer.benefits.length > 0 && (
               <div>
-                <h4 className="text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-2">
+                <h4 className="text-[11px] font-bold text-[#1e3a5f] uppercase tracking-wider mb-2">
                   Quyền lợi và Đãi ngộ
                 </h4>
                 <div className="flex flex-wrap gap-1.5">
                   {offer.benefits.map((b, idx) => (
                     <span
                       key={idx}
-                      className="px-2.5 py-1 rounded-lg bg-slate-100/90 text-slate-700 text-xs font-medium border border-slate-200/60"
+                      className="px-2.5 py-1 rounded-lg bg-[#eff8ff] text-[#1e3a5f] text-xs font-medium border border-[#c3daf2]/70"
                     >
                       ✓ {b.replace(/^[-•*✓]\s*/, '')}
                     </span>
@@ -349,11 +349,11 @@ export const OfferDetailModal: React.FC<OfferDetailModalProps> = ({
 
             {/* Letter Preview */}
             <div>
-              <h4 className="mb-2 text-xs font-bold tracking-wider uppercase text-slate-700">
+              <h4 className="mb-2 text-xs font-bold tracking-wider uppercase text-[#1e3a5f]">
                 Nội dung Thư mời (Offer Letter)
               </h4>
               <div
-                className="p-6 rounded-2xl border border-slate-200 bg-white shadow-2xs max-h-[400px] overflow-y-auto"
+                className="p-6 rounded-2xl border border-[#dce8f5] bg-white shadow-2xs max-h-[400px] overflow-y-auto"
                 dangerouslySetInnerHTML={{
                   __html:
                     offer.offerLetterHtml && offer.offerLetterHtml.trim().length > 0
@@ -433,14 +433,14 @@ export const OfferDetailModal: React.FC<OfferDetailModalProps> = ({
           </div>
 
           {/* Footer Actions */}
-          <div className="flex items-center justify-between px-6 py-4 border-t border-slate-100 bg-slate-50/50">
+          <div className="flex items-center justify-between px-6 py-4 border-t border-[#dce8f5]/80 bg-white/60">
             <div>
               {(offer.status === OfferStatus.DRAFT || offer.status === OfferStatus.SENT) && (
                 <button
                   type="button"
                   onClick={() => setShowWithdrawConfirm(true)}
                   disabled={isWithdrawing}
-                  className="px-3 py-2 text-xs font-semibold text-rose-600 hover:text-rose-700 hover:bg-rose-50 rounded-xl transition-colors flex items-center gap-1.5"
+                  className="px-3 py-2 text-xs font-semibold text-rose-600 hover:text-rose-700 hover:bg-rose-50 rounded-xl transition-colors flex items-center gap-1.5 cursor-pointer"
                 >
                   <Ban className="w-3.5 h-3.5" />
                   Thu hồi đề nghị
@@ -452,7 +452,7 @@ export const OfferDetailModal: React.FC<OfferDetailModalProps> = ({
               <button
                 type="button"
                 onClick={onClose}
-                className="px-4 py-2 text-xs font-medium transition-colors text-slate-600 hover:text-slate-800"
+                className="px-4 py-2 text-xs font-semibold transition-colors text-[#3b526b] hover:text-[#0b1f3a] hover:bg-[#eff8ff] rounded-xl cursor-pointer"
               >
                 Đóng
               </button>

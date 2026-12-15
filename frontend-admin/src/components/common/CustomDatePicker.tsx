@@ -225,26 +225,26 @@ export default function CustomDatePicker({
     <div
       ref={dropdownRef}
       style={panelStyle}
-      className="p-4 border shadow-xl bg-white/95 border-white/80 rounded-2xl shadow-blue-500/10 animate-in fade-in zoom-in-95 duration-150"
+      className="p-4 border shadow-xl bg-white/95 backdrop-blur-2xl border-[#dce8f5] rounded-2xl shadow-[#0284c7]/12 animate-in fade-in zoom-in-95 duration-150"
     >
       {/* Header Month Navigation */}
-      <div className="flex items-center justify-between pb-3 mb-3 border-b border-slate-200/60">
+      <div className="flex items-center justify-between pb-3 mb-3 border-b border-[#dce8f5]">
         <button
           type="button"
           onClick={handlePrevMonth}
-          className="p-1.5 rounded-xl border border-slate-200/80 hover:bg-[#3B82F6]/10 text-[#3B82F6] transition-colors cursor-pointer"
+          className="p-1.5 rounded-xl border border-[#dce8f5] hover:bg-[#eff8ff] text-[#0052cc] transition-colors cursor-pointer"
         >
           <ChevronLeft size={16} />
         </button>
 
-        <span className="text-xs font-bold sm:text-sm text-slate-900">
+        <span className="text-xs font-extrabold sm:text-sm text-[#0b1f3a]">
           {monthNamesVi[month]} {year}
         </span>
 
         <button
           type="button"
           onClick={handleNextMonth}
-          className="p-1.5 rounded-xl border border-slate-200/80 hover:bg-[#3B82F6]/10 text-[#3B82F6] transition-colors cursor-pointer"
+          className="p-1.5 rounded-xl border border-[#dce8f5] hover:bg-[#eff8ff] text-[#0052cc] transition-colors cursor-pointer"
         >
           <ChevronRight size={16} />
         </button>
@@ -253,7 +253,7 @@ export default function CustomDatePicker({
       {/* Weekday Labels */}
       <div className="grid grid-cols-7 gap-1 mb-2 text-center">
         {['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'].map((dayLabel) => (
-          <span key={dayLabel} className="text-[11px] font-bold text-slate-400 uppercase">
+          <span key={dayLabel} className="text-[11px] font-bold text-[#5b728a] uppercase">
             {dayLabel}
           </span>
         ))}
@@ -275,12 +275,12 @@ export default function CustomDatePicker({
               onClick={() => handleSelectDay(cell.dateStr)}
               className={`h-9 w-full rounded-xl text-xs font-bold transition-all flex items-center justify-center cursor-pointer ${
                 isSelected
-                  ? 'bg-[#3B82F6] text-white shadow-md shadow-[#3B82F6]/30'
+                  ? 'tc-brand-gradient text-white shadow-md shadow-[#0284c7]/30'
                   : isToday
-                    ? 'bg-[#3B82F6]/10 text-[#3B82F6] border border-[#3B82F6]/30 font-extrabold'
+                    ? 'bg-[#eff8ff] text-[#0052cc] border border-[#c3daf2] font-extrabold'
                     : isOtherMonth
-                      ? 'text-slate-300 hover:bg-slate-50'
-                      : 'text-slate-800 hover:bg-slate-100/80'
+                      ? 'text-slate-300 hover:bg-[#f2f7fc]'
+                      : 'text-[#0b1f3a] hover:bg-[#eff8ff]'
               } ${isDisabled ? 'opacity-30 cursor-not-allowed' : ''}`}
             >
               {cell.day}
@@ -290,18 +290,18 @@ export default function CustomDatePicker({
       </div>
 
       {/* Footer Quick Action */}
-      <div className="mt-3 pt-2.5 border-t border-slate-200/60 flex items-center justify-between">
+      <div className="mt-3 pt-2.5 border-t border-[#dce8f5] flex items-center justify-between">
         <button
           type="button"
           onClick={() => handleSelectDay(todayStr)}
-          className="text-xs font-bold text-[#3B82F6] hover:underline transition-colors cursor-pointer"
+          className="text-xs font-bold text-[#0052cc] hover:underline transition-colors cursor-pointer"
         >
           Hôm nay ({formatDisplayDate(todayStr)})
         </button>
         <button
           type="button"
           onClick={() => setIsOpen(false)}
-          className="text-xs font-semibold transition-colors cursor-pointer text-slate-500 hover:text-slate-700"
+          className="text-xs font-semibold transition-colors cursor-pointer text-[#5b728a] hover:text-[#0b1f3a]"
         >
           Đóng
         </button>
@@ -312,7 +312,7 @@ export default function CustomDatePicker({
   return (
     <div className={`space-y-1.5 relative w-full ${className}`} ref={containerRef}>
       {label && (
-        <label className="block text-xs font-semibold tracking-wider uppercase text-slate-700">
+        <label className="block text-xs font-bold tracking-wider uppercase text-[#1e3a5f]">
           {label} {required && <span className="text-rose-500">*</span>}
         </label>
       )}
@@ -326,21 +326,21 @@ export default function CustomDatePicker({
           onClick={() => setIsOpen((prev) => !prev)}
           className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold border transition-all shadow-2xs outline-none ${
             disabled
-              ? 'bg-slate-100/70 text-slate-400 border-slate-200/80 cursor-not-allowed opacity-75'
+              ? 'bg-[#f2f7fc] text-[#5b728a] border-[#dce8f5] cursor-not-allowed opacity-75'
               : isOpen
-                ? 'bg-white text-slate-900 border-[#3B82F6] ring-4 ring-[#3B82F6]/15 shadow-sm'
-                : 'bg-white/80 backdrop-blur-md text-slate-800 border-slate-200/90 hover:bg-white hover:border-[#3B82F6]/60 focus:bg-white'
+                ? 'bg-white text-[#0b1f3a] border-[#0284c7] ring-4 ring-sky-500/15 shadow-sm'
+                : 'bg-white/85 backdrop-blur-md text-[#0b1f3a] border-[#dce8f5] hover:bg-white hover:border-[#0284c7]/60 focus:bg-white'
           } ${error ? 'border-rose-400 ring-4 ring-rose-500/10' : ''} cursor-pointer`}
         >
           <div className="flex items-center gap-2.5">
-            <CalendarIcon size={18} className="text-[#3B82F6] shrink-0" />
-            <span className={value ? 'text-slate-900 font-bold' : 'text-slate-400 font-normal'}>
+            <CalendarIcon size={18} className="text-[#0052cc] shrink-0" />
+            <span className={value ? 'text-[#0b1f3a] font-bold' : 'text-[#5b728a]/70 font-normal'}>
               {value ? formatDisplayDate(value) : placeholder}
             </span>
           </div>
           <ChevronDown
             size={18}
-            className={`text-[#3B82F6] transition-transform duration-200 ${
+            className={`text-[#0052cc] transition-transform duration-200 ${
               isOpen ? 'rotate-180' : ''
             }`}
           />
@@ -350,7 +350,7 @@ export default function CustomDatePicker({
       {error ? (
         <p className="text-[11px] font-bold text-rose-600">{error}</p>
       ) : helperText ? (
-        <p className="text-[11px] font-medium text-slate-400">{helperText}</p>
+        <p className="text-[11px] font-medium text-[#5b728a]">{helperText}</p>
       ) : null}
 
       {mounted && calendarDropdown && createPortal(calendarDropdown, document.body)}

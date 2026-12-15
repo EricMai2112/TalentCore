@@ -57,7 +57,7 @@ export default function SettingsLayout({ children }: { children: React.ReactNode
       {/* Settings Navigation Tabs - Sleek Segmented Pill Bar */}
       <div className="flex items-center overflow-x-auto pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         <nav
-          className="inline-flex items-center gap-1.5 p-1.5 bg-white/60 backdrop-blur-xl border border-white/80 rounded-2xl shadow-xs"
+          className="inline-flex items-center gap-1.5 p-1.5 bg-white/65 backdrop-blur-xl border border-white/85 rounded-2xl shadow-xs"
           aria-label="Settings tabs"
         >
           {visibleTabs.map((tab) => {
@@ -73,12 +73,12 @@ export default function SettingsLayout({ children }: { children: React.ReactNode
                   transition-all duration-200 whitespace-nowrap cursor-pointer select-none
                   ${
                     isActive
-                      ? 'bg-[#3B82F6] text-white shadow-sm shadow-blue-500/25 border border-white/20'
-                      : 'text-slate-600 hover:text-slate-900 hover:bg-white/60 border border-transparent'
+                      ? 'bg-[linear-gradient(115deg,#0052cc_0%,#0284c7_52%,#06b6d4_100%)] text-white shadow-sm shadow-[#0284c7]/25 border border-white/25'
+                      : 'text-[#3b526b] hover:text-[#0b1f3a] hover:bg-white/75 border border-transparent'
                   }
                 `}
               >
-                <Icon size={16} className={isActive ? 'text-white' : 'text-slate-500'} />
+                <Icon size={16} className={isActive ? 'text-white' : 'text-[#0052cc]'} />
                 <span>{tab.label}</span>
               </Link>
             )

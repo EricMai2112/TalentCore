@@ -190,24 +190,24 @@ export default function CandidateRediscoverySection({
       {/* Header Banner */}
       <div className="flex items-center justify-between border-b border-slate-200/60 pb-4">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-600 text-white flex items-center justify-center shadow-md shadow-blue-500/20">
+          <div className="w-10 h-10 rounded-2xl tc-brand-gradient text-white flex items-center justify-center shadow-md shadow-[#0284c7]/25">
             <Sparkles size={20} />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h3 className="text-sm sm:text-base font-bold text-slate-900">
+              <h3 className="text-sm sm:text-base font-extrabold text-[#0b1f3a]">
                 Gợi ý ứng viên tiềm năng
               </h3>
               {!isLoading && candidates.length > 0 && (
-                <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-blue-50 text-blue-700 border border-blue-200/90 shadow-2xs">
+                <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#eff8ff] text-[#0052cc] border border-[#c3daf2] shadow-2xs">
                   {candidates.length} ứng viên
                 </span>
               )}
             </div>
-            <p className="text-xs text-slate-500 mt-0.5">
+            <p className="text-xs text-[#5b728a] mt-0.5">
               Chỉ gợi ý ứng viên Tiềm Năng từng vào vòng Phỏng vấn (đánh giá ≥ 3.5★ hoặc Đề xuất
               nhận việc) hoặc đã nhận Offer cho vị trí{' '}
-              <strong className="font-semibold text-slate-700">{jobTitle}</strong>
+              <strong className="font-semibold text-[#1e3a5f]">{jobTitle}</strong>
               {departmentName ? ` (${departmentName})` : ''}
             </p>
           </div>
@@ -429,7 +429,7 @@ export default function CandidateRediscoverySection({
                           <button
                             type="button"
                             onClick={() => handleOpenInvite(cand)}
-                            className="flex-1 py-1.5 px-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-xs hover:shadow-sm flex items-center justify-center gap-1 transition-all cursor-pointer"
+                            className="tc-btn-primary flex-1 py-1.5 px-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1 cursor-pointer"
                             title="Gửi thư mời tham gia đợt tuyển dụng này"
                           >
                             <Send size={11} />

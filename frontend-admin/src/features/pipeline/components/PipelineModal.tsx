@@ -265,25 +265,25 @@ function PipelineModalInner({
     <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4">
       {/* Full Backdrop */}
       <div
-        className="fixed inset-0 bg-slate-950/45 backdrop-blur-xs transition-opacity animate-in fade-in duration-200"
+        className="fixed inset-0 bg-[#0b1f3a]/35 backdrop-blur-sm transition-opacity animate-in fade-in duration-200"
         onClick={onClose}
       />
 
       <div
-        className="relative bg-white/95 backdrop-blur-2xl rounded-3xl w-full max-w-xl shadow-2xl shadow-blue-500/10 border border-white/90 overflow-hidden flex flex-col max-h-[90vh] z-10 text-slate-900 animate-in zoom-in-95 duration-200"
+        className="glass-modal relative rounded-3xl w-full max-w-xl overflow-hidden flex flex-col max-h-[90vh] z-10 text-[#0b1f3a] animate-in zoom-in-95 duration-200"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Header */}
-        <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-white/80 sticky top-0 z-10 shrink-0">
+        <div className="px-6 py-4 border-b border-[#dce8f5]/80 flex items-center justify-between bg-white/60 sticky top-0 z-10 shrink-0">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-blue-500 to-teal-500 text-white flex items-center justify-center shrink-0 shadow-md shadow-blue-500/20">
+            <div className="tc-brand-gradient w-10 h-10 rounded-2xl text-white flex items-center justify-center shrink-0 shadow-md shadow-[#0052cc]/20">
               <GitBranch size={18} />
             </div>
             <div>
-              <h3 className="text-base font-bold text-slate-900">
+              <h3 className="text-base font-extrabold text-[#0b1f3a]">
                 {initialTemplate ? "Cập nhật Pipeline Template" : "Tạo Pipeline Template mới"}
               </h3>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-[#5b728a]">
                 Quy trình gồm tối thiểu 6 giai đoạn chuẩn và các giai đoạn mở rộng
               </p>
             </div>
@@ -291,7 +291,7 @@ function PipelineModalInner({
           <button
             type="button"
             onClick={onClose}
-            className="p-2 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-xl transition-colors cursor-pointer"
+            className="p-2 text-[#5b728a] hover:text-[#0b1f3a] hover:bg-[#eff8ff] rounded-xl transition-colors cursor-pointer"
           >
             <X size={18} />
           </button>
@@ -318,10 +318,10 @@ function PipelineModalInner({
           {/* Stages List */}
           <div className="space-y-2">
             <div className="flex items-center justify-between gap-2">
-              <label className="text-xs font-bold text-slate-600 uppercase tracking-wider">
+              <label className="text-xs font-bold text-[#1e3a5f] uppercase tracking-wider">
                 Các giai đoạn ({stages.length})
               </label>
-              <span className="text-[11px] font-medium text-slate-400">
+              <span className="text-[11px] font-medium text-[#5b728a]">
                 6 giai đoạn chuẩn không thể xóa
               </span>
             </div>
@@ -334,7 +334,7 @@ function PipelineModalInner({
                 return (
                   <div
                     key={`${stage.name}-${idx}`}
-                    className="flex items-center justify-between bg-slate-50/80 border border-slate-100 rounded-2xl p-3 shadow-3xs gap-2"
+                    className="flex items-center justify-between bg-white/75 border border-[#dce8f5] rounded-2xl p-3 shadow-3xs gap-2"
                   >
                     <div className="flex items-center gap-2.5 flex-1 min-w-0">
                       <span
@@ -351,7 +351,7 @@ function PipelineModalInner({
                       {isProtected ? (
                         <div className="flex items-center gap-1.5 min-w-0 px-2 py-1">
                           <span
-                            className="text-slate-800 font-semibold text-sm truncate"
+                            className="text-[#0b1f3a] font-semibold text-sm truncate"
                             title={stage.name}
                           >
                             {stage.name}
@@ -362,7 +362,7 @@ function PipelineModalInner({
                           type="text"
                           value={stage.name}
                           onChange={(e) => handleUpdateStageName(idx, e.target.value)}
-                          className="bg-transparent border-b border-transparent hover:border-slate-300 focus:border-blue-500 focus:bg-white focus:outline-none rounded px-2 py-1 text-slate-800 font-semibold text-sm flex-grow min-w-0 transition-colors"
+                          className="bg-transparent border-b border-transparent hover:border-[#c3daf2] focus:border-[#0052cc] focus:bg-white focus:outline-none rounded px-2 py-1 text-[#0b1f3a] font-semibold text-sm flex-grow min-w-0 transition-colors"
                           placeholder="Tên giai đoạn"
                           required
                         />
@@ -452,14 +452,14 @@ function PipelineModalInner({
           </div>
 
           {/* Add New Stage Section */}
-          <div className="bg-white/60 border border-white/80 rounded-2xl p-4 space-y-3 shadow-2xs backdrop-blur-xs">
+          <div className="bg-[#f4f9ff]/80 border border-[#dce8f5] rounded-2xl p-4 space-y-3 shadow-2xs backdrop-blur-xs">
             <div className="flex items-center gap-2">
               <input
                 type="text"
                 value={newStageName}
                 onChange={(e) => setNewStageName(e.target.value)}
                 placeholder="Nhập tên giai đoạn mới..."
-                className="flex-grow px-3.5 py-2.5 border border-slate-200/90 rounded-xl text-xs sm:text-sm text-slate-800 focus:outline-none focus:ring-4 focus:ring-blue-500/15 focus:border-blue-500 bg-white placeholder-slate-400 font-medium"
+                className="flex-grow px-3.5 py-2.5 border border-[#dce8f5] rounded-xl text-xs sm:text-sm text-[#0b1f3a] focus:outline-none focus:ring-4 focus:ring-[#0052cc]/15 focus:border-[#0052cc] bg-white placeholder-[#5b728a]/70 font-medium"
                 onKeyDown={(e) => {
                   if (e.key === "Enter") {
                     e.preventDefault();
@@ -481,7 +481,7 @@ function PipelineModalInner({
             </div>
 
             <div className="flex items-center gap-2 flex-wrap">
-              <span className="text-[11px] text-slate-500 font-bold uppercase tracking-wider shrink-0">
+              <span className="text-[11px] text-[#5b728a] font-bold uppercase tracking-wider shrink-0">
                 Màu sắc:
               </span>
               <div className="flex items-center gap-1.5 flex-wrap">
@@ -508,7 +508,7 @@ function PipelineModalInner({
                         isUsed
                           ? "opacity-20 cursor-not-allowed"
                           : isSelected
-                          ? "ring-2 ring-blue-500 ring-offset-1 scale-110 cursor-pointer"
+                          ? "ring-2 ring-[#0052cc] ring-offset-1 scale-110 cursor-pointer"
                           : "hover:scale-125 cursor-pointer"
                       }`}
                       style={{ backgroundColor: color }}
@@ -526,7 +526,7 @@ function PipelineModalInner({
         </form>
 
         {/* Modal Footer */}
-        <div className="px-6 py-4 border-t border-slate-100 bg-slate-50/80 backdrop-blur-md flex items-center justify-end gap-2.5 sticky bottom-0 z-10 shrink-0">
+        <div className="px-6 py-4 border-t border-[#dce8f5]/80 bg-white/60 backdrop-blur-md flex items-center justify-end gap-2.5 sticky bottom-0 z-10 shrink-0">
           <CustomButton
             type="button"
             variant="ghost"

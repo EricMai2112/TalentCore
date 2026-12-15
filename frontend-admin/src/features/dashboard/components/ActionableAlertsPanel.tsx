@@ -36,19 +36,19 @@ export default function ActionableAlertsPanel({ alerts }: Props) {
   const totalAlerts = (summary.expiringOffers || 0) + (summary.pendingJobs || 0);
 
   return (
-    <div className="bg-white/60 backdrop-blur-md border border-white/80 rounded-2xl p-3 
-                    shadow-xs shadow-slate-200/50 h-full flex flex-col justify-between min-h-0 overflow-hidden">
+    <div className="bg-white/65 backdrop-blur-md border border-white/85 rounded-2xl p-3.5 
+                    shadow-[0_10px_28px_-8px_rgba(11,31,58,0.07)] h-full flex flex-col justify-between min-h-0 overflow-hidden">
       {/* Header */}
       <div className="flex items-center justify-between mb-2 shrink-0">
-        <div className="flex items-center gap-1.5">
-          <div className="w-6 h-6 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center">
-            <AlertTriangle size={13} className="stroke-[2.5]" />
+        <div className="flex items-center gap-2">
+          <div className="w-7 h-7 rounded-lg bg-amber-50 text-amber-600 border border-amber-200/80 flex items-center justify-center">
+            <AlertTriangle size={14} className="stroke-[2.2]" />
           </div>
           <div>
-            <h3 className="text-xs font-bold text-slate-800 leading-none">
+            <h3 className="text-xs font-extrabold text-[#0b1f3a] leading-tight">
               Cần Xử Lý Ngay
             </h3>
-            <p className="text-[10px] text-slate-400 leading-tight">
+            <p className="text-[10px] text-[#5b728a] leading-tight">
               Cảnh báo hạn chót & tồn đọng
             </p>
           </div>
@@ -66,13 +66,13 @@ export default function ActionableAlertsPanel({ alerts }: Props) {
       </div>
 
       {/* Mini Tabs */}
-      <div className="flex items-center gap-1 p-0.5 rounded-lg bg-slate-100/90 mb-2 shrink-0">
+      <div className="flex items-center gap-1 p-0.5 rounded-xl bg-[#eff8ff] border border-[#dce8f5] mb-2 shrink-0">
         <button
           onClick={() => setActiveTab('offers')}
-          className={`flex-1 flex items-center justify-center gap-1 py-1 rounded-md text-[10px] font-semibold transition-all cursor-pointer ${
+          className={`flex-1 flex items-center justify-center gap-1 py-1 rounded-lg text-[10.5px] font-bold transition-all cursor-pointer ${
             activeTab === 'offers'
-              ? 'bg-white text-slate-800 shadow-2xs'
-              : 'text-slate-500 hover:text-slate-700'
+              ? 'bg-white text-[#0052cc] shadow-2xs'
+              : 'text-[#5b728a] hover:text-[#1e3a5f]'
           }`}
         >
           <span>Offer</span>
@@ -85,15 +85,15 @@ export default function ActionableAlertsPanel({ alerts }: Props) {
 
         <button
           onClick={() => setActiveTab('pending')}
-          className={`flex-1 flex items-center justify-center gap-1 py-1 rounded-md text-[10px] font-semibold transition-all cursor-pointer ${
+          className={`flex-1 flex items-center justify-center gap-1 py-1 rounded-lg text-[10.5px] font-bold transition-all cursor-pointer ${
             activeTab === 'pending'
-              ? 'bg-white text-slate-800 shadow-2xs'
-              : 'text-slate-500 hover:text-slate-700'
+              ? 'bg-white text-[#0052cc] shadow-2xs'
+              : 'text-[#5b728a] hover:text-[#1e3a5f]'
           }`}
         >
           <span>JD</span>
           {summary.pendingJobs > 0 && (
-            <span className="w-4 h-4 rounded-full bg-indigo-500 text-white text-[9px] flex items-center justify-center font-bold">
+            <span className="w-4 h-4 rounded-full bg-[#0052cc] text-white text-[9px] flex items-center justify-center font-bold">
               {summary.pendingJobs}
             </span>
           )}
@@ -101,10 +101,10 @@ export default function ActionableAlertsPanel({ alerts }: Props) {
 
         <button
           onClick={() => setActiveTab('interviews')}
-          className={`flex-1 flex items-center justify-center gap-1 py-1 rounded-md text-[10px] font-semibold transition-all cursor-pointer ${
+          className={`flex-1 flex items-center justify-center gap-1 py-1 rounded-lg text-[10.5px] font-bold transition-all cursor-pointer ${
             activeTab === 'interviews'
-              ? 'bg-white text-slate-800 shadow-2xs'
-              : 'text-slate-500 hover:text-slate-700'
+              ? 'bg-white text-[#0052cc] shadow-2xs'
+              : 'text-[#5b728a] hover:text-[#1e3a5f]'
           }`}
         >
           <span>Phỏng vấn</span>
@@ -172,19 +172,19 @@ export default function ActionableAlertsPanel({ alerts }: Props) {
                 <Link
                   key={j.id}
                   href={`/job-description`}
-                  className="block p-1.5 rounded-xl border border-indigo-100 bg-indigo-50/40 hover:bg-indigo-50/80 transition-colors"
+                  className="block p-1.5 rounded-xl border border-[#c3daf2] bg-[#eff8ff]/70 hover:bg-[#e0f2fe]/80 transition-colors"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="font-bold text-slate-800 truncate max-w-[140px]">
+                    <span className="font-bold text-[#0b1f3a] truncate max-w-[140px]">
                       {j.title}
                     </span>
-                    <span className="text-[9.5px] font-bold px-1.5 py-0.2 rounded-md bg-indigo-100 text-indigo-700">
+                    <span className="text-[9.5px] font-bold px-1.5 py-0.2 rounded-md bg-[#e0f2fe] text-[#0052cc]">
                       {j.headcount} chỉ tiêu
                     </span>
                   </div>
-                  <div className="flex items-center justify-between text-[10px] text-slate-500 mt-0.5">
+                  <div className="flex items-center justify-between text-[10px] text-[#5b728a] mt-0.5">
                     <span>{j.departmentName}</span>
-                    <span className="text-slate-400">{j.creatorName}</span>
+                    <span className="text-[#5b728a]">{j.creatorName}</span>
                   </div>
                 </Link>
               ))
@@ -229,7 +229,7 @@ export default function ActionableAlertsPanel({ alerts }: Props) {
       </div>
 
       {/* Footer link */}
-      <div className="pt-1.5 border-t border-slate-100 flex items-center justify-end shrink-0">
+      <div className="pt-1.5 border-t border-[#dce8f5]/80 flex items-center justify-end shrink-0">
         <Link
           href={
             activeTab === 'offers'
@@ -238,7 +238,7 @@ export default function ActionableAlertsPanel({ alerts }: Props) {
                 ? '/job-description'
                 : '/interviews'
           }
-          className="inline-flex items-center gap-1 text-[10.5px] font-semibold text-blue-600 hover:text-blue-800 transition-colors"
+          className="inline-flex items-center gap-1 text-[10.5px] font-bold text-[#0052cc] hover:text-[#003d99] transition-colors"
         >
           <span>Xem chi tiết danh sách</span>
           <ChevronRight size={11} className="stroke-[2.5]" />

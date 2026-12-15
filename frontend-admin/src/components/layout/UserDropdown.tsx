@@ -23,27 +23,27 @@ export default function UserDropdown() {
         onClick={() => setIsDropdownOpen(!isDropdownOpen)}
         className={`flex items-center gap-2 px-2.5 py-1.5 rounded-2xl transition-all cursor-pointer border shadow-2xs ${
           isDropdownOpen
-            ? 'bg-white/95 text-slate-900 border-[#3B82F6] ring-4 ring-[#3B82F6]/15 shadow-sm'
-            : 'bg-white/55 hover:bg-white/80 backdrop-blur-md border-white/65 text-slate-800'
+            ? 'bg-white/95 text-[#0b1f3a] border-[#0284c7] ring-4 ring-sky-500/15 shadow-sm'
+            : 'bg-white/60 hover:bg-white/85 backdrop-blur-md border-white/75 text-[#0b1f3a]'
         }`}
       >
         <CustomAvatar
           name={user?.name || 'Administrator'}
           src={user?.avatar}
           size="sm"
-          className="rounded-xl ring-2 ring-blue-500/20"
+          className="rounded-xl ring-2 ring-[#0284c7]/20"
         />
         <div className="hidden md:flex flex-col text-left min-w-0 pr-0.5">
-          <span className="text-xs font-bold text-slate-800 truncate leading-tight max-w-[120px]">
+          <span className="text-xs font-bold text-[#0b1f3a] truncate leading-tight max-w-[120px]">
             {user?.name || 'Administrator'}
           </span>
-          <span className="text-[10px] font-semibold text-[#8B5CF6] truncate leading-tight">
+          <span className="text-[10px] font-semibold text-[#0284c7] truncate leading-tight">
             {roleName}
           </span>
         </div>
         <ChevronDown
           size={14}
-          className={`text-slate-500 shrink-0 transition-transform duration-200 ${
+          className={`text-[#5b728a] shrink-0 transition-transform duration-200 ${
             isDropdownOpen ? 'rotate-180' : ''
           }`}
         />
@@ -51,9 +51,9 @@ export default function UserDropdown() {
 
       {/* Redesigned User Dropdown Menu */}
       {isDropdownOpen && (
-        <div className="absolute right-0 mt-2 w-56 bg-white/90 backdrop-blur-2xl border border-white/80 rounded-2xl shadow-xl shadow-blue-500/10 p-2 z-50 animate-in fade-in zoom-in-95 duration-150">
+        <div className="absolute right-0 mt-2 w-56 bg-white/92 backdrop-blur-2xl border border-white/85 rounded-2xl shadow-xl shadow-[#0284c7]/10 p-2 z-50 animate-in fade-in zoom-in-95 duration-150">
           {/* User Profile Card Header */}
-          <div className="px-3 py-2.5 bg-white/60 rounded-xl mb-1 border border-white/70 shadow-2xs">
+          <div className="px-3 py-2.5 bg-white/70 rounded-xl mb-1 border border-[#dce8f5]/70 shadow-2xs">
             <div className="flex items-center gap-2 mb-1">
               <CustomAvatar
                 name={user?.name || 'Administrator'}
@@ -61,12 +61,12 @@ export default function UserDropdown() {
                 size="xs"
                 rounded="rounded-full"
               />
-              <p className="text-xs font-bold text-[#0F172A] truncate">
+              <p className="text-xs font-bold text-[#0b1f3a] truncate">
                 {user?.name || 'Administrator'}
               </p>
             </div>
-            <p className="text-[10px] font-medium text-[#64748B] truncate">{user?.email}</p>
-            <span className="inline-block mt-2 px-2 py-0.5 bg-[#8B5CF6]/15 text-[#8B5CF6] text-[10px] font-extrabold rounded-full border border-[#8B5CF6]/25">
+            <p className="text-[10px] font-medium text-[#5b728a] truncate">{user?.email}</p>
+            <span className="inline-block mt-2 px-2 py-0.5 bg-[#0052cc]/10 text-[#0052cc] text-[10px] font-extrabold rounded-full border border-[#0052cc]/20">
               {roleName}
             </span>
           </div>
@@ -79,9 +79,9 @@ export default function UserDropdown() {
                 setIsDropdownOpen(false)
                 setIsProfileModalOpen(true)
               }}
-              className="w-full flex items-center gap-2 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100/80 rounded-xl transition-colors cursor-pointer"
+              className="w-full flex items-center gap-2 px-3 py-2 text-xs font-semibold text-[#1e3a5f] hover:bg-sky-50/80 rounded-xl transition-colors cursor-pointer"
             >
-              <User size={14} className="text-blue-600" />
+              <User size={14} className="text-[#0052cc]" />
               <span>Hồ sơ cá nhân</span>
             </button>
 
@@ -91,9 +91,9 @@ export default function UserDropdown() {
                 setIsDropdownOpen(false)
                 setIsPasswordModalOpen(true)
               }}
-              className="w-full flex items-center gap-2 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100/80 rounded-xl transition-colors cursor-pointer"
+              className="w-full flex items-center gap-2 px-3 py-2 text-xs font-semibold text-[#1e3a5f] hover:bg-sky-50/80 rounded-xl transition-colors cursor-pointer"
             >
-              <KeyRound size={14} className="text-indigo-600" />
+              <KeyRound size={14} className="text-[#0284c7]" />
               <span>Đổi mật khẩu</span>
             </button>
 
