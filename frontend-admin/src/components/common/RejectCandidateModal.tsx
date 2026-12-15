@@ -78,17 +78,17 @@ export function RejectCandidateModal({
     <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4">
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-slate-950/40 backdrop-blur-md transition-opacity animate-in fade-in duration-200"
+        className="fixed inset-0 bg-[#0b1f3a]/35 backdrop-blur-md transition-opacity animate-in fade-in duration-200"
         onClick={onClose}
       />
 
       {/* Glassmorphism Modal Dialog Container */}
-      <div className="relative w-full max-w-lg bg-white/95 backdrop-blur-2xl rounded-3xl shadow-2xl shadow-rose-500/10 z-10 overflow-hidden flex flex-col max-h-[90vh] animate-in zoom-in-95 duration-200 text-slate-900 border border-white/80">
+      <div className="relative w-full max-w-lg glass-modal rounded-3xl z-10 overflow-hidden flex flex-col max-h-[90vh] animate-in zoom-in-95 duration-200 text-[#0b1f3a]">
         {/* Header */}
-        <div className="px-6 pt-6 pb-4 flex items-start justify-between border-b border-slate-100/80 bg-rose-500/5">
+        <div className="px-6 pt-6 pb-4 flex items-start justify-between border-b border-[#dce8f5]/80 bg-rose-500/5">
           <div>
-            <h2 className="text-xl font-bold text-slate-900 tracking-tight">Từ chối Hồ sơ / CV</h2>
-            <p className="text-xs font-semibold text-slate-400 mt-0.5 uppercase tracking-wide">
+            <h2 className="text-xl font-extrabold text-[#0b1f3a] tracking-tight">Từ chối Hồ sơ / CV</h2>
+            <p className="text-xs font-semibold text-[#5b728a] mt-0.5 uppercase tracking-wide">
               {candidateName} — <span className="text-rose-600 font-bold capitalize">{jobTitle}</span>
             </p>
           </div>
@@ -96,7 +96,7 @@ export function RejectCandidateModal({
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-xl transition-colors cursor-pointer"
+            className="p-1.5 text-[#5b728a] hover:text-[#0b1f3a] hover:bg-[#eff8ff] rounded-xl transition-colors cursor-pointer"
           >
             <X size={18} />
           </button>

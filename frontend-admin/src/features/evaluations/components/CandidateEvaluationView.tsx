@@ -320,8 +320,8 @@ export default function CandidateEvaluationView({
   if (isLoadingData) {
     return (
       <div className="py-24 space-y-4 text-center">
-        <Loader2 size={36} className="animate-spin text-[#3B82F6] mx-auto" />
-        <p className="text-xs font-semibold text-slate-500">Đang tải trang đánh giá phỏng vấn...</p>
+        <Loader2 size={36} className="animate-spin text-[#0052cc] mx-auto" />
+        <p className="text-xs font-semibold text-[#5b728a]">Đang tải trang đánh giá phỏng vấn...</p>
       </div>
     )
   }

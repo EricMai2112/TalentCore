@@ -180,16 +180,16 @@ export default function PipelineManager({ initialTemplates }: PipelineManagerPro
       {/* Templates List */}
       <div className="space-y-4">
         {filteredTemplates.length === 0 ? (
-          <div className="flex flex-col items-center justify-center px-6 py-16 text-center border shadow-xl bg-white/50 border-white/70 rounded-3xl backdrop-blur-md shadow-blue-500/5">
-            <div className="p-4 mb-4 rounded-2xl bg-slate-100/80 text-slate-400 shadow-2xs">
+          <div className="glass-card flex flex-col items-center justify-center px-6 py-16 text-center rounded-3xl">
+            <div className="p-4 mb-4 rounded-2xl bg-[#eff8ff] text-[#0052cc] border border-[#c3daf2]/70 shadow-2xs">
               <GitBranch size={36} />
             </div>
-            <h3 className="text-base font-bold text-slate-800">
+            <h3 className="text-base font-bold text-[#0b1f3a]">
               {searchQuery
                 ? 'Không tìm thấy pipeline template phù hợp'
                 : 'Không có pipeline template nào'}
             </h3>
-            <p className="max-w-sm mx-auto mt-1 text-sm text-slate-500">
+            <p className="max-w-sm mx-auto mt-1 text-sm text-[#5b728a]">
               {searchQuery
                 ? `Không có kết quả nào khớp với từ khóa "${searchQuery}".`
                 : 'Hãy tạo một pipeline template mới để bắt đầu quy trình theo dõi ứng viên của bạn.'}

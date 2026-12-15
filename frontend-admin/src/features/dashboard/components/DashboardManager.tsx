@@ -107,16 +107,17 @@ export default function DashboardManager() {
   const isFiltered = Boolean((!isDeptManager && selectedDepartment) || selectedJob);
 
   return (
-    <div className="h-full max-h-full flex flex-col gap-2.5 overflow-hidden">
+    <div className="flex flex-col gap-2.5 lg:h-full lg:max-h-full lg:overflow-hidden">
       {/* ─── THANH ĐIỀU KHIỂN & BỘ LỌC (TOP ACTION BAR) ────────────────── */}
-      <div className="flex items-center justify-between shrink-0 px-0.5">
-        <div className="flex items-center gap-2">
-          <h2 className="text-base font-extrabold text-slate-800 tracking-tight leading-none">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 shrink-0 px-0.5">
+        <div className="flex items-center gap-2.5">
+          <h1 className="text-lg font-extrabold text-[#0b1f3a] tracking-[-0.02em] leading-none">
             Tổng quan Tuyển dụng
-          </h2>
+          </h1>
+          <span className="tc-eyebrow-pill hidden xl:inline-flex">Analytics</span>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           {/* Bộ lọc phòng ban */}
           <div className="w-40 sm:w-48">
             <CustomSelect
@@ -154,16 +155,16 @@ export default function DashboardManager() {
             type="button"
             onClick={handleResetFilters}
             disabled={!isFiltered}
-            className={`flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold rounded-xl border transition-all duration-150 shrink-0 ${
+            className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold rounded-xl border transition-all duration-150 shrink-0 ${
               isFiltered
-                ? 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50 hover:text-rose-600 hover:border-rose-200 shadow-xs cursor-pointer'
-                : 'bg-slate-50/60 border-slate-200/50 text-slate-300 cursor-not-allowed'
+                ? 'bg-white/85 backdrop-blur-md border-[#dce8f5] text-[#1e3a5f] hover:bg-white hover:text-[#0052cc] hover:border-[#93c5fd] shadow-2xs cursor-pointer'
+                : 'bg-white/40 border-[#dce8f5]/60 text-[#5b728a]/50 cursor-not-allowed'
             }`}
             title="Đặt lại bộ lọc"
           >
             <RotateCcw
               size={13}
-              className={isFiltered ? 'text-slate-500' : 'text-slate-300'}
+              className={isFiltered ? 'text-[#0052cc]' : 'text-[#5b728a]/40'}
             />
             <span>Đặt lại</span>
           </button>

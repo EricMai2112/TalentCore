@@ -23,8 +23,8 @@ const MONTH_OPTIONS = [
 ];
 
 const SERIES_CONFIG = [
-  { key: 'applications', label: 'Ứng tuyển', color: '#3B82F6', gradientId: 'colorApp' },
-  { key: 'hired', label: 'Đã tuyển', color: '#10B981', gradientId: 'colorHired' },
+  { key: 'applications', label: 'Ứng tuyển', color: '#0052cc', gradientId: 'colorApp' },
+  { key: 'hired', label: 'Đã tuyển', color: '#10b981', gradientId: 'colorHired' },
 ];
 
 function CustomTooltip({ active, payload, label }: any) {
@@ -36,25 +36,25 @@ function CustomTooltip({ active, payload, label }: any) {
   const rate = appVal > 0 ? Math.round((hiredVal / appVal) * 100) : 0;
 
   return (
-    <div className="bg-white border border-slate-200/90 rounded-xl shadow-xl px-3 py-2 text-xs min-w-[140px] z-50">
-      <p className="font-bold text-slate-800 mb-1.5">{label}</p>
+    <div className="bg-white/95 backdrop-blur-md border border-[#dce8f5] rounded-xl shadow-xl px-3 py-2 text-xs min-w-[140px] z-50">
+      <p className="font-extrabold text-[#0b1f3a] mb-1.5">{label}</p>
       <div className="space-y-1">
         <div className="flex items-center justify-between gap-4 text-[11px]">
           <div className="flex items-center gap-1.5">
-            <span className="w-2 h-2 rounded-full shrink-0 bg-blue-500" />
-            <span className="text-slate-600">Ứng tuyển:</span>
+            <span className="w-2 h-2 rounded-full shrink-0 bg-[#0052cc]" />
+            <span className="text-[#3b526b]">Ứng tuyển:</span>
           </div>
-          <span className="font-bold text-slate-900">{appVal}</span>
+          <span className="font-bold text-[#0b1f3a]">{appVal}</span>
         </div>
         <div className="flex items-center justify-between gap-4 text-[11px]">
           <div className="flex items-center gap-1.5">
             <span className="w-2 h-2 rounded-full shrink-0 bg-emerald-500" />
-            <span className="text-slate-600">Đã tuyển:</span>
+            <span className="text-[#3b526b]">Đã tuyển:</span>
           </div>
-          <span className="font-bold text-slate-900">{hiredVal}</span>
+          <span className="font-bold text-[#0b1f3a]">{hiredVal}</span>
         </div>
         {appVal > 0 && (
-          <div className="flex items-center justify-between gap-4 text-[10px] pt-1 mt-1 border-t border-slate-100 text-slate-400">
+          <div className="flex items-center justify-between gap-4 text-[10px] pt-1 mt-1 border-t border-[#dce8f5] text-[#5b728a]">
             <span>Tỉ lệ tuyển:</span>
             <strong className="text-emerald-600 font-bold">{rate}%</strong>
           </div>
@@ -118,33 +118,33 @@ export default function TimelineTrendChart({
   };
 
   return (
-    <div className="bg-white/55 backdrop-blur-md border border-white/70 rounded-2xl p-3.5 
-                    shadow-sm shadow-blue-500/5 h-full flex flex-col min-h-0 relative">
+    <div className="bg-white/65 backdrop-blur-md border border-white/85 rounded-2xl p-3.5 
+                    shadow-[0_10px_28px_-8px_rgba(11,31,58,0.07)] h-full flex flex-col min-h-0 relative">
       {/* Header */}
       <div className="flex items-center justify-between mb-2 shrink-0">
         <div className="flex items-center gap-2">
-          <div className="w-7 h-7 rounded-lg bg-blue-100/90 text-blue-600 border border-blue-200/60 
+          <div className="w-7 h-7 rounded-lg bg-[#eff8ff] text-[#0052cc] border border-[#c3daf2] 
                           flex items-center justify-center">
             <TrendingUp size={14} className="stroke-[2.2]" />
           </div>
           <div>
-            <h3 className="text-xs font-bold text-slate-800 leading-tight">Xu hướng Tuyển dụng</h3>
-            <p className="text-[10px] text-slate-400">So sánh số lượng Ứng tuyển & Đã tuyển</p>
+            <h3 className="text-xs font-extrabold text-[#0b1f3a] leading-tight">Xu hướng Tuyển dụng</h3>
+            <p className="text-[10px] text-[#5b728a]">So sánh số lượng Ứng tuyển & Đã tuyển</p>
           </div>
         </div>
 
         {/* Month toggle (Local fetch only, no full page reload) */}
-        <div className="flex items-center bg-slate-100/80 rounded-lg p-0.5 gap-0.5">
+        <div className="flex items-center bg-[#eff8ff] border border-[#dce8f5] rounded-xl p-0.5 gap-0.5">
           {MONTH_OPTIONS.map((opt) => (
             <button
               key={opt.value}
               onClick={() => handleSelectMonths(opt.value)}
               disabled={isLoading}
-              className={`px-2 py-0.5 text-[10px] font-bold rounded-md transition-all duration-200 cursor-pointer
+              className={`px-2.5 py-0.5 text-[10px] font-bold rounded-lg transition-all duration-200 cursor-pointer
                 ${
                   selectedMonths === opt.value
-                    ? 'bg-white text-blue-600 shadow-2xs border border-blue-100'
-                    : 'text-slate-500 hover:text-slate-700'
+                    ? 'tc-brand-gradient text-white shadow-2xs'
+                    : 'text-[#5b728a] hover:text-[#0b1f3a]'
                 }`}
             >
               {opt.label}
@@ -157,7 +157,7 @@ export default function TimelineTrendChart({
       <div className="flex-1 w-full min-h-0 relative">
         {isLoading && (
           <div className="absolute inset-0 z-10 flex items-center justify-center bg-white/40 backdrop-blur-xs rounded-xl">
-            <Loader2 size={20} className="animate-spin text-blue-600" />
+            <Loader2 size={20} className="animate-spin text-[#0052cc]" />
           </div>
         )}
 
@@ -168,29 +168,29 @@ export default function TimelineTrendChart({
             <AreaChart data={trends.data} margin={{ top: 8, right: 10, left: -22, bottom: -6 }}>
               <defs>
                 <linearGradient id="colorApp" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#3B82F6" stopOpacity={0.25} />
-                  <stop offset="95%" stopColor="#3B82F6" stopOpacity={0.0} />
+                  <stop offset="5%" stopColor="#0052cc" stopOpacity={0.26} />
+                  <stop offset="95%" stopColor="#0284c7" stopOpacity={0.0} />
                 </linearGradient>
                 <linearGradient id="colorHired" x1="0" y1="0" x2="0" y2="1">
                   <stop offset="5%" stopColor="#10B981" stopOpacity={0.25} />
                   <stop offset="95%" stopColor="#10B981" stopOpacity={0.0} />
                 </linearGradient>
               </defs>
-              <CartesianGrid strokeDasharray="3 3" stroke="rgba(15,23,42,0.05)" vertical={false} />
+              <CartesianGrid strokeDasharray="3 3" stroke="rgba(11,31,58,0.06)" vertical={false} />
               <XAxis
                 dataKey="month"
                 interval={0}
                 padding={{ left: 8, right: 8 }}
                 tick={{
                   fontSize: selectedMonths === 12 ? 8.5 : 9.5,
-                  fill: '#64748B',
+                  fill: '#5b728a',
                   fontWeight: 600,
                 }}
                 axisLine={false}
                 tickLine={false}
               />
               <YAxis
-                tick={{ fontSize: 9.5, fill: '#94A3B8' }}
+                tick={{ fontSize: 9.5, fill: '#5b728a' }}
                 axisLine={false}
                 tickLine={false}
                 allowDecimals={false}
@@ -202,7 +202,7 @@ export default function TimelineTrendChart({
               <Legend
                 iconType="circle"
                 iconSize={6}
-                wrapperStyle={{ fontSize: 10, paddingTop: 4, color: '#64748B', fontWeight: 600 }}
+                wrapperStyle={{ fontSize: 10, paddingTop: 4, color: '#3b526b', fontWeight: 600 }}
               />
               {SERIES_CONFIG.map((cfg) => (
                 <Area

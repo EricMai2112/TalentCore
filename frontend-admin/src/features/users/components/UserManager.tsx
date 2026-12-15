@@ -243,7 +243,7 @@ export default function UserManager({ initialUsers, initialDepartments }: UserMa
           <button
             type="button"
             onClick={handleResetFilters}
-            className="px-3 py-1.5 rounded-xl border border-white/80 bg-white/60 hover:bg-white text-slate-600 hover:text-rose-600 text-xs font-semibold flex items-center gap-1.5 shadow-2xs transition-all cursor-pointer shrink-0"
+            className="tc-reset-btn px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 cursor-pointer shrink-0 whitespace-nowrap"
             title="Đặt lại tất cả bộ lọc"
           >
             <RotateCcw size={14} />
@@ -286,18 +286,18 @@ export default function UserManager({ initialUsers, initialDepartments }: UserMa
         emptyIcon={<Users className="w-8 h-8 stroke-[1.5]" />}
       >
         <table className="w-full min-w-[640px] text-left border-collapse text-xs">
-          <thead className="sticky top-0 z-10 border-b shadow-sm bg-white/80 backdrop-blur-lg border-slate-200/60">
-            <tr className="text-[11px] font-semibold text-slate-600 uppercase tracking-wider">
+          <thead className="sticky top-0 z-10 border-b shadow-2xs bg-[#f4f9ff]/95 backdrop-blur-md border-[#dce8f5]">
+            <tr className="text-[11px] font-bold text-[#1e3a5f] uppercase tracking-wider">
               {['Người dùng', 'Email', 'Vai trò', 'Phòng ban', 'Trạng thái', 'Thao tác'].map(
                 (h) => (
-                  <th key={h} className="px-4 py-3.5">
+                  <th key={h} className="px-4 py-3.5 whitespace-nowrap">
                     {h}
                   </th>
                 )
               )}
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-200/40">
+          <tbody className="divide-y divide-[#dce8f5]/60">
             {paginatedUsers.map((user) => {
               const deptIdStr = getDeptIdStr(user.departmentId)
               return (

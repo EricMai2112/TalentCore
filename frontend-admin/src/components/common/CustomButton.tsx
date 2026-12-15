@@ -34,21 +34,21 @@ export default function CustomButton({
 
   const variantClasses = {
     primary:
-      'bg-[#3B82F6] text-white hover:bg-[#1D4ED8] shadow-md shadow-blue-500/25 hover:shadow-lg hover:shadow-blue-500/35 border border-white/20',
+      'bg-[linear-gradient(115deg,#0052cc_0%,#0284c7_52%,#06b6d4_100%)] text-white hover:brightness-105 shadow-md shadow-[#0284c7]/25 hover:shadow-lg hover:shadow-[#0284c7]/35 border border-white/25',
     gradient:
-      'bg-gradient-to-r from-[#8B5CF6] to-[#06B6D4] text-white hover:opacity-95 shadow-md shadow-purple-500/30 hover:shadow-lg hover:shadow-purple-500/40 border border-white/30',
+      'bg-[linear-gradient(115deg,#0052cc_0%,#0284c7_52%,#06b6d4_100%)] text-white hover:brightness-105 shadow-md shadow-[#0284c7]/30 hover:shadow-lg hover:shadow-[#0284c7]/40 border border-white/30',
     secondary:
-      'bg-white/55 backdrop-blur-md text-[#3B82F6] border border-white/65 hover:bg-white/80 hover:text-[#1D4ED8] shadow-xs',
+      'bg-white/70 backdrop-blur-md text-[#0052cc] border border-white/85 hover:bg-white/95 hover:text-[#003d99] shadow-2xs',
     accent:
-      'bg-[#06B6D4] text-white hover:bg-[#0891b2] shadow-md shadow-cyan-500/30 border border-white/20',
+      'bg-[#06b6d4] text-white hover:bg-[#0891b2] shadow-md shadow-cyan-500/30 border border-white/20',
     outline:
-      'bg-transparent text-[#3B82F6] border border-[#3B82F6]/40 hover:bg-[#3B82F6]/10 hover:border-[#3B82F6]',
+      'bg-white/40 backdrop-blur-xs text-[#0052cc] border border-[#0052cc]/35 hover:bg-[#e0f2fe]/60 hover:border-[#0052cc]',
     danger:
       'bg-rose-600 text-white hover:bg-rose-700 shadow-md shadow-rose-600/25 border border-white/20',
     warning:
       'bg-amber-500 text-white hover:bg-amber-600 shadow-md shadow-amber-500/25 border border-white/20',
     ghost:
-      'bg-slate-700/5 text-slate-700 hover:bg-slate-700/10 hover:text-slate-900 border border-transparent',
+      'bg-[#0b1f3a]/5 text-[#1e3a5f] hover:bg-[#0b1f3a]/10 hover:text-[#0b1f3a] border border-transparent',
   };
 
   const renderIcon = () => {

@@ -52,11 +52,11 @@ export default function TopbarReloadButton() {
       {lastUpdated && (
         <div
           title="Thời gian dữ liệu được cập nhật lần cuối"
-          className="hidden md:flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white/40 hover:bg-white/60 border border-white/70 backdrop-blur-md text-[11px] font-semibold text-slate-600 shadow-2xs transition-all cursor-default"
+          className="hidden md:flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white/55 hover:bg-white/75 border border-white/80 backdrop-blur-md text-[11px] font-semibold text-[#3b526b] shadow-2xs transition-all cursor-default"
         >
-          <Clock size={12} className="text-[#3B82F6]" />
-          <span className="text-[10px] text-slate-400 font-medium">Cập nhật:</span>
-          <span className="font-mono text-slate-700 font-bold">{lastUpdated}</span>
+          <Clock size={12} className="text-[#0052cc]" />
+          <span className="text-[10px] text-[#5b728a] font-medium">Cập nhật:</span>
+          <span className="font-mono text-[#0b1f3a] font-bold">{lastUpdated}</span>
         </div>
       )}
 
@@ -67,15 +67,15 @@ export default function TopbarReloadButton() {
         disabled={isReloading}
         className={`relative p-2.5 rounded-xl transition-all cursor-pointer flex items-center justify-center border shadow-2xs backdrop-blur-md ${
           isReloading
-            ? 'bg-white/90 text-[#3B82F6] border-[#3B82F6] ring-4 ring-[#3B82F6]/15'
-            : 'bg-white/40 hover:bg-white/80 text-[#3B82F6] hover:text-[#8B5CF6] border-[#3B82F6]/60 hover:border-[#8B5CF6]/60'
+            ? 'bg-white/95 text-[#0052cc] border-[#0284c7] ring-4 ring-sky-500/15'
+            : 'bg-white/55 hover:bg-white/85 text-[#0052cc] hover:text-[#0284c7] border-[#0052cc]/30 hover:border-[#0284c7]/60'
         }`}
         title="Tải lại toàn bộ dữ liệu trang"
       >
         <RotateCw
           size={18}
           className={`transition-transform duration-700 ${
-            isReloading ? 'animate-spin text-[#3B82F6]' : 'hover:rotate-180'
+            isReloading ? 'animate-spin text-[#0052cc]' : 'hover:rotate-180'
           }`}
         />
       </button>

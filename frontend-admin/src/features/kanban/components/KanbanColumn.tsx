@@ -48,7 +48,7 @@ export default function KanbanColumn({
     [applications]
   );
 
-  const stageColorHex = stage.color || "#6366f1";
+  const stageColorHex = stage.color || "#0052cc";
 
   // Overlay scrollbar state (takes 0px layout space so cards stay 100% full width)
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -106,12 +106,12 @@ export default function KanbanColumn({
     <div
       ref={setNodeRef}
       style={style}
-      className={`group/col bg-white/40 backdrop-blur-md border rounded-3xl overflow-hidden shrink-0 h-full min-h-0 flex flex-col transition-all duration-200 ${
+      className={`group/col bg-white/50 backdrop-blur-md border rounded-3xl overflow-hidden shrink-0 h-full min-h-0 flex flex-col transition-all duration-200 ${
         isDropDisabled && isDraggingAny
           ? "opacity-50 bg-slate-100/40 border-dashed border-slate-300 pointer-events-none select-none"
           : isOver
-          ? "border-indigo-400 bg-indigo-50/50 ring-2 ring-indigo-500/20 shadow-md"
-          : "border-white/60 shadow-xs hover:border-slate-300/80"
+          ? "border-[#0284c7] bg-[#eff8ff]/70 ring-2 ring-[#0284c7]/20 shadow-md"
+          : "border-white/75 shadow-xs hover:border-[#c3daf2]"
       } ${className}`}
     >
       {/* Full-width Stage Header spanning across the entire column top */}
@@ -143,11 +143,11 @@ export default function KanbanColumn({
           <SortableContext items={itemIds} strategy={verticalListSortingStrategy}>
             <div className="flex-1 space-y-2.5 min-h-full flex flex-col">
               {applications.length === 0 ? (
-                <div className="h-full flex-1 flex flex-col items-center justify-center py-16 text-gray-300 space-y-2 select-none">
-                  <div className="w-12 h-12 rounded-full bg-gray-100 border border-gray-200/60 flex items-center justify-center text-gray-400">
+                <div className="h-full flex-1 flex flex-col items-center justify-center py-16 text-[#5b728a] space-y-2 select-none">
+                  <div className="w-12 h-12 rounded-full bg-[#eff8ff] border border-[#dce8f5] flex items-center justify-center text-[#0284c7]/70">
                     <Inbox size={22} />
                   </div>
-                  <span className="text-xs font-semibold text-gray-400">Trống</span>
+                  <span className="text-xs font-semibold text-[#5b728a]">Trống</span>
                 </div>
               ) : (
                 applications.map((app) => (
@@ -173,10 +173,10 @@ export default function KanbanColumn({
         {thumb.visible && (
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute right-[2px] top-2 bottom-2 w-[4px] rounded-full bg-blue-500/10 overflow-hidden"
+            className="pointer-events-none absolute right-[2px] top-2 bottom-2 w-[4px] rounded-full bg-[#0052cc]/10 overflow-hidden"
           >
             <div
-              className="w-full rounded-full bg-[#3B82F6]/50 group-hover/col:bg-[#3B82F6]/80 transition-colors duration-150"
+              className="w-full rounded-full bg-[#0284c7]/50 group-hover/col:bg-[#0052cc]/80 transition-colors duration-150"
               style={{
                 height: `${thumb.heightPercent}%`,
                 transform: `translateY(${(thumb.topPercent / thumb.heightPercent) * 100}%)`,

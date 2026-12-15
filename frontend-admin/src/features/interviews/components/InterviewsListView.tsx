@@ -71,19 +71,19 @@ export default function InterviewsListView({
         emptyDescription="Không tìm thấy buổi phỏng vấn nào matching với bộ lọc hiện tại. Thử thay đổi thời gian hoặc từ khóa tìm kiếm."
         emptyIcon={<CalendarIcon className="w-8 h-8 stroke-[1.5]" />}
       >
-        <table className="w-full min-w-[1000px] text-left border-collapse text-xs">
-          <thead className="sticky top-0 z-10 bg-white/80 backdrop-blur-lg border-b border-slate-200/60 shadow-sm">
-            <tr className="text-[11px] font-semibold text-slate-600 uppercase tracking-wider">
-              <th className="px-4 py-3.5 whitespace-nowrap min-w-[210px]">Ứng viên</th>
-              <th className="px-4 py-3.5 whitespace-nowrap min-w-[140px]">Vị trí ứng tuyển</th>
-              <th className="px-4 py-3.5 whitespace-nowrap min-w-[130px]">Phòng ban</th>
-              <th className="px-4 py-3.5 whitespace-nowrap min-w-[165px]">Thời gian</th>
-              <th className="px-4 py-3.5 whitespace-nowrap min-w-[145px]">Người phỏng vấn</th>
-              <th className="px-4 py-3.5 text-left min-w-[185px] whitespace-nowrap">Trạng thái</th>
-              <th className="px-4 py-3.5 text-center w-[84px] whitespace-nowrap">Thao tác</th>
+        <table className="w-full text-left border-collapse text-xs">
+          <thead className="sticky top-0 z-10 bg-[#f4f9ff]/95 backdrop-blur-md border-b border-[#dce8f5] shadow-2xs">
+            <tr className="text-[11px] font-bold text-[#1e3a5f] uppercase tracking-wider">
+              <th className="px-4 py-3.5 whitespace-nowrap">Ứng viên</th>
+              <th className="px-3.5 py-3.5 whitespace-nowrap">Vị trí ứng tuyển</th>
+              <th className="px-3.5 py-3.5 whitespace-nowrap">Phòng ban</th>
+              <th className="px-3.5 py-3.5 whitespace-nowrap">Thời gian</th>
+              <th className="px-3.5 py-3.5 whitespace-nowrap">Người phỏng vấn</th>
+              <th className="px-3.5 py-3.5 text-left whitespace-nowrap">Trạng thái</th>
+              <th className="px-4 py-3.5 text-center w-[76px] whitespace-nowrap">Thao tác</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-200/40">
+          <tbody className="divide-y divide-[#dce8f5]/60">
             {paginatedInterviews.map((item, idx) => (
               <InterviewCard
                 key={item._id}

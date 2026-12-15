@@ -56,7 +56,7 @@ export function InterviewWorkflowStatusBadge({
   // 2. Chờ HR duyệt
   if (confirmationStatus === "WAITING_HR_APPROVAL") {
     return (
-      <span className="px-3 py-1 rounded-full text-[11px] font-bold bg-blue-500/15 text-blue-800 border border-blue-300/60 inline-flex items-center justify-center shrink-0 shadow-2xs backdrop-blur-xs whitespace-nowrap">
+      <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#eff8ff] text-[#0052cc] border border-[#c3daf2] inline-flex items-center justify-center shrink-0 shadow-2xs backdrop-blur-xs whitespace-nowrap">
         <span>Chờ HR duyệt</span>
       </span>
     );
@@ -69,7 +69,7 @@ export function InterviewWorkflowStatusBadge({
     status === InterviewStatus.IN_PROGRESS
   ) {
     return (
-      <span className="px-3 py-1 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-800 border border-emerald-300/80 inline-flex items-center justify-center shrink-0 shadow-2xs backdrop-blur-xs whitespace-nowrap">
+      <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-800 border border-emerald-300/80 inline-flex items-center justify-center shrink-0 shadow-2xs backdrop-blur-xs whitespace-nowrap">
         <span>Đã lên lịch</span>
       </span>
     );
@@ -77,7 +77,7 @@ export function InterviewWorkflowStatusBadge({
 
   // 3. Chờ ứng viên xác nhận (Mặc định khi đang chờ phản hồi từ ứng viên)
   return (
-    <span className="px-3 py-1 rounded-full text-[11px] font-bold bg-purple-500/15 text-purple-800 border border-purple-300/60 inline-flex items-center justify-center shrink-0 shadow-2xs backdrop-blur-xs whitespace-nowrap">
+    <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#e0f2fe] text-[#0284c7] border border-[#bae6fd] inline-flex items-center justify-center shrink-0 shadow-2xs backdrop-blur-xs whitespace-nowrap">
       <span>Chờ ứng viên xác nhận</span>
     </span>
   );

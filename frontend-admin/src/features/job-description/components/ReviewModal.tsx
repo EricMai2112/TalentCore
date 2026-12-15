@@ -70,14 +70,14 @@ export default function ReviewModal({
   };
 
   return createPortal(
-    <div className="fixed inset-0 z-[9999] bg-black/45 backdrop-blur-xs flex items-center justify-center p-4 animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-[9999] bg-[#0b1f3a]/35 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in duration-200">
       <form
         onSubmit={handleFormSubmit}
-        className="bg-white/85 backdrop-blur-2xl rounded-3xl w-full max-w-lg shadow-2xl overflow-hidden border border-white/80 flex flex-col animate-in zoom-in-95 duration-200"
+        className="glass-modal rounded-3xl w-full max-w-lg overflow-hidden flex flex-col animate-in zoom-in-95 duration-200"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="px-6 py-4.5 border-b border-white/60 flex items-center justify-between sticky top-0 bg-white/40 z-10">
+        <div className="px-6 py-4.5 border-b border-[#dce8f5]/80 flex items-center justify-between sticky top-0 bg-white/65 z-10">
           <div className="flex items-center gap-3">
             <div className={`w-9 h-9 rounded-2xl flex items-center justify-center border shadow-2xs ${
               decision === JobStatus.APPROVED 
@@ -87,8 +87,8 @@ export default function ReviewModal({
               {decision === JobStatus.APPROVED ? <Check size={18} /> : <X size={18} />}
             </div>
             <div>
-              <h3 className="text-base font-extrabold text-slate-900">Xét duyệt yêu cầu</h3>
-              <p className="text-xs font-medium text-slate-500 mt-0.5">
+              <h3 className="text-base font-extrabold text-[#0b1f3a]">Xét duyệt yêu cầu</h3>
+              <p className="text-xs font-medium text-[#5b728a] mt-0.5">
                 {decision === JobStatus.APPROVED ? "Phê duyệt yêu cầu tuyển dụng này" : "Từ chối yêu cầu tuyển dụng này"}
               </p>
             </div>
@@ -96,7 +96,7 @@ export default function ReviewModal({
           <button
             type="button"
             onClick={onClose}
-            className="p-2 text-slate-400 hover:text-slate-800 hover:bg-white/80 rounded-xl transition-all cursor-pointer border border-transparent hover:border-white/80"
+            className="p-2 text-[#5b728a] hover:text-[#0b1f3a] hover:bg-[#eff8ff] rounded-xl transition-all cursor-pointer border border-transparent hover:border-[#dce8f5]"
           >
             <X size={18} />
           </button>
@@ -112,29 +112,29 @@ export default function ReviewModal({
           )}
 
           {/* Info Card */}
-          <div className="bg-white/60 border border-white/80 rounded-2xl p-4.5 space-y-3.5 shadow-2xs">
+          <div className="bg-[#eff8ff]/65 border border-[#dce8f5] rounded-2xl p-4.5 space-y-3.5 shadow-2xs">
             <div className="flex justify-between items-baseline gap-4">
-              <span className="text-xs text-slate-500 font-bold uppercase tracking-wider shrink-0">Vị trí</span>
-              <span className="text-sm font-extrabold text-slate-900 truncate">{job.title}</span>
+              <span className="text-xs text-[#5b728a] font-bold uppercase tracking-wider shrink-0">Vị trí</span>
+              <span className="text-sm font-extrabold text-[#0b1f3a] truncate">{job.title}</span>
             </div>
-            <div className="flex justify-between items-baseline gap-4 border-t border-slate-200/60 pt-3">
-              <span className="text-xs text-slate-500 font-bold uppercase tracking-wider shrink-0">Phòng ban</span>
-              <span className="text-sm font-bold text-slate-700 truncate">{deptName}</span>
+            <div className="flex justify-between items-baseline gap-4 border-t border-[#dce8f5] pt-3">
+              <span className="text-xs text-[#5b728a] font-bold uppercase tracking-wider shrink-0">Phòng ban</span>
+              <span className="text-sm font-bold text-[#1e3a5f] truncate">{deptName}</span>
             </div>
-            <div className="flex justify-between items-baseline gap-4 border-t border-slate-200/60 pt-3">
-              <span className="text-xs text-slate-500 font-bold uppercase tracking-wider shrink-0">Người yêu cầu</span>
-              <span className="text-sm font-bold text-slate-700 truncate">{postedByName}</span>
+            <div className="flex justify-between items-baseline gap-4 border-t border-[#dce8f5] pt-3">
+              <span className="text-xs text-[#5b728a] font-bold uppercase tracking-wider shrink-0">Người yêu cầu</span>
+              <span className="text-sm font-bold text-[#1e3a5f] truncate">{postedByName}</span>
             </div>
-            <div className="flex justify-between items-baseline gap-4 border-t border-slate-200/60 pt-3">
-              <span className="text-xs text-slate-500 font-bold uppercase tracking-wider shrink-0">Ngày gửi</span>
-              <span className="text-sm font-bold text-slate-700 truncate">{createdDate}</span>
+            <div className="flex justify-between items-baseline gap-4 border-t border-[#dce8f5] pt-3">
+              <span className="text-xs text-[#5b728a] font-bold uppercase tracking-wider shrink-0">Ngày gửi</span>
+              <span className="text-sm font-bold text-[#1e3a5f] truncate">{createdDate}</span>
             </div>
           </div>
 
           {/* Decision Buttons */}
           <div className="space-y-2">
-            <span className="text-xs font-bold text-slate-600 uppercase tracking-wider block">Quyết định</span>
-            <div className="flex gap-2 bg-slate-100/80 p-1.5 border border-slate-200/70 rounded-2xl">
+            <span className="text-xs font-bold text-[#1e3a5f] uppercase tracking-wider block">Quyết định</span>
+            <div className="flex gap-2 bg-[#f2f7fc] p-1.5 border border-[#dce8f5] rounded-2xl">
               <button
                 type="button"
                 onClick={() => setDecision(JobStatus.APPROVED)}

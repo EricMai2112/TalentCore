@@ -100,8 +100,8 @@ export function CandidateInterviewEvaluationTab({
   if (isLoading) {
     return (
       <div className="py-16 text-center space-y-3 bg-white/40 backdrop-blur-xl border border-white/60 rounded-3xl">
-        <Loader2 size={32} className="animate-spin text-[#3B82F6] mx-auto" />
-        <p className="text-xs font-semibold text-slate-500">Đang tải đánh giá phỏng vấn...</p>
+        <Loader2 size={32} className="animate-spin text-[#0052cc] mx-auto" />
+        <p className="text-xs font-semibold text-[#5b728a]">Đang tải đánh giá phỏng vấn...</p>
       </div>
     )
   }
@@ -110,7 +110,7 @@ export function CandidateInterviewEvaluationTab({
   if (!evaluation || !evaluation.criteriaScores || evaluation.criteriaScores.length === 0) {
     return (
       <div className="p-8 py-12 text-center bg-white/40 backdrop-blur-xl border border-white/60 shadow-xl shadow-blue-500/5 rounded-2xl md:rounded-3xl space-y-3.5">
-        <div className="w-14 h-14 rounded-2xl bg-blue-500/10 text-[#3B82F6] border border-blue-200/80 flex items-center justify-center mx-auto shadow-2xs">
+        <div className="w-14 h-14 rounded-2xl bg-[#eff8ff] text-[#0052cc] border border-[#c3daf2] flex items-center justify-center mx-auto shadow-2xs">
           <ClipboardCheck size={28} />
         </div>
         <div className="space-y-1 max-w-sm mx-auto">
@@ -204,7 +204,7 @@ export function CandidateInterviewEvaluationTab({
           </div>
 
           {/* Right Solid Gradient Overall Score Card */}
-          <div className="md:col-span-4 bg-gradient-to-br from-blue-600 via-indigo-600 to-blue-700 text-white rounded-2xl p-4 text-center shadow-lg shadow-blue-500/20 flex flex-col items-center justify-center relative overflow-hidden border border-white/20">
+          <div className="md:col-span-4 tc-brand-gradient text-white rounded-2xl p-4 text-center shadow-lg shadow-[#0284c7]/25 flex flex-col items-center justify-center relative overflow-hidden border border-white/25">
             <div className="flex items-center gap-1.5 text-[10.5px] font-black uppercase tracking-wider text-blue-100/90 bg-white/15 px-2.5 py-0.5 rounded-full backdrop-blur-md border border-white/20">
               <Award size={12} className="text-amber-300" />
               <span>Điểm Phỏng vấn</span>
@@ -272,14 +272,14 @@ export function CandidateInterviewEvaluationTab({
                       key={num}
                       className={`w-7 h-7 rounded-xl border text-[11px] font-extrabold flex items-center justify-center ${
                         num <= item.score
-                          ? 'bg-[#3B82F6] border-[#3B82F6] text-white shadow-2xs'
-                          : 'bg-slate-50 border-slate-200/80 text-slate-400 opacity-60'
+                          ? 'tc-brand-gradient border-transparent text-white shadow-2xs'
+                          : 'bg-[#f2f7fc] border-[#dce8f5] text-[#5b728a] opacity-60'
                       }`}
                     >
                       {num}
                     </span>
                   ))}
-                  <span className="ml-1 text-xs font-extrabold text-[#3B82F6] min-w-[28px] text-right">
+                  <span className="ml-1 text-xs font-extrabold text-[#0052cc] min-w-[28px] text-right">
                     {item.score}/5
                   </span>
                 </div>

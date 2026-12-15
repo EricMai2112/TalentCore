@@ -106,29 +106,29 @@ export default function EditUserModal({
     <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4">
       {/* Full Backdrop */}
       <div
-        className="fixed inset-0 bg-slate-950/45 backdrop-blur-xs transition-opacity animate-in fade-in duration-200"
+        className="fixed inset-0 bg-[#0b1f3a]/35 backdrop-blur-sm transition-opacity animate-in fade-in duration-200"
         onClick={onClose}
       />
 
       <div
-        className="relative bg-white/95 backdrop-blur-2xl rounded-3xl w-full max-w-md shadow-2xl shadow-blue-500/10 border border-white/90 overflow-hidden flex flex-col max-h-[90vh] z-10 text-slate-900 animate-in zoom-in-95 duration-200"
+        className="glass-modal relative rounded-3xl w-full max-w-md overflow-hidden flex flex-col max-h-[90vh] z-10 text-[#0b1f3a] animate-in zoom-in-95 duration-200"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between sticky top-0 bg-white/80 z-10 shrink-0">
+        <div className="px-6 py-4 border-b border-[#dce8f5]/80 flex items-center justify-between sticky top-0 bg-white/60 z-10 shrink-0">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-500 text-white flex items-center justify-center shrink-0 shadow-md shadow-blue-500/20">
+            <div className="tc-brand-gradient w-10 h-10 rounded-2xl text-white flex items-center justify-center shrink-0 shadow-md shadow-[#0052cc]/20">
               <UserCog size={18} />
             </div>
             <div>
-              <h3 className="text-base font-bold text-slate-900">Chỉnh sửa người dùng</h3>
-              <p className="text-xs text-slate-500 truncate max-w-[220px]">{user.email}</p>
+              <h3 className="text-base font-extrabold text-[#0b1f3a]">Chỉnh sửa người dùng</h3>
+              <p className="text-xs text-[#5b728a] truncate max-w-[220px]">{user.email}</p>
             </div>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="p-2 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-xl transition-colors cursor-pointer"
+            className="p-2 text-[#5b728a] hover:text-[#0b1f3a] hover:bg-[#eff8ff] rounded-xl transition-colors cursor-pointer"
           >
             <X size={18} />
           </button>
@@ -200,12 +200,12 @@ export default function EditUserModal({
         </form>
 
         {/* Footer */}
-        <div className="px-6 py-4 border-t border-slate-100 bg-slate-50/80 backdrop-blur-md flex items-center justify-end gap-3 sticky bottom-0 z-10 shrink-0">
+        <div className="px-6 py-4 border-t border-[#dce8f5]/80 bg-white/60 backdrop-blur-md flex items-center justify-end gap-3 sticky bottom-0 z-10 shrink-0">
           <button
             type="button"
             onClick={onClose}
             disabled={isSubmitting}
-            className="px-4 py-2 border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-bold text-xs sm:text-sm rounded-xl transition-all shadow-3xs cursor-pointer disabled:opacity-50"
+            className="px-4 py-2 border border-[#dce8f5] bg-white hover:bg-[#eff8ff] text-[#3b526b] font-bold text-xs sm:text-sm rounded-xl transition-all shadow-3xs cursor-pointer disabled:opacity-50"
           >
             Hủy
           </button>
@@ -213,7 +213,7 @@ export default function EditUserModal({
             type="button"
             onClick={handleSubmit}
             disabled={isSubmitting}
-            className="flex items-center gap-1.5 px-5 py-2 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 disabled:opacity-50 text-white font-bold text-xs sm:text-sm rounded-xl transition-all shadow-md shadow-blue-500/20 cursor-pointer"
+            className="tc-btn-primary flex items-center gap-1.5 px-5 py-2 disabled:opacity-50 text-white font-bold text-xs sm:text-sm rounded-xl transition-all cursor-pointer"
           >
             {isSubmitting ? <Loader2 size={16} className="animate-spin" /> : <Check size={16} />}
             <span>Lưu thay đổi</span>

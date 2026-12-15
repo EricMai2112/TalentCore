@@ -8,7 +8,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 
 export const metadata: Metadata = {
-  title: "Quản lý ứng viên | TalentCore Admin",
+  title: "Quản lý Ứng viên",
   description: "Quản lý và theo dõi toàn bộ ứng viên đang trong quy trình tuyển dụng",
 };
 

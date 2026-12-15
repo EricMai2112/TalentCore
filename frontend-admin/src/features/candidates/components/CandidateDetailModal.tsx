@@ -135,37 +135,40 @@ export default function CandidateDetailModal({
 
       {/* Slide-over Right Drawer with Slide-In (Right to Left) and Slide-Out (Left to Right) Animation */}
       <div
-        className={`relative w-full max-w-2xl lg:max-w-3xl xl:max-w-4xl h-full bg-white/95 backdrop-blur-2xl shadow-2xl shadow-blue-500/10 flex flex-col z-10 text-slate-900 border-l border-white/60 transition-transform duration-300 ease-out ${
+        role="dialog"
+        aria-modal="true"
+        aria-label="Chi tiết hồ sơ ứng viên"
+        className={`relative w-full max-w-2xl lg:max-w-3xl xl:max-w-4xl h-full bg-white/95 backdrop-blur-2xl shadow-2xl shadow-[#0284c7]/10 flex flex-col z-10 text-[#0b1f3a] border-l border-white/75 transition-transform duration-300 ease-out ${
           isOpen ? 'translate-x-0' : 'translate-x-full'
         }`}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Header */}
-        <div className="px-6 py-5 border-b border-white/60 bg-blue-500/5 flex items-start justify-between gap-4 shrink-0">
+        <div className="px-6 py-5 border-b border-[#dce8f5]/85 bg-gradient-to-r from-[#eff8ff]/90 via-white/80 to-white/90 flex items-start justify-between gap-4 shrink-0">
           <div className="flex items-start gap-4">
-            <div className="w-13 h-13 rounded-2xl bg-[#3B82F6] text-white font-extrabold text-xl flex items-center justify-center shadow-md shadow-blue-500/20 shrink-0">
+            <div className="w-13 h-13 rounded-2xl tc-brand-gradient text-white font-extrabold text-xl flex items-center justify-center shadow-md shadow-[#0284c7]/25 shrink-0">
               {initial}
             </div>
             <div className="space-y-1">
               <div className="flex items-center gap-2.5 flex-wrap">
-                <h3 className="text-xl font-bold text-slate-900 leading-tight">{name}</h3>
-                <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-blue-500/15 text-[#3B82F6] border border-blue-300/40">
+                <h3 className="text-xl font-extrabold text-[#0b1f3a] leading-tight">{name}</h3>
+                <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#eff8ff] text-[#0052cc] border border-[#c3daf2]">
                   {deptName}
                 </span>
                 {candidate?.currentLevel && (
-                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-700">
+                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#f2f7fc] text-[#1e3a5f] border border-[#dce8f5]">
                     {candidate.currentLevel}
                   </span>
                 )}
               </div>
-              <p className="text-xs font-semibold text-indigo-600">{headline}</p>
-              <p className="text-xs text-slate-500 flex items-center gap-1.5 pt-0.5">
-                <Briefcase size={13} className="text-slate-400" />
+              <p className="text-xs font-bold text-[#0284c7]">{headline}</p>
+              <p className="text-xs text-[#5b728a] flex items-center gap-1.5 pt-0.5">
+                <Briefcase size={13} className="text-[#0284c7]" />
                 <span>
-                  Ứng tuyển: <strong className="text-slate-700">{job?.title}</strong>
+                  Ứng tuyển: <strong className="text-[#1e3a5f]">{job?.title}</strong>
                 </span>
                 <span>•</span>
-                <Calendar size={13} className="text-slate-400" />
+                <Calendar size={13} className="text-[#0284c7]" />
                 <span>
                   {renderApp.appliedAt
                     ? new Date(renderApp.appliedAt).toLocaleDateString('vi-VN')
@@ -187,7 +190,7 @@ export default function CandidateDetailModal({
                 }
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-blue-200 bg-blue-50 text-blue-700 text-xs font-bold hover:bg-blue-100 transition-colors shadow-xs"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#c3daf2] bg-[#eff8ff] text-[#0052cc] text-xs font-bold hover:bg-[#e0f2fe] transition-colors shadow-2xs"
                 title="Mở hoặc tải về tệp CV gốc ứng viên đã nộp"
               >
                 <FileText size={14} />
@@ -198,7 +201,7 @@ export default function CandidateDetailModal({
             <button
               type="button"
               onClick={handleClose}
-              className="p-2 text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 rounded-xl transition-colors cursor-pointer"
+              className="p-2 text-[#5b728a] hover:text-[#0b1f3a] hover:bg-[#eff8ff] rounded-xl transition-colors cursor-pointer"
               title="Đóng bảng chi tiết"
             >
               <X size={20} />
@@ -207,14 +210,14 @@ export default function CandidateDetailModal({
         </div>
 
         {/* Tab Navigation */}
-        <div className="px-6 border-b border-slate-200 bg-white flex items-center gap-2 shrink-0 overflow-x-auto">
+        <div className="px-6 border-b border-[#dce8f5] bg-white/85 flex items-center gap-2 shrink-0 overflow-x-auto">
           <button
             type="button"
             onClick={() => setActiveTab('overview')}
             className={`py-3 px-3.5 text-xs font-bold border-b-2 transition-all flex items-center gap-2 cursor-pointer whitespace-nowrap ${
               activeTab === 'overview'
-                ? 'border-indigo-600 text-indigo-600 bg-indigo-50/30'
-                : 'border-transparent text-slate-500 hover:text-slate-800'
+                ? 'border-[#0052cc] text-[#0052cc] bg-[#eff8ff]/60'
+                : 'border-transparent text-[#5b728a] hover:text-[#0b1f3a]'
             }`}
           >
             <LayoutDashboard size={15} />
@@ -233,8 +236,8 @@ export default function CandidateDetailModal({
             onClick={() => setActiveTab('evaluation')}
             className={`py-3 px-3.5 text-xs font-bold border-b-2 transition-all flex items-center gap-2 cursor-pointer whitespace-nowrap ${
               activeTab === 'evaluation'
-                ? 'border-indigo-600 text-indigo-600 bg-indigo-50/30'
-                : 'border-transparent text-slate-500 hover:text-slate-800'
+                ? 'border-[#0052cc] text-[#0052cc] bg-[#eff8ff]/60'
+                : 'border-transparent text-[#5b728a] hover:text-[#0b1f3a]'
             }`}
           >
             <ClipboardCheck size={15} />
@@ -246,8 +249,8 @@ export default function CandidateDetailModal({
             onClick={() => setActiveTab('profile')}
             className={`py-3 px-3.5 text-xs font-bold border-b-2 transition-all flex items-center gap-2 cursor-pointer whitespace-nowrap ${
               activeTab === 'profile'
-                ? 'border-indigo-600 text-indigo-600 bg-indigo-50/30'
-                : 'border-transparent text-slate-500 hover:text-slate-800'
+                ? 'border-[#0052cc] text-[#0052cc] bg-[#eff8ff]/60'
+                : 'border-transparent text-[#5b728a] hover:text-[#0b1f3a]'
             }`}
           >
             <FileText size={15} />
@@ -264,8 +267,8 @@ export default function CandidateDetailModal({
               <div className="p-4 sm:p-5 bg-white border border-slate-200/90 rounded-2xl shadow-xs flex items-center justify-between gap-4">
                 <div className="space-y-2">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="px-2.5 py-1 bg-indigo-50 text-indigo-700 rounded-lg text-xs font-bold flex items-center gap-1.5 border border-indigo-100">
-                      <Sparkles size={13} className="text-indigo-600" />
+                    <span className="px-2.5 py-1 bg-[#eff8ff] text-[#0052cc] rounded-lg text-xs font-bold flex items-center gap-1.5 border border-[#c3daf2]">
+                      <Sparkles size={13} className="text-[#0052cc]" />
                       AI Match Score
                     </span>
                     {isMissingMandatory ? (
@@ -469,8 +472,8 @@ export default function CandidateDetailModal({
           {activeTab === 'profile' && (
             <div className="max-w-4xl mx-auto bg-white border border-slate-200/90 rounded-2xl shadow-sm overflow-hidden text-slate-800">
               {/* 1. Header: Tên và vị trí ở đầu tiên, Thông tin & Mạng xã hội ở dưới */}
-              <div className="p-6 sm:p-8 bg-gradient-to-r from-slate-900 via-slate-800 to-indigo-950 text-white relative overflow-hidden">
-                <div className="absolute top-0 right-0 -mt-10 -mr-10 w-52 h-52 bg-indigo-500/10 rounded-full blur-2xl pointer-events-none" />
+              <div className="p-6 sm:p-8 bg-gradient-to-r from-[#0b1f3a] via-[#1e3a5f] to-[#0052cc] text-white relative overflow-hidden">
+                <div className="absolute top-0 right-0 -mt-10 -mr-10 w-52 h-52 bg-[#06b6d4]/15 rounded-full blur-2xl pointer-events-none" />
 
                 <div className="relative z-10 space-y-4">
                   {/* Tên và vị trí */}
@@ -478,8 +481,8 @@ export default function CandidateDetailModal({
                     <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
                       {name}
                     </h3>
-                    <p className="text-indigo-200 font-semibold text-sm sm:text-base flex items-center gap-2">
-                      <Briefcase size={16} className="text-indigo-300 shrink-0" />
+                    <p className="text-sky-200 font-semibold text-sm sm:text-base flex items-center gap-2">
+                      <Briefcase size={16} className="text-cyan-300 shrink-0" />
                       <span>{job?.title || headline || 'Ứng viên chuyên nghiệp'}</span>
                     </p>
                   </div>
@@ -487,16 +490,16 @@ export default function CandidateDetailModal({
                   {/* Thông tin liên hệ & Mạng xã hội ở dưới */}
                   <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-3 border-t border-white/15 text-xs text-slate-200">
                     <div className="flex items-center gap-2">
-                      <Mail size={13} className="text-indigo-300 shrink-0" />
+                      <Mail size={13} className="text-cyan-300 shrink-0" />
                       <span>{email}</span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <Phone size={13} className="text-indigo-300 shrink-0" />
+                      <Phone size={13} className="text-cyan-300 shrink-0" />
                       <span>{phone}</span>
                     </div>
                     {address && (
                       <div className="flex items-center gap-2">
-                        <MapPin size={13} className="text-indigo-300 shrink-0" />
+                        <MapPin size={13} className="text-cyan-300 shrink-0" />
                         <span>{address}</span>
                       </div>
                     )}

@@ -39,26 +39,26 @@ export default function CandidateOverviewBanner({
   }
 
   return (
-    <div className="p-4 border shadow-xl sm:p-5 bg-white/40 backdrop-blur-xl border-white/60 shadow-blue-500/5 rounded-2xl md:rounded-3xl">
+    <div className="p-4 border shadow-lg sm:p-5 bg-white/65 backdrop-blur-xl border-white/85 rounded-2xl md:rounded-3xl">
       <div className="grid items-center grid-cols-1 gap-4 md:grid-cols-12">
         {/* Candidate Profile Avatar & Name */}
         <div className="md:col-span-5 flex items-center gap-3.5">
-          <div className="w-12 h-12 rounded-2xl font-black bg-gradient-to-br from-[#3B82F6] to-indigo-600 text-white border-2 border-white shadow-md flex items-center justify-center shrink-0 text-base">
+          <div className="w-12 h-12 rounded-2xl font-black tc-brand-gradient text-white border-2 border-white shadow-md flex items-center justify-center shrink-0 text-base">
             {getInitials(candName || '')}
           </div>
           <div className="min-w-0 space-y-1">
-            <h2 className="text-base font-extrabold truncate text-slate-900">{candName}</h2>
-            <p className="text-xs font-medium text-slate-500 truncate flex items-center gap-1.5">
+            <h2 className="text-base font-extrabold truncate text-[#0b1f3a]">{candName}</h2>
+            <p className="text-xs font-medium text-[#5b728a] truncate flex items-center gap-1.5">
               <span>{candEmail}</span>
               <span>•</span>
               <span>{candPhone}</span>
             </p>
             <div className="flex items-center gap-1.5 pt-0.5 flex-wrap">
-              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-blue-50 text-blue-700 border border-blue-200/80 flex items-center gap-1 shadow-2xs">
+              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-[#eff8ff] text-[#0052cc] border border-[#c3daf2] flex items-center gap-1 shadow-2xs">
                 <Briefcase size={11} />
                 {jobTitle}
               </span>
-              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 text-slate-700 border border-slate-200 flex items-center gap-1 shadow-2xs">
+              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-[#f2f7fc] text-[#1e3a5f] border border-[#dce8f5] flex items-center gap-1 shadow-2xs">
                 <Building2 size={11} />
                 {deptName}
               </span>
@@ -67,9 +67,9 @@ export default function CandidateOverviewBanner({
         </div>
 
         {/* Interview Details */}
-        <div className="md:col-span-4 border-t md:border-t-0 md:border-l border-slate-200/60 md:pl-4 space-y-1.5 text-xs text-slate-600 font-medium">
-          <div className="flex items-center gap-2 font-bold text-slate-800">
-            <Calendar size={13} className="text-[#3B82F6]" />
+        <div className="md:col-span-4 border-t md:border-t-0 md:border-l border-[#dce8f5] md:pl-4 space-y-1.5 text-xs text-[#3b526b] font-medium">
+          <div className="flex items-center gap-2 font-bold text-[#0b1f3a]">
+            <Calendar size={13} className="text-[#0052cc]" />
             <span>
               Ngày: {interview.date ? new Date(interview.date).toLocaleDateString('vi-VN') : 'N/A'}
             </span>
@@ -89,7 +89,7 @@ export default function CandidateOverviewBanner({
         </div>
 
         {/* Overall Score Redesigned Solid Gradient Glass Card */}
-        <div className="md:col-span-3 bg-gradient-to-br from-blue-600 via-indigo-600 to-blue-700 text-white rounded-2xl p-3.5 text-center shadow-lg shadow-blue-500/20 flex flex-col items-center justify-center relative overflow-hidden group border border-white/20">
+        <div className="md:col-span-3 tc-brand-gradient text-white rounded-2xl p-3.5 text-center shadow-lg shadow-[#0284c7]/25 flex flex-col items-center justify-center relative overflow-hidden group border border-white/25">
           <div className="absolute w-20 h-20 transition-all rounded-full pointer-events-none -right-6 -bottom-6 bg-white/10 blur-lg group-hover:scale-125" />
           <div className="flex items-center gap-1.5 text-[10.5px] font-black uppercase tracking-wider text-blue-100/90 bg-white/15 px-2.5 py-0.5 rounded-full backdrop-blur-md border border-white/20">
             <Award size={12} className="text-amber-300" />

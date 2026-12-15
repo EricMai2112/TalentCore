@@ -53,19 +53,21 @@ export default function GlassModal({
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 overflow-y-auto">
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-slate-900/40 backdrop-blur-md transition-opacity animate-in fade-in duration-200"
+        className="fixed inset-0 bg-[#0b1f3a]/35 backdrop-blur-md transition-opacity animate-in fade-in duration-200"
         onClick={onClose}
       />
 
       {/* Modal Dialog */}
       <div
-        className={`relative w-full ${maxWidthClasses[maxWidth]} bg-white/80 backdrop-blur-2xl border border-white/90 rounded-3xl shadow-2xl shadow-purple-500/10 z-10 p-6 overflow-hidden animate-in fade-in zoom-in-95 duration-200`}
+        role="dialog"
+        aria-modal="true"
+        className={`relative w-full ${maxWidthClasses[maxWidth]} bg-white/88 backdrop-blur-2xl border border-white/90 rounded-3xl shadow-[0_24px_60px_-12px_rgba(11,31,58,0.20)] z-10 p-6 overflow-hidden animate-in fade-in zoom-in-95 duration-200`}
       >
         {/* Header */}
         {(title || showCloseButton) && (
-          <div className="flex items-center justify-between pb-4 mb-4 border-b border-slate-200/60">
+          <div className="flex items-center justify-between pb-4 mb-4 border-b border-[#dce8f5]/80">
             {typeof title === 'string' ? (
-              <h3 className="text-lg font-bold text-slate-900">{title}</h3>
+              <h3 className="text-lg font-bold text-[#0b1f3a]">{title}</h3>
             ) : (
               title
             )}
@@ -74,7 +76,7 @@ export default function GlassModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="p-1.5 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-full transition-all cursor-pointer"
+                className="p-1.5 text-[#5b728a] hover:text-[#0b1f3a] hover:bg-[#eff8ff] rounded-xl transition-all cursor-pointer"
               >
                 <X size={18} />
               </button>

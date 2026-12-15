@@ -4,7 +4,7 @@ import { jobDescriptionApi } from "@/src/features/job-description/services/job-d
 import { kanbanApi } from "@/src/features/kanban/services/kanban.api";
 
 export const metadata: Metadata = {
-  title: "Kanban Tuyển dụng | TalentCore ATS",
+  title: "Kanban Tuyển dụng",
   description: "Theo dõi và quản lý ứng viên qua từng vòng phỏng vấn chuyên nghiệp.",
 };
 

@@ -73,23 +73,23 @@ export function InterviewGroupPopoverModal({
   })()
 
   const modalContent = (
-    <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-xs animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-[#0b1f3a]/35 backdrop-blur-sm animate-in fade-in duration-200">
       <div
-        className="w-full max-w-xl bg-white/90 backdrop-blur-2xl border border-white/90 rounded-3xl shadow-2xl shadow-blue-900/20 overflow-hidden flex flex-col max-h-[85vh] animate-in zoom-in-95 duration-200"
+        className="w-full max-w-xl glass-modal rounded-3xl overflow-hidden flex flex-col max-h-[85vh] animate-in zoom-in-95 duration-200"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Header */}
-        <div className="flex items-center justify-between gap-3 px-5 py-4 border-b border-slate-200/60 bg-gradient-to-r from-blue-50/70 via-indigo-50/40 to-white">
+        <div className="flex items-center justify-between gap-3 px-5 py-4 border-b border-[#dce8f5]/80 bg-gradient-to-r from-[#eff8ff]/90 via-white/80 to-white/90">
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="p-2 bg-blue-500/15 text-[#3B82F6] rounded-xl border border-blue-400/30 shrink-0">
+            <div className="p-2 bg-[#eff8ff] text-[#0052cc] rounded-xl border border-[#c3daf2] shrink-0">
               <Layers size={18} />
             </div>
             <div className="min-w-0">
               <div className="flex items-center gap-2">
-                <h3 className="text-base font-extrabold leading-snug text-slate-900">
+                <h3 className="text-base font-extrabold leading-snug text-[#0b1f3a]">
                   Lịch phỏng vấn cùng khung giờ
                 </h3>
-                <span className="px-2 py-0.5 bg-blue-600 text-white text-[11px] font-black rounded-full shadow-2xs shrink-0">
+                <span className="px-2 py-0.5 tc-brand-gradient text-white text-[11px] font-black rounded-full shadow-2xs shrink-0">
                   {cluster.items.length} buổi
                 </span>
               </div>
@@ -176,7 +176,7 @@ export function InterviewGroupPopoverModal({
                         onClose()
                         router.push(`/interviews/${item._id}/evaluate`)
                       }}
-                      className="px-3 py-1.5 bg-[#3B82F6] hover:bg-blue-600 text-white font-bold text-xs rounded-xl shadow-xs hover:shadow transition-all flex items-center gap-1 shrink-0 cursor-pointer"
+                      className="tc-btn-primary px-3 py-1.5 font-bold text-xs rounded-xl flex items-center gap-1 shrink-0 cursor-pointer"
                     >
                       <span>Vào đánh giá</span>
                       <ChevronRight size={13} />

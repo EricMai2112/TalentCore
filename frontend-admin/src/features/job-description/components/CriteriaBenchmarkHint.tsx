@@ -23,20 +23,20 @@ export default function CriteriaBenchmarkHint({
     : positionTitle || 'Vị trí này'
 
   return (
-    <div className="p-4 bg-blue-50/70 backdrop-blur-md border border-blue-200/80 rounded-2xl flex items-start gap-3.5 text-xs text-slate-800 shadow-2xs">
-      <div className="p-2 bg-blue-500/15 text-[#3B82F6] rounded-xl shrink-0 mt-0.5">
+    <div className="p-4 bg-[#eff8ff]/80 backdrop-blur-md border border-[#c3daf2] rounded-2xl flex items-start gap-3.5 text-xs text-[#0b1f3a] shadow-2xs">
+      <div className="p-2 bg-[#0052cc]/10 text-[#0052cc] rounded-xl shrink-0 mt-0.5">
         <Info size={16} />
       </div>
       <div className="space-y-1">
-        <span className="font-extrabold uppercase tracking-wider block text-[#3B82F6] text-[11px]">
+        <span className="font-extrabold uppercase tracking-wider block text-[#0052cc] text-[11px]">
           Gợi ý chuẩn Tham chiếu
         </span>
-        <p className="text-slate-700 text-xs leading-relaxed font-medium">
-          Đối với vị trí <strong className="text-slate-900 font-bold">{titleToShow}</strong>:
+        <p className="text-[#3b526b] text-xs leading-relaxed font-medium">
+          Đối với vị trí <strong className="text-[#0b1f3a] font-bold">{titleToShow}</strong>:
           Thường dành <strong className="text-rose-600 font-bold">50% - 70% tổng trọng số</strong>{' '}
           cho nhóm tiêu chí <span className="text-rose-600 font-bold">🔴 Bắt buộc</span>,{' '}
-          <strong className="text-[#3B82F6] font-bold">20% - 35%</strong> cho nhóm{' '}
-          <span className="text-[#3B82F6] font-bold">🔵 Ưu tiên</span> và phần còn lại cho tiêu chí.
+          <strong className="text-[#0052cc] font-bold">20% - 35%</strong> cho nhóm{' '}
+          <span className="text-[#0052cc] font-bold">🔵 Ưu tiên</span> và phần còn lại cho tiêu chí.
         </p>
       </div>
     </div>

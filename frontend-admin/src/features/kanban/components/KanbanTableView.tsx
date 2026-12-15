@@ -81,9 +81,9 @@ export default function KanbanTableView({
       return <ArrowUpDown size={13} className="text-slate-400 shrink-0" />;
     }
     return sortOrder === "asc" ? (
-      <ArrowUp size={13} className="text-indigo-600 shrink-0" />
+      <ArrowUp size={13} className="text-[#0052cc] shrink-0" />
     ) : (
-      <ArrowDown size={13} className="text-indigo-600 shrink-0" />
+      <ArrowDown size={13} className="text-[#0052cc] shrink-0" />
     );
   };
 
@@ -157,50 +157,50 @@ export default function KanbanTableView({
         heightClass="flex-1 min-h-0"
       >
         <table className="w-full text-xs text-left border-collapse min-w-[900px]">
-          <thead className="sticky top-0 z-10 border-b shadow-sm bg-white/85 backdrop-blur-lg border-slate-200/60">
-            <tr className="text-[11px] font-semibold text-slate-600 uppercase tracking-wider">
-              <th className="px-5 py-3.5">Ứng viên</th>
-              <th className="px-4 py-3.5 text-center">
+          <thead className="sticky top-0 z-10 border-b shadow-2xs bg-[#f4f9ff]/95 backdrop-blur-md border-[#dce8f5]">
+            <tr className="text-[11px] font-bold text-[#1e3a5f] uppercase tracking-wider">
+              <th className="px-5 py-3.5 whitespace-nowrap">Ứng viên</th>
+              <th className="px-4 py-3.5 text-center whitespace-nowrap">
                 <button
                   type="button"
                   onClick={() => handleToggleSort("aiScore")}
-                  className="inline-flex items-center gap-1 hover:text-indigo-600 transition-colors cursor-pointer uppercase"
+                  className="inline-flex items-center gap-1 hover:text-[#0052cc] transition-colors cursor-pointer uppercase"
                 >
                   <span>Điểm AI</span>
                   {renderSortIcon("aiScore")}
                 </button>
               </th>
-              <th className="px-4 py-3.5 text-center">
+              <th className="px-4 py-3.5 text-center whitespace-nowrap">
                 <button
                   type="button"
                   onClick={() => handleToggleSort("criteria")}
-                  className="inline-flex items-center gap-1 hover:text-indigo-600 transition-colors cursor-pointer uppercase"
+                  className="inline-flex items-center gap-1 hover:text-[#0052cc] transition-colors cursor-pointer uppercase"
                 >
                   <span>Tiêu chí đạt</span>
                   {renderSortIcon("criteria")}
                 </button>
               </th>
-              <th className="px-4 py-3.5">
+              <th className="px-4 py-3.5 whitespace-nowrap">
                 <button
                   type="button"
                   onClick={() => handleToggleSort("appliedAt")}
-                  className="inline-flex items-center gap-1 hover:text-indigo-600 transition-colors cursor-pointer uppercase"
+                  className="inline-flex items-center gap-1 hover:text-[#0052cc] transition-colors cursor-pointer uppercase"
                 >
                   <span>Ngày ứng tuyển</span>
                   {renderSortIcon("appliedAt")}
                 </button>
               </th>
-              <th className="px-4 py-3.5 min-w-[175px]">
+              <th className="px-4 py-3.5 min-w-[175px] whitespace-nowrap">
                 <button
                   type="button"
                   onClick={() => handleToggleSort("stage")}
-                  className="inline-flex items-center gap-1 hover:text-indigo-600 transition-colors cursor-pointer uppercase"
+                  className="inline-flex items-center gap-1 hover:text-[#0052cc] transition-colors cursor-pointer uppercase"
                 >
                   <span>Giai đoạn</span>
                   {renderSortIcon("stage")}
                 </button>
               </th>
-              <th className="px-5 py-3.5 text-right">Thao tác</th>
+              <th className="px-5 py-3.5 text-right whitespace-nowrap">Thao tác</th>
             </tr>
           </thead>
 
@@ -225,7 +225,7 @@ export default function KanbanTableView({
               const stageColor =
                 isRejected || isInterviewCancelled
                   ? "#f43f5e"
-                  : effectiveStage?.color || "#6366f1";
+                  : effectiveStage?.color || "#0052cc";
               const isStageLocked = isRejected || isInterviewCancelled;
 
               return (
@@ -250,7 +250,7 @@ export default function KanbanTableView({
                             className={`text-[13px] font-bold truncate transition-colors ${
                               isStageLocked
                                 ? "text-slate-500 line-through decoration-slate-400"
-                                : "text-slate-900 group-hover:text-[#3B82F6]"
+                                : "text-[#0b1f3a] group-hover:text-[#0052cc]"
                             }`}
                             title={name}
                           >
@@ -376,10 +376,10 @@ export default function KanbanTableView({
                           <button
                             type="button"
                             onClick={() => onCreateInterview(app)}
-                            className="px-2.5 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200/90 font-bold text-[11px] inline-flex items-center gap-1 transition-colors shadow-2xs cursor-pointer shrink-0"
+                            className="px-2.5 py-1.5 rounded-xl bg-[#eff8ff] hover:bg-[#e0f2fe] text-[#0052cc] border border-[#c3daf2] font-bold text-[11px] inline-flex items-center gap-1 transition-colors shadow-2xs cursor-pointer shrink-0"
                             title="Tạo Lịch Phỏng Vấn"
                           >
-                            <CalendarPlus size={13} className="text-indigo-600" />
+                            <CalendarPlus size={13} className="text-[#0052cc]" />
                             <span>Tạo lịch PV</span>
                           </button>
                         )

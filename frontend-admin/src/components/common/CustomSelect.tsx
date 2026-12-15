@@ -152,10 +152,10 @@ export default function CustomSelect({
     <div
       ref={dropdownRef}
       style={menuStyle}
-      className="fixed z-[99999] bg-white/95 border border-white/80 rounded-2xl shadow-xl shadow-blue-500/10 p-1.5 space-y-1 animate-in fade-in zoom-in-95 duration-150 max-h-60 overflow-y-auto"
+      className="fixed z-[99999] bg-white/95 backdrop-blur-xl border border-[#dce8f5] rounded-2xl shadow-xl shadow-[#0284c7]/10 p-1.5 space-y-1 animate-in fade-in zoom-in-95 duration-150 max-h-60 overflow-y-auto"
     >
       {options.length === 0 ? (
-        <div className="p-3 text-center text-xs text-slate-400 font-medium">
+        <div className="p-3 text-center text-xs text-[#5b728a] font-medium">
           Không có lựa chọn nào.
         </div>
       ) : (
@@ -170,19 +170,19 @@ export default function CustomSelect({
               }}
               className={`p-2 rounded-xl text-xs font-semibold transition-all cursor-pointer flex items-center justify-between ${
                 isSelected
-                  ? 'bg-[#3B82F6]/10 text-[#3B82F6] font-bold'
-                  : 'hover:bg-slate-100/70 text-slate-800'
+                  ? 'bg-[#0052cc]/10 text-[#0052cc] font-bold'
+                  : 'hover:bg-sky-50/80 text-[#0b1f3a]'
               }`}
             >
               <div className="min-w-0 pr-2">
                 <span className="block truncate">{opt.label}</span>
                 {opt.subLabel && (
-                  <span className="text-[11px] text-slate-400 font-medium block truncate mt-0.5">
+                  <span className="text-[11px] text-[#5b728a] font-medium block truncate mt-0.5">
                     {opt.subLabel}
                   </span>
                 )}
               </div>
-              {isSelected && <Check size={16} className="text-[#3B82F6] shrink-0" />}
+              {isSelected && <Check size={16} className="text-[#0052cc] shrink-0" />}
             </div>
           )
         })
@@ -198,7 +198,7 @@ export default function CustomSelect({
       ref={containerRef}
     >
       {label && (
-        <label className="text-xs font-semibold text-slate-700 uppercase tracking-wider block">
+        <label className="text-xs font-semibold text-[#1e3a5f] uppercase tracking-wider block">
           {label} {required && <span className="text-rose-500">*</span>}
         </label>
       )}
@@ -216,8 +216,8 @@ export default function CustomSelect({
             disabled || isLocked
               ? 'bg-slate-100/70 text-slate-400 border-slate-200/80 cursor-not-allowed opacity-75'
               : isOpen
-                ? 'bg-white text-slate-900 border-[#3B82F6] ring-4 ring-[#3B82F6]/15 shadow-sm'
-                : 'bg-white/80 backdrop-blur-md text-slate-800 border-slate-200/90 hover:bg-white hover:border-[#3B82F6]/60 focus:bg-white'
+                ? 'bg-white text-[#0b1f3a] border-[#0284c7] ring-4 ring-sky-500/15 shadow-sm'
+                : 'bg-white/85 backdrop-blur-md text-[#0b1f3a] border-[#dce8f5] hover:bg-white hover:border-[#0284c7]/60 focus:bg-white'
           } ${error ? 'border-rose-400 ring-4 ring-rose-500/10' : ''} cursor-pointer`}
         >
           <div
@@ -225,10 +225,10 @@ export default function CustomSelect({
               centerText ? 'justify-center' : ''
             }`}
           >
-            {icon && <span className="text-[#3B82F6] shrink-0">{icon}</span>}
+            {icon && <span className="text-[#0052cc] shrink-0">{icon}</span>}
             <span
               className={`block truncate ${centerText ? 'w-full text-center' : ''} ${
-                !selectedOption && placeholder ? 'text-slate-400 font-medium' : 'text-slate-900'
+                !selectedOption && placeholder ? 'text-slate-400 font-medium' : 'text-[#0b1f3a]'
               }`}
             >
               {displayLabel}
@@ -241,7 +241,7 @@ export default function CustomSelect({
             ) : (
               <ChevronDown
                 size={18}
-                className={`text-[#3B82F6] transition-transform duration-200 ${
+                className={`text-[#0052cc] transition-transform duration-200 ${
                   isOpen ? 'rotate-180' : ''
                 }`}
               />

@@ -98,29 +98,29 @@ export default function CreateUserModal({
     <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4">
       {/* Full Backdrop */}
       <div
-        className="fixed inset-0 bg-slate-950/45 backdrop-blur-xs transition-opacity animate-in fade-in duration-200"
+        className="fixed inset-0 bg-[#0b1f3a]/35 backdrop-blur-sm transition-opacity animate-in fade-in duration-200"
         onClick={onClose}
       />
 
       <div
-        className="relative bg-white/95 backdrop-blur-2xl rounded-3xl w-full max-w-lg shadow-2xl shadow-blue-500/10 border border-white/90 overflow-hidden flex flex-col max-h-[90vh] z-10 text-slate-900 animate-in zoom-in-95 duration-200"
+        className="glass-modal relative rounded-3xl w-full max-w-lg overflow-hidden flex flex-col max-h-[90vh] z-10 text-[#0b1f3a] animate-in zoom-in-95 duration-200"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-white/80 sticky top-0 z-10 shrink-0">
+        <div className="px-6 py-4 border-b border-[#dce8f5]/80 flex items-center justify-between bg-white/60 sticky top-0 z-10 shrink-0">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-500 text-white flex items-center justify-center shrink-0 shadow-md shadow-blue-500/20">
+            <div className="tc-brand-gradient w-10 h-10 rounded-2xl text-white flex items-center justify-center shrink-0 shadow-md shadow-[#0052cc]/20">
               <UserPlus size={18} />
             </div>
             <div>
-              <h3 className="text-base font-bold text-slate-900">Thêm người dùng mới</h3>
-              <p className="text-xs text-slate-500">Tạo tài khoản nhân viên hoặc người dùng nội bộ</p>
+              <h3 className="text-base font-extrabold text-[#0b1f3a]">Thêm người dùng mới</h3>
+              <p className="text-xs text-[#5b728a]">Tạo tài khoản nhân viên hoặc người dùng nội bộ</p>
             </div>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="p-2 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-xl transition-colors cursor-pointer"
+            className="p-2 text-[#5b728a] hover:text-[#0b1f3a] hover:bg-[#eff8ff] rounded-xl transition-colors cursor-pointer"
           >
             <X size={18} />
           </button>
@@ -201,23 +201,23 @@ export default function CreateUserModal({
             />
           </div>
 
-          <div className="text-xs text-slate-600 bg-blue-50/60 border border-blue-100/80 rounded-2xl p-3.5 space-y-1">
-            <div className="flex items-center gap-1.5 font-semibold text-blue-900">
+          <div className="text-xs text-[#3b526b] bg-[#eff8ff] border border-[#c3daf2]/80 rounded-2xl p-3.5 space-y-1">
+            <div className="flex items-center gap-1.5 font-bold text-[#0052cc]">
               <span>📧 Tự động gửi email chào mừng</span>
             </div>
-            <p className="text-[11px] text-slate-500 leading-relaxed">
-              Mật khẩu khởi tạo là <span className="font-bold text-slate-800 font-mono">111111</span>. Hệ thống sẽ tự động gửi email thông tin tài khoản và đường dẫn đăng nhập tới địa chỉ email trên qua AWS SES trước khi kích hoạt.
+            <p className="text-[11px] text-[#3b526b] leading-relaxed">
+              Mật khẩu khởi tạo là <span className="font-bold text-[#0b1f3a] font-mono">111111</span>. Hệ thống sẽ tự động gửi email thông tin tài khoản và đường dẫn đăng nhập tới địa chỉ email trên qua AWS SES trước khi kích hoạt.
             </p>
           </div>
         </form>
 
         {/* Footer */}
-        <div className="px-6 py-4 border-t border-slate-100 bg-slate-50/80 backdrop-blur-md flex items-center justify-end gap-3 sticky bottom-0 z-10 shrink-0">
+        <div className="px-6 py-4 border-t border-[#dce8f5]/80 bg-white/60 backdrop-blur-md flex items-center justify-end gap-3 sticky bottom-0 z-10 shrink-0">
           <button
             type="button"
             onClick={onClose}
             disabled={isSubmitting}
-            className="px-4 py-2 border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-bold text-xs sm:text-sm rounded-xl transition-all shadow-3xs cursor-pointer disabled:opacity-50"
+            className="px-4 py-2 border border-[#dce8f5] bg-white hover:bg-[#eff8ff] text-[#3b526b] font-bold text-xs sm:text-sm rounded-xl transition-all shadow-3xs cursor-pointer disabled:opacity-50"
           >
             Hủy
           </button>
@@ -225,7 +225,7 @@ export default function CreateUserModal({
             type="button"
             onClick={handleSubmit}
             disabled={isSubmitting}
-            className="flex items-center gap-1.5 px-5 py-2 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 disabled:opacity-50 text-white font-bold text-xs sm:text-sm rounded-xl transition-all shadow-md shadow-blue-500/20 cursor-pointer"
+            className="tc-btn-primary flex items-center gap-1.5 px-5 py-2 disabled:opacity-50 text-white font-bold text-xs sm:text-sm rounded-xl transition-all cursor-pointer"
           >
             {isSubmitting ? (
               <Loader2 size={16} className="animate-spin" />

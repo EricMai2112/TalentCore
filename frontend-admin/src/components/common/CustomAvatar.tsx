@@ -44,7 +44,7 @@ export const CustomAvatar: React.FC<CustomAvatarProps> = ({
     <div
       title={name || undefined}
       className={`relative flex items-center justify-center font-bold text-white shrink-0 overflow-hidden shadow-2xs select-none ${sizeClass} ${rounded} ${
-        hasValidImage ? 'bg-slate-100' : 'bg-gradient-to-tr from-blue-600 to-indigo-600'
+        hasValidImage ? 'bg-[#eff8ff]' : 'tc-brand-gradient'
       } ${className}`}
     >
       {hasValidImage ? (

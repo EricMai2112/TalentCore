@@ -93,19 +93,18 @@ export default function OfferDonutChart({ offers }: Props) {
   const chartData = displayData.filter((d) => d.count > 0);
 
   return (
-    <div className="bg-white/55 backdrop-blur-md border border-white/70 rounded-2xl p-3.5 
-                    shadow-sm shadow-blue-500/5 h-full flex flex-col justify-between min-h-0">
+    <div className="bg-white/65 backdrop-blur-md border border-white/85 rounded-2xl p-3.5 shadow-[0_10px_28px_-8px_rgba(11,31,58,0.07)] h-full flex flex-col justify-between min-h-0">
       {/* Header */}
       <div className="flex items-center justify-between mb-2 shrink-0">
         <div className="flex items-center gap-2">
-          <div className="flex items-center justify-center border rounded-lg w-7 h-7 bg-amber-100/90 text-amber-600 border-amber-200/60">
+          <div className="flex items-center justify-center border rounded-lg w-7 h-7 bg-[#eff8ff] text-[#0284c7] border-[#c3daf2]">
             <FileText size={14} className="stroke-[2.2]" />
           </div>
           <div>
-            <h3 className="text-xs font-bold leading-tight text-slate-800">
+            <h3 className="text-xs font-extrabold leading-tight text-[#0b1f3a]">
               Phân tích Offer
             </h3>
-            <p className="text-[10px] text-slate-400">{offers.totalOffers} offer tổng cộng</p>
+            <p className="text-[10px] text-[#5b728a]">{offers.totalOffers} offer tổng cộng</p>
           </div>
         </div>
         {!offers.isEmpty && (
@@ -118,15 +117,15 @@ export default function OfferDonutChart({ offers }: Props) {
       {offers.isEmpty || totalTracked === 0 ? (
         <EmptyState message="Chưa có dữ liệu offer" icon={<FileText size={24} />} />
       ) : (
-        <div className="grid items-center flex-1 min-h-0 grid-cols-12 gap-3">
-          {/* Left: Donut Chart (5/12 cols) */}
-          <div className="col-span-5 h-full relative flex items-center justify-center min-h-[110px]">
+        <div className="grid items-center flex-1 min-h-0 grid-cols-12 gap-2">
+          {/* Left: Donut Chart (4/12 cols) */}
+          <div className="col-span-4 h-full relative flex items-center justify-center min-h-[110px]">
             {/* Center label (placed at z-0 so tooltip at z-100 renders cleanly on top) */}
             <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none z-0">
-              <span className="text-sm font-black leading-none text-slate-800">
+              <span className="text-sm font-extrabold leading-none text-[#0b1f3a]">
                 {accepted}
               </span>
-              <span className="text-[8.5px] text-slate-400 font-semibold uppercase leading-tight mt-0.5">
+              <span className="text-[8.5px] text-[#5b728a] font-bold uppercase leading-tight mt-0.5">
                 Đã Tuyển
               </span>
             </div>
@@ -137,8 +136,8 @@ export default function OfferDonutChart({ offers }: Props) {
                   data={chartData}
                   cx="50%"
                   cy="50%"
-                  innerRadius={32}
-                  outerRadius={48}
+                  innerRadius={30}
+                  outerRadius={45}
                   paddingAngle={3}
                   dataKey="count"
                 >
@@ -154,29 +153,29 @@ export default function OfferDonutChart({ offers }: Props) {
             </ResponsiveContainer>
           </div>
 
-          {/* Right: Legend trạng thái (7/12 cols) */}
-          <div className="col-span-7 flex flex-col justify-center gap-1.5 h-full py-0.5 overflow-y-auto pr-0.5 custom-scrollbar min-h-0">
+          {/* Right: Legend trạng thái (8/12 cols) */}
+          <div className="col-span-8 flex flex-col justify-center gap-1.5 h-full py-0.5 overflow-y-auto pr-0.5 min-h-0">
             {displayData.map((item, idx) => (
               <div
                 key={idx}
-                className="flex items-center justify-between px-2 py-1.5 rounded-xl bg-slate-50/70 border border-slate-100/80 text-[11px] hover:bg-slate-50 transition-colors"
+                className="flex items-center justify-between px-2 py-1.5 rounded-xl bg-white/75 border border-[#dce8f5]/80 text-[11px] hover:bg-[#eff8ff]/80 transition-colors"
               >
-                <div className="flex items-center gap-2 min-w-0">
+                <div className="flex items-center gap-1.5 min-w-0">
                   <span
-                    className="w-2.5 h-2.5 rounded-full shrink-0 shadow-2xs"
+                    className="w-2 h-2 rounded-full shrink-0 shadow-2xs"
                     style={{ backgroundColor: item.color }}
                   />
-                  <span className="font-semibold text-slate-700 truncate leading-none">
+                  <span className="font-semibold text-[#1e3a5f] whitespace-nowrap leading-none">
                     {item.name}
                   </span>
                 </div>
 
                 <div className="flex items-center gap-1.5 shrink-0 ml-1">
-                  <span className="font-bold text-slate-800 leading-none">
+                  <span className="font-bold text-[#0b1f3a] tabular-nums leading-none">
                     {item.count}
                   </span>
                   <span
-                    className={`text-[9.5px] font-bold px-1.5 py-0.5 rounded-md border leading-none ${item.bgBadge}`}
+                    className={`text-[9.5px] font-bold px-1.5 py-0.5 rounded-md border tabular-nums leading-none ${item.bgBadge}`}
                   >
                     {item.percentage}%
                   </span>

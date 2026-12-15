@@ -7,7 +7,7 @@ import { Department } from '@/src/features/departments/types/department.types';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Quản lý đề nghị nhận việc | TalentCore Admin',
+  title: 'Quản lý Đề nghị nhận việc',
   description: 'Quản lý và theo dõi quy trình gửi offer và phản hồi nhận việc của ứng viên',
 };
 
