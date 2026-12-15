@@ -21,27 +21,27 @@ export default function DepartmentCard({
   const managerName = getManagerName(department.managerId);
 
   return (
-    <div className="bg-white/70 backdrop-blur-md border border-white/80 rounded-3xl overflow-hidden shadow-xs hover:shadow-md hover:bg-white/85 transition-all">
+    <div className="glass-card glass-card-hover rounded-3xl overflow-hidden transition-all">
       {/* Card Header — clickable để expand */}
       <div
         className="flex items-center gap-4 px-5 py-4 cursor-pointer select-none"
         onClick={() => setIsExpanded((p) => !p)}
       >
         {/* Icon */}
-        <div className="w-10 h-10 rounded-2xl bg-blue-50 border border-blue-100/60 flex items-center justify-center shrink-0 shadow-2xs">
-          <Building2 size={18} className="text-blue-600" />
+        <div className="w-10 h-10 rounded-2xl bg-[#eff8ff] border border-[#c3daf2]/80 flex items-center justify-center shrink-0 shadow-2xs">
+          <Building2 size={18} className="text-[#0052cc]" />
         </div>
 
         {/* Info */}
         <div className="flex-1 min-w-0">
-          <h3 className="font-bold text-slate-900 text-sm leading-snug">
+          <h3 className="font-bold text-[#0b1f3a] text-sm leading-snug">
             {department.name}
           </h3>
-          <p className="text-xs text-slate-500 mt-0.5">
+          <p className="text-xs text-[#5b728a] mt-0.5">
             {managerName ? (
-              <>Trưởng phòng: {managerName}</>
+              <>Trưởng phòng: <span className="font-semibold text-[#1e3a5f]">{managerName}</span></>
             ) : (
-              <span className="italic text-slate-400">Chưa có trưởng phòng</span>
+              <span className="italic text-[#5b728a]/80">Chưa có trưởng phòng</span>
             )}
             {" · "}
             <span>0 jobs</span>
@@ -53,50 +53,50 @@ export default function DepartmentCard({
         {/* Chevron */}
         <ChevronDown
           size={16}
-          className={`text-slate-400 shrink-0 transition-transform duration-200 ${
-            isExpanded ? "rotate-180" : ""
+          className={`text-[#5b728a] shrink-0 transition-transform duration-200 ${
+            isExpanded ? "rotate-180 text-[#0052cc]" : ""
           }`}
         />
       </div>
 
       {/* Expanded Content */}
       {isExpanded && (
-        <div className="border-t border-slate-100/80 px-5 py-4 bg-slate-50/50 backdrop-blur-xs space-y-4">
+        <div className="border-t border-[#dce8f5]/80 px-5 py-4 bg-[#f4f9ff]/70 backdrop-blur-xs space-y-4">
           {/* Detail grid */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div className="flex items-center gap-2.5 bg-white/70 backdrop-blur-xs rounded-2xl px-4 py-3 border border-white/80 shadow-2xs">
-              <User size={15} className="text-blue-500 shrink-0" />
+            <div className="flex items-center gap-2.5 bg-white/80 backdrop-blur-xs rounded-2xl px-4 py-3 border border-[#dce8f5] shadow-2xs">
+              <User size={15} className="text-[#0052cc] shrink-0" />
               <div>
-                <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                <p className="text-[10px] font-bold text-[#5b728a] uppercase tracking-wider">
                   Mã phòng ban
                 </p>
-                <p className="text-sm font-bold text-slate-800 font-mono">
+                <p className="text-sm font-bold text-[#0b1f3a] font-mono">
                   {department.code}
                 </p>
               </div>
             </div>
 
-            <div className="flex items-center gap-2.5 bg-white/70 backdrop-blur-xs rounded-2xl px-4 py-3 border border-white/80 shadow-2xs">
-              <Users size={15} className="text-blue-500 shrink-0" />
+            <div className="flex items-center gap-2.5 bg-white/80 backdrop-blur-xs rounded-2xl px-4 py-3 border border-[#dce8f5] shadow-2xs">
+              <Users size={15} className="text-[#0052cc] shrink-0" />
               <div>
-                <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                <p className="text-[10px] font-bold text-[#5b728a] uppercase tracking-wider">
                   Thành viên
                 </p>
-                <p className="text-sm font-bold text-slate-800">
+                <p className="text-sm font-bold text-[#0b1f3a] tabular-nums">
                   {memberCount} người
                 </p>
               </div>
             </div>
 
-            <div className="flex items-center gap-2.5 bg-white/70 backdrop-blur-xs rounded-2xl px-4 py-3 border border-white/80 shadow-2xs">
-              <Briefcase size={15} className="text-blue-500 shrink-0" />
+            <div className="flex items-center gap-2.5 bg-white/80 backdrop-blur-xs rounded-2xl px-4 py-3 border border-[#dce8f5] shadow-2xs">
+              <Briefcase size={15} className="text-[#0052cc] shrink-0" />
               <div>
-                <p className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                <p className="text-[10px] font-bold text-[#5b728a] uppercase tracking-wider">
                   Trưởng phòng
                 </p>
-                <p className="text-sm font-bold text-slate-800 truncate">
+                <p className="text-sm font-bold text-[#0b1f3a] truncate">
                   {managerName ?? (
-                    <span className="text-slate-400 font-normal italic text-xs">
+                    <span className="text-[#5b728a]/80 font-normal italic text-xs">
                       Chưa phân công
                     </span>
                   )}
@@ -113,7 +113,7 @@ export default function DepartmentCard({
                 e.stopPropagation();
                 onEdit();
               }}
-              className="flex items-center gap-1.5 px-3.5 py-1.5 text-xs sm:text-sm font-bold text-blue-600 hover:text-blue-700 bg-white hover:bg-blue-50 border border-blue-200/60 rounded-xl transition-all shadow-2xs cursor-pointer"
+              className="flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-bold text-[#0052cc] hover:text-[#003d99] bg-white hover:bg-[#eff8ff] border border-[#c3daf2] rounded-xl transition-all shadow-2xs cursor-pointer"
             >
               <Pencil size={14} />
               Chỉnh sửa
@@ -124,7 +124,7 @@ export default function DepartmentCard({
                 e.stopPropagation();
                 onDelete();
               }}
-              className="flex items-center gap-1.5 px-3.5 py-1.5 text-xs sm:text-sm font-bold text-rose-600 hover:text-rose-700 bg-white hover:bg-rose-50 border border-rose-200/60 rounded-xl transition-all shadow-2xs cursor-pointer"
+              className="flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-bold text-rose-600 hover:text-rose-700 bg-white hover:bg-rose-50 border border-rose-200/70 rounded-xl transition-all shadow-2xs cursor-pointer"
             >
               <Trash2 size={14} />
               Xóa

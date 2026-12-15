@@ -47,7 +47,7 @@ export default function ConfirmModal({
       </div>
     ),
     primary: (
-      <div className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-blue-500 to-indigo-600 text-white flex items-center justify-center shrink-0 shadow-md shadow-blue-500/20">
+      <div className="w-11 h-11 rounded-2xl bg-[linear-gradient(115deg,#0052cc_0%,#0284c7_52%,#06b6d4_100%)] text-white flex items-center justify-center shrink-0 shadow-md shadow-[#0284c7]/25">
         <Info size={20} />
       </div>
     ),
@@ -59,27 +59,29 @@ export default function ConfirmModal({
     warning:
       'bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white shadow-md shadow-amber-500/20',
     primary:
-      'bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white shadow-md shadow-blue-500/20',
+      'bg-[linear-gradient(115deg,#0052cc_0%,#0284c7_52%,#06b6d4_100%)] hover:brightness-105 text-white shadow-md shadow-[#0284c7]/25',
   };
 
   return createPortal(
     <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4">
       {/* Full Backdrop with blur */}
       <div
-        className="fixed inset-0 bg-slate-950/45 backdrop-blur-xs transition-opacity animate-in fade-in duration-200"
+        className="fixed inset-0 bg-[#0b1f3a]/35 backdrop-blur-md transition-opacity animate-in fade-in duration-200"
         onClick={isLoading ? undefined : onClose}
       />
 
       <div
-        className="relative bg-white/95 backdrop-blur-2xl rounded-3xl w-full max-w-md shadow-2xl border border-white/90 p-6 z-10 text-slate-900 animate-in zoom-in-95 duration-200 space-y-5"
+        role="dialog"
+        aria-modal="true"
+        className="relative bg-white/90 backdrop-blur-2xl rounded-3xl w-full max-w-md shadow-[0_24px_60px_-12px_rgba(11,31,58,0.22)] border border-white/90 p-6 z-10 text-[#0b1f3a] animate-in zoom-in-95 duration-200 space-y-5"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start gap-4">
           {icons[variant]}
           <div className="flex-1 min-w-0 space-y-1">
-            <h3 className="text-base font-bold text-slate-900">{title}</h3>
+            <h3 className="text-base font-bold text-[#0b1f3a]">{title}</h3>
             {description && (
-              <div className="text-xs text-slate-500 leading-relaxed">
+              <div className="text-xs text-[#5b728a] leading-relaxed">
                 {description}
               </div>
             )}
@@ -88,18 +90,18 @@ export default function ConfirmModal({
             type="button"
             onClick={onClose}
             disabled={isLoading}
-            className="p-1.5 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-xl transition-colors cursor-pointer disabled:opacity-50"
+            className="p-1.5 text-[#5b728a] hover:text-[#0b1f3a] hover:bg-[#eff8ff] rounded-xl transition-colors cursor-pointer disabled:opacity-50"
           >
             <X size={16} />
           </button>
         </div>
 
-        <div className="flex items-center justify-end gap-3 border-t border-slate-100 pt-4">
+        <div className="flex items-center justify-end gap-3 border-t border-[#dce8f5]/80 pt-4">
           <button
             type="button"
             onClick={onClose}
             disabled={isLoading}
-            className="px-4.5 py-2.5 bg-white/80 hover:bg-white text-slate-700 font-bold text-xs rounded-xl border border-slate-200 shadow-2xs transition-all cursor-pointer disabled:opacity-50"
+            className="px-4.5 py-2.5 bg-white/85 hover:bg-white text-[#1e3a5f] font-bold text-xs rounded-xl border border-[#dce8f5] shadow-2xs transition-all cursor-pointer disabled:opacity-50"
           >
             {cancelText}
           </button>

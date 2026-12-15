@@ -65,22 +65,22 @@ export function HrApproveScheduleModal({
   };
 
   const modalContent = (
-    <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-slate-950/40 backdrop-blur-xs animate-in fade-in duration-200">
-      <div className="bg-white/95 backdrop-blur-xl rounded-3xl max-w-xl w-full shadow-2xl border border-white/60 overflow-hidden flex flex-col max-h-[90vh] animate-in zoom-in-95 duration-200 text-slate-900">
+    <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-[#0b1f3a]/35 backdrop-blur-sm animate-in fade-in duration-200">
+      <div className="glass-modal rounded-3xl max-w-xl w-full overflow-hidden flex flex-col max-h-[90vh] animate-in zoom-in-95 duration-200 text-[#0b1f3a]">
         {/* Header */}
-        <div className="px-6 py-5 border-b border-slate-100 flex items-start justify-between bg-gradient-to-r from-emerald-50/60 via-white to-blue-50/50">
+        <div className="px-6 py-5 border-b border-[#dce8f5]/80 flex items-start justify-between bg-gradient-to-r from-emerald-50/70 via-white/80 to-[#eff8ff]/80">
           <div>
-            <h3 className="font-extrabold text-lg text-slate-900 leading-snug">
+            <h3 className="font-extrabold text-lg text-[#0b1f3a] leading-snug">
               Xem trước & Phê duyệt Lịch phỏng vấn
             </h3>
-            <p className="text-xs font-semibold text-slate-600 mt-1">
-              Ứng viên: <strong className="text-slate-800 font-bold">{candName} - {jobTitle}</strong>
+            <p className="text-xs font-semibold text-[#5b728a] mt-1">
+              Ứng viên: <strong className="text-[#0b1f3a] font-bold">{candName} - {jobTitle}</strong>
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="p-2 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors shrink-0 cursor-pointer"
+            className="p-2 rounded-xl text-[#5b728a] hover:text-[#0b1f3a] hover:bg-[#eff8ff] transition-colors shrink-0 cursor-pointer"
           >
             <X size={18} />
           </button>
@@ -94,8 +94,8 @@ export function HrApproveScheduleModal({
             </div>
           )}
 
-          <div className="p-4 bg-indigo-50/60 border border-indigo-100 rounded-2xl text-xs text-indigo-900 flex items-start gap-2.5">
-            <Info size={16} className="text-indigo-600 shrink-0 mt-0.5" />
+          <div className="p-4 bg-[#eff8ff] border border-[#c3daf2] rounded-2xl text-xs text-[#1e3a5f] flex items-start gap-2.5">
+            <Info size={16} className="text-[#0052cc] shrink-0 mt-0.5" />
             <div className="leading-relaxed">
               Trưởng phòng ban <strong>{deptName}</strong> đã hoàn tất xếp lịch phỏng vấn bên dưới. Sau khi bạn bấm <strong>"Đồng ý Duyệt lịch"</strong>, lịch này sẽ được gửi và hiển thị công khai tới ứng viên.
             </div>
@@ -103,9 +103,9 @@ export function HrApproveScheduleModal({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 text-xs">
             {/* Ngày phỏng vấn */}
-            <div className="p-3.5 bg-slate-50 border border-slate-200/80 rounded-2xl space-y-1">
-              <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1.5">
-                <Calendar size={13} className="text-indigo-600" /> Ngày & Khung giờ
+            <div className="p-3.5 bg-[#f2f7fc] border border-[#dce8f5] rounded-2xl space-y-1">
+              <span className="text-[11px] font-bold text-[#5b728a] uppercase tracking-wider flex items-center gap-1.5">
+                <Calendar size={13} className="text-[#0052cc]" /> Ngày & Khung giờ
               </span>
               <p className="font-bold text-slate-900 text-sm">
                 {formatDate(interview.date)}

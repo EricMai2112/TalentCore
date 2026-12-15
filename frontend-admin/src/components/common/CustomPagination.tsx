@@ -67,13 +67,13 @@ export function CustomPagination({
 
   return (
     <div
-      className={`flex flex-col sm:flex-row items-center justify-between gap-4 px-5 py-3.5 bg-white/60 border-t border-white/60 rounded-b-2xl ${className}`}
+      className={`flex flex-col sm:flex-row items-center justify-between gap-4 px-5 py-3.5 bg-white/65 border-t border-white/75 rounded-b-2xl ${className}`}
     >
       {/* Page item summary info */}
-      <div className="text-xs text-slate-500 font-medium">
-        Hiển thị <strong className="text-slate-800 font-bold">{startItem}</strong> -{" "}
-        <strong className="text-slate-800 font-bold">{endItem}</strong> trên tổng số{" "}
-        <strong className="text-slate-800 font-bold">{totalItems}</strong> bản ghi
+      <div className="text-xs text-[#5b728a] font-medium">
+        Hiển thị <strong className="text-[#0b1f3a] font-bold">{startItem}</strong> -{" "}
+        <strong className="text-[#0b1f3a] font-bold">{endItem}</strong> trên tổng số{" "}
+        <strong className="text-[#0b1f3a] font-bold">{totalItems}</strong> bản ghi
       </div>
 
       {/* Pagination control buttons */}
@@ -83,7 +83,7 @@ export function CustomPagination({
           type="button"
           disabled={currentPage === 1}
           onClick={() => onPageChange(currentPage - 1)}
-          className="p-1.5 rounded-xl border border-white/80 bg-white/60 text-slate-600 hover:bg-white hover:text-slate-900 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-white/60 transition-all cursor-pointer shadow-2xs"
+          className="p-1.5 rounded-xl border border-white/85 bg-white/70 text-[#3b526b] hover:bg-white hover:text-[#0b1f3a] disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-white/60 transition-all cursor-pointer shadow-2xs"
           title="Trang trước"
         >
           <ChevronLeft size={16} />
@@ -110,8 +110,8 @@ export function CustomPagination({
               onClick={() => onPageChange(page)}
               className={`min-w-[32px] h-8 px-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                 isActive
-                  ? "bg-[#3B82F6] text-white shadow-xs shadow-blue-500/30 scale-105 font-bold border border-[#3B82F6]"
-                  : "bg-white/60 border border-white/80 text-slate-600 hover:bg-white hover:text-slate-900 shadow-2xs"
+                  ? "bg-[linear-gradient(115deg,#0052cc_0%,#0284c7_52%,#06b6d4_100%)] text-white shadow-sm shadow-[#0284c7]/30 scale-105 font-bold border border-white/25"
+                  : "bg-white/70 border border-white/85 text-[#3b526b] hover:bg-white hover:text-[#0b1f3a] shadow-2xs"
               }`}
             >
               {page}
@@ -124,7 +124,7 @@ export function CustomPagination({
           type="button"
           disabled={currentPage === safeTotalPages}
           onClick={() => onPageChange(currentPage + 1)}
-          className="p-1.5 rounded-xl border border-white/80 bg-white/60 text-slate-600 hover:bg-white hover:text-slate-900 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-white/60 transition-all cursor-pointer shadow-2xs"
+          className="p-1.5 rounded-xl border border-white/85 bg-white/70 text-[#3b526b] hover:bg-white hover:text-[#0b1f3a] disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-white/60 transition-all cursor-pointer shadow-2xs"
           title="Trang sau"
         >
           <ChevronRight size={16} />

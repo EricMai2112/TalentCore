@@ -24,25 +24,25 @@ export function CandidateStageBadge({
 
   if (sLower.includes('tech') || sLower.includes('kỹ thuật')) {
     variant = 'primary'
-    dotColor = 'bg-[#3B82F6]'
+    dotColor = 'bg-[#0052cc]'
   } else if (sLower.includes('phone') || sLower.includes('gọi')) {
     variant = 'accent'
-    dotColor = 'bg-[#8B5CF6]'
+    dotColor = 'bg-[#7c3aed]'
   } else if (sLower.includes('culture') || sLower.includes('văn hóa')) {
     variant = 'info'
-    dotColor = 'bg-[#06B6D4]'
+    dotColor = 'bg-[#06b6d4]'
   } else if (sLower.includes('offer') || sLower.includes('đề nghị')) {
     variant = 'success'
-    dotColor = 'bg-[#10B981]'
+    dotColor = 'bg-[#10b981]'
   } else if (sLower.includes('từ chối') || sLower.includes('reject')) {
     variant = 'danger'
     dotColor = 'bg-rose-500'
   } else if (sLower.includes('sàng lọc') || sLower.includes('filter') || sLower.includes('cv')) {
     variant = 'warning'
-    dotColor = 'bg-[#F59E0B]'
+    dotColor = 'bg-[#f59e0b]'
   } else if (sLower.includes('mới') || sLower.includes('new')) {
     variant = 'secondary'
-    dotColor = 'bg-slate-400'
+    dotColor = 'bg-[#5b728a]'
   } else if (stageColor) {
     return (
       <span
@@ -51,7 +51,7 @@ export function CandidateStageBadge({
           borderColor: `${stageColor}40`,
           color: stageColor,
         }}
-        className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold border inline-flex items-center gap-1.5 backdrop-blur-xs shadow-2xs ${className}`}
+        className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold border inline-flex items-center gap-1.5 whitespace-nowrap backdrop-blur-xs shadow-2xs ${className}`}
       >
         <span style={{ backgroundColor: stageColor }} className="w-1.5 h-1.5 rounded-full" />
         <span>{s}</span>

@@ -4,7 +4,7 @@ import React from 'react';
 
 export interface GlassCardProps extends React.HTMLAttributes<HTMLDivElement> {
   children: React.ReactNode;
-  variant?: 'default' | 'hover' | 'solid' | 'primary';
+  variant?: 'default' | 'hover' | 'solid' | 'strong' | 'primary';
   className?: string;
 }
 
@@ -18,13 +18,15 @@ export default function GlassCard({
   
   const variantClasses = {
     default:
-      'bg-white/55 backdrop-blur-md border border-white/65 shadow-md shadow-blue-500/5',
+      'bg-white/65 backdrop-blur-md border border-white/80 shadow-[0_14px_34px_-8px_rgba(11,31,58,0.08)]',
     hover:
-      'bg-white/55 backdrop-blur-md border border-white/65 shadow-md shadow-blue-500/5 hover:bg-white/80 hover:border-white/85 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-purple-500/10 cursor-pointer',
+      'bg-white/65 backdrop-blur-md border border-white/80 shadow-[0_14px_34px_-8px_rgba(11,31,58,0.08)] hover:bg-white/88 hover:border-[#93c5fd] hover:-translate-y-0.5 hover:shadow-[0_20px_42px_-8px_rgba(2,132,199,0.16)] cursor-pointer',
     solid:
-      'bg-white/80 backdrop-blur-xl border border-white/90 shadow-lg shadow-slate-900/5',
+      'bg-white/85 backdrop-blur-xl border border-white/90 shadow-[0_16px_40px_-10px_rgba(11,31,58,0.09)]',
+    strong:
+      'glass-strong',
     primary:
-      'bg-gradient-to-r from-[#8B5CF6] via-[#3B82F6] to-[#06B6D4] text-white backdrop-blur-xl border border-white/30 shadow-xl shadow-purple-500/25',
+      'tc-brand-gradient text-white backdrop-blur-xl border border-white/30 shadow-xl shadow-[#0284c7]/25',
   };
 
   return (

@@ -19,9 +19,9 @@ export function getStageColorStyle(color: string) {
   const hex = color.startsWith("#") ? color : `#${color}`;
   if (!isValidHexColor(hex)) {
     return {
-      backgroundColor: "rgba(99, 102, 241, 0.07)",
-      color: "#6366f1",
-      borderColor: "rgba(99, 102, 241, 0.18)",
+      backgroundColor: "rgba(0, 82, 204, 0.08)",
+      color: "#0052cc",
+      borderColor: "rgba(0, 82, 204, 0.20)",
     };
   }
   return {

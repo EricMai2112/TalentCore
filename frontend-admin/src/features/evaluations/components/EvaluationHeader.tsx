@@ -22,19 +22,19 @@ export default function EvaluationHeader({
   onSubmitEvaluation
 }: EvaluationHeaderProps) {
   return (
-    <div className="bg-white/30 backdrop-blur-md border border-white/60 px-4 py-3.5 md:px-5 flex flex-wrap items-center justify-between gap-4 rounded-2xl shadow-2xs">
+    <div className="bg-white/68 backdrop-blur-md border border-white/85 px-4 py-3.5 md:px-5 flex flex-wrap items-center justify-between gap-4 rounded-2xl shadow-2xs">
       <div className="flex items-center gap-3.5">
         <button
           type="button"
           onClick={onNavigateBack}
-          className="p-2 transition-all border cursor-pointer text-slate-500 hover:text-slate-900 hover:bg-white/80 rounded-xl border-white/80 shadow-2xs bg-white/40 backdrop-blur-md"
+          className="p-2 transition-all border cursor-pointer text-[#5b728a] hover:text-[#0b1f3a] hover:bg-white rounded-xl border-[#dce8f5] shadow-2xs bg-white/80 backdrop-blur-md"
           title="Quay lại danh sách"
         >
           <ArrowLeft size={18} />
         </button>
         <div>
           <div className="flex items-center gap-2">
-            <span className="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider block">
+            <span className="text-[10px] font-extrabold text-[#0284c7] uppercase tracking-wider block">
               Đánh giá phỏng vấn ứng viên
             </span>
             {isDraft && (
@@ -43,7 +43,7 @@ export default function EvaluationHeader({
               </span>
             )}
           </div>
-          <h1 className="text-xl font-extrabold text-slate-900 mt-0.5 leading-tight">
+          <h1 className="text-xl font-extrabold text-[#0b1f3a] mt-0.5 leading-tight">
             Chấm điểm & Quyết định tuyển dụng
           </h1>
         </div>

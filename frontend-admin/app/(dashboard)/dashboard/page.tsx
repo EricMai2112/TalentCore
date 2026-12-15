@@ -4,7 +4,7 @@ import { redirect } from 'next/navigation';
 import DashboardManager from '@/src/features/dashboard/components/DashboardManager';
 
 export const metadata: Metadata = {
-  title: 'Dashboard | TalentCore Admin',
+  title: 'Tổng quan Tuyển dụng',
   description: 'Tổng quan hiệu suất và phân tích tuyển dụng',
 };
 

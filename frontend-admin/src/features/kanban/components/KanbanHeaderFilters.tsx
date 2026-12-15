@@ -153,14 +153,14 @@ export default function KanbanHeaderFilters({
           <button
             type="button"
             onClick={() => onShowRejectedChange(!showRejected)}
-            className={`px-3 py-1.5 rounded-xl border text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer shrink-0 ${
+            className={`px-3 py-1.5 rounded-xl border text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer shrink-0 whitespace-nowrap ${
               showRejected
                 ? 'bg-rose-50 border-rose-200 text-rose-600 shadow-xs'
-                : 'bg-white/60 border-white/80 hover:bg-white text-slate-600 shadow-2xs'
+                : 'bg-white/85 border-[#dce8f5] hover:bg-white hover:border-[#93c5fd] text-[#1e3a5f] shadow-2xs'
             }`}
             title="Bật/Tắt hiển thị hồ sơ đã từ chối"
           >
-            <UserX size={14} className={showRejected ? 'text-rose-500' : 'text-slate-400'} />
+            <UserX size={14} className={showRejected ? 'text-rose-500' : 'text-[#5b728a]'} />
             <span>{showRejected ? 'Đang hiện đơn từ chối' : 'Hiện đơn từ chối'}</span>
           </button>
         )}
@@ -170,10 +170,10 @@ export default function KanbanHeaderFilters({
           <button
             type="button"
             onClick={onResetFilters}
-            className="px-3 py-1.5 rounded-xl border border-white/80 bg-white/60 hover:bg-white text-slate-600 hover:text-rose-600 text-xs font-semibold flex items-center gap-1.5 shadow-2xs transition-all cursor-pointer shrink-0"
+            className="px-3 py-1.5 rounded-xl border border-[#dce8f5] bg-white/85 hover:bg-white text-[#1e3a5f] hover:text-[#0052cc] hover:border-[#93c5fd] text-xs font-bold flex items-center gap-1.5 shadow-2xs transition-all cursor-pointer shrink-0 whitespace-nowrap"
             title="Đặt lại tất cả bộ lọc"
           >
-            <RotateCcw size={14} />
+            <RotateCcw size={13} className="text-[#0052cc]" />
             <span>Đặt lại</span>
           </button>
         )}
@@ -186,7 +186,7 @@ export default function KanbanHeaderFilters({
           <div
             role="tablist"
             aria-label="Chế độ hiển thị quy trình tuyển dụng"
-            className="inline-flex items-center p-1 rounded-xl bg-white/60 border border-white/80 shadow-2xs backdrop-blur-sm shrink-0"
+            className="tc-segmented-control shrink-0"
           >
             <button
               type="button"
@@ -195,8 +195,8 @@ export default function KanbanHeaderFilters({
               onClick={() => onViewModeChange('kanban')}
               className={`px-3 py-1 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
                 viewMode === 'kanban'
-                  ? 'bg-indigo-600 text-white shadow-xs'
-                  : 'text-slate-600 hover:text-indigo-600 hover:bg-white/70'
+                  ? 'tc-brand-gradient text-white shadow-xs'
+                  : 'text-[#1e3a5f] hover:text-[#0052cc] hover:bg-white/75'
               }`}
               title="Xem dạng bảng Kanban"
             >
@@ -210,8 +210,8 @@ export default function KanbanHeaderFilters({
               onClick={() => onViewModeChange('table')}
               className={`px-3 py-1 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
                 viewMode === 'table'
-                  ? 'bg-indigo-600 text-white shadow-xs'
-                  : 'text-slate-600 hover:text-indigo-600 hover:bg-white/70'
+                  ? 'tc-brand-gradient text-white shadow-xs'
+                  : 'text-[#1e3a5f] hover:text-[#0052cc] hover:bg-white/75'
               }`}
               title="Xem dạng bảng danh sách"
             >

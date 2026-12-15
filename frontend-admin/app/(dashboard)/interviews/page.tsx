@@ -7,7 +7,7 @@ import type { Metadata } from "next";
 import { cookies } from "next/headers";
 
 export const metadata: Metadata = {
-  title: "Quản lý phỏng vấn | TalentCore Admin",
+  title: "Quản lý Phỏng vấn",
   description: "Quản lý và theo dõi lịch trình phỏng vấn ứng viên trực tuyến",
 };
 

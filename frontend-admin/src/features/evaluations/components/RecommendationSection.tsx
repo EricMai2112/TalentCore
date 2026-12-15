@@ -55,13 +55,13 @@ export default function RecommendationSection({
   return (
     <div className="self-start space-y-4 lg:col-span-4 lg:sticky lg:top-1">
       {/* Recommendation Selection Glass Card */}
-      <div className="p-4 space-y-3 border shadow-lg sm:p-5 bg-white/40 backdrop-blur-xl border-white/60 shadow-blue-500/5 rounded-2xl md:rounded-3xl">
+      <div className="p-4 space-y-3 border shadow-lg sm:p-5 bg-white/65 backdrop-blur-xl border-white/85 rounded-2xl md:rounded-3xl">
         <div>
-          <h3 className="flex items-center gap-2 text-base font-extrabold text-slate-900">
+          <h3 className="flex items-center gap-2 text-base font-extrabold text-[#0b1f3a]">
             <CheckCircle2 size={16} className="text-emerald-500" />
             <span>Đề xuất kết quả</span>
           </h3>
-          <p className="text-xs font-semibold text-slate-500">
+          <p className="text-xs font-semibold text-[#5b728a]">
             Lựa chọn quyết định tuyển dụng của người phỏng vấn
           </p>
         </div>
@@ -77,7 +77,7 @@ export default function RecommendationSection({
                 className={`w-full text-left p-3 rounded-xl border transition-all cursor-pointer relative overflow-hidden space-y-0.5 ${
                   isSelected
                     ? opt.activeClass
-                    : 'bg-white/60 border-slate-200/70 hover:bg-white/90 text-slate-800'
+                    : 'bg-white/75 border-[#dce8f5] hover:bg-white text-[#0b1f3a]'
                 }`}
               >
                 <div className="flex items-center justify-between">
@@ -94,13 +94,13 @@ export default function RecommendationSection({
       </div>
 
       {/* General Feedback & Summary Notes */}
-      <div className="p-4 space-y-3 border shadow-lg sm:p-5 bg-white/40 backdrop-blur-xl border-white/60 shadow-blue-500/5 rounded-2xl md:rounded-3xl">
+      <div className="p-4 space-y-3 border shadow-lg sm:p-5 bg-white/65 backdrop-blur-xl border-white/85 rounded-2xl md:rounded-3xl">
         <div>
-          <h3 className="flex items-center gap-2 text-base font-extrabold text-slate-900">
-            <FileText size={16} className="text-[#3B82F6]" />
+          <h3 className="flex items-center gap-2 text-base font-extrabold text-[#0b1f3a]">
+            <FileText size={16} className="text-[#0052cc]" />
             <span>Nhận xét chung</span>
           </h3>
-          <p className="text-xs font-semibold text-slate-500">
+          <p className="text-xs font-semibold text-[#5b728a]">
             Ghi chú hoặc thông điệp gửi tới bộ phận Tuyển dụng / HR
           </p>
         </div>

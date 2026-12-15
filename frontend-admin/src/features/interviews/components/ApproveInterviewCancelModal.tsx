@@ -74,23 +74,23 @@ export function ApproveInterviewCancelModal({
     <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4">
       {/* Glassmorphism Backdrop */}
       <div
-        className="fixed inset-0 bg-slate-950/40 backdrop-blur-md transition-opacity animate-in fade-in duration-200"
+        className="fixed inset-0 bg-[#0b1f3a]/35 backdrop-blur-md transition-opacity animate-in fade-in duration-200"
         onClick={onClose}
       />
 
       {/* Dialog Window */}
-      <div className="relative w-full max-w-lg bg-white/95 backdrop-blur-2xl rounded-3xl shadow-2xl shadow-rose-500/10 z-10 overflow-hidden flex flex-col max-h-[90vh] animate-in zoom-in-95 duration-200 text-slate-900 border border-white/80">
+      <div className="relative w-full max-w-lg glass-modal rounded-3xl z-10 overflow-hidden flex flex-col max-h-[90vh] animate-in zoom-in-95 duration-200 text-[#0b1f3a]">
         {/* Header */}
-        <div className="px-6 pt-6 pb-4 flex items-start justify-between border-b border-slate-100/80 bg-gradient-to-r from-rose-500/10 via-amber-500/5 to-transparent">
+        <div className="px-6 pt-6 pb-4 flex items-start justify-between border-b border-[#dce8f5]/80 bg-gradient-to-r from-rose-500/10 via-amber-500/5 to-transparent">
           <div className="flex items-center gap-3">
             <div className="p-2.5 bg-rose-500/15 text-rose-600 rounded-2xl border border-rose-200/60 shadow-2xs">
               <CalendarX size={22} />
             </div>
             <div>
-              <h2 className="text-lg font-extrabold text-slate-900 tracking-tight">
+              <h2 className="text-lg font-extrabold text-[#0b1f3a] tracking-tight">
                 Duyệt Yêu Cầu Hủy Lịch Phỏng Vấn
               </h2>
-              <p className="text-xs font-semibold text-slate-500 mt-0.5">
+              <p className="text-xs font-semibold text-[#5b728a] mt-0.5">
                 Xác nhận đồng ý hủy lịch phỏng vấn theo yêu cầu của ứng viên
               </p>
             </div>
@@ -99,7 +99,7 @@ export function ApproveInterviewCancelModal({
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-xl transition-colors cursor-pointer"
+            className="p-1.5 text-[#5b728a] hover:text-[#0b1f3a] hover:bg-[#eff8ff] rounded-xl transition-colors cursor-pointer"
           >
             <X size={18} />
           </button>
@@ -115,13 +115,13 @@ export function ApproveInterviewCancelModal({
           )}
 
           {/* Candidate & Job Info Card */}
-          <div className="p-4 bg-slate-50/80 border border-slate-200/60 rounded-2xl space-y-2 text-xs">
-            <div className="flex items-center justify-between border-b border-slate-200/60 pb-2">
-              <span className="font-extrabold text-slate-900 text-sm flex items-center gap-1.5">
-                <User size={15} className="text-[#3B82F6]" />
+          <div className="p-4 bg-[#f2f7fc] border border-[#dce8f5] rounded-2xl space-y-2 text-xs">
+            <div className="flex items-center justify-between border-b border-[#dce8f5] pb-2">
+              <span className="font-extrabold text-[#0b1f3a] text-sm flex items-center gap-1.5">
+                <User size={15} className="text-[#0052cc]" />
                 {candName}
               </span>
-              <span className="px-2.5 py-0.5 rounded-full text-[10.5px] font-extrabold bg-blue-50 text-blue-700 border border-blue-200">
+              <span className="px-2.5 py-0.5 rounded-full text-[10.5px] font-extrabold bg-[#eff8ff] text-[#0052cc] border border-[#c3daf2]">
                 <Briefcase size={11} className="inline mr-1" />
                 {jobTitle}
               </span>

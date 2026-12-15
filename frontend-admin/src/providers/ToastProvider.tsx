@@ -53,7 +53,7 @@ function ToastCard({
 
   const icons: Record<ToastType, React.ReactNode> = {
     success: <CheckCircle2 size={16} className="text-emerald-600 shrink-0" />,
-    info: <Info size={16} className="text-emerald-600 shrink-0" />,
+    info: <Info size={16} className="text-[#0284c7] shrink-0" />,
     error: <AlertCircle size={16} className="text-rose-500 shrink-0" />,
     warning: <AlertTriangle size={16} className="text-amber-500 shrink-0" />,
   };
@@ -65,9 +65,9 @@ function ToastCard({
       bar: 'bg-emerald-500',
     },
     info: {
-      card: 'bg-emerald-50/95 border-emerald-200 text-emerald-900 shadow-emerald-500/10',
-      close: 'text-emerald-500 hover:text-emerald-800 hover:bg-emerald-100/80',
-      bar: 'bg-emerald-500',
+      card: 'bg-sky-50/95 border-sky-200 text-[#0b1f3a] shadow-sky-500/10',
+      close: 'text-[#0284c7] hover:text-[#003d99] hover:bg-sky-100/80',
+      bar: 'bg-[#0284c7]',
     },
     error: {
       card: 'bg-rose-50/95 border-rose-200 text-rose-900 shadow-rose-500/10',
@@ -119,17 +119,6 @@ function ToastCard({
           }}
         />
       </div>
-
-      <style jsx>{`
-        @keyframes toastProgressBar {
-          from {
-            width: 100%;
-          }
-          to {
-            width: 0%;
-          }
-        }
-      `}</style>
     </div>
   );
 }

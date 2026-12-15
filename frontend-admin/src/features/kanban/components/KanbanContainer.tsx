@@ -54,10 +54,10 @@ interface KanbanContainerProps {
 }
 
 const DEFAULT_STAGES: PipelineStage[] = [
-  { _id: "stage-1", name: "Mới ứng tuyển", color: "#6366f1", order: 1 },
+  { _id: "stage-1", name: "Mới ứng tuyển", color: "#0052cc", order: 1 },
   { _id: "stage-2", name: "Sàng lọc CV", color: "#f59e0b", order: 2 },
-  { _id: "stage-3", name: "Phỏng vấn sơ loại", color: "#8b5cf6", order: 3 },
-  { _id: "stage-4", name: "Phỏng vấn chuyên môn", color: "#3b82f6", order: 4 },
+  { _id: "stage-3", name: "Phỏng vấn sơ loại", color: "#0284c7", order: 3 },
+  { _id: "stage-4", name: "Phỏng vấn chuyên môn", color: "#06b6d4", order: 4 },
   { _id: "stage-5", name: "Đề nghị nhận việc", color: "#10b981", order: 5 },
 ];
 
@@ -659,8 +659,8 @@ export default function KanbanContainer({
                       onClick={() => setCarouselIndex(idx)}
                       className={`h-2 rounded-full transition-all cursor-pointer ${
                         carouselIndex === idx
-                          ? "w-6 bg-indigo-600"
-                          : "w-2 bg-slate-300 hover:bg-slate-400"
+                          ? "w-6 bg-[#0052cc]"
+                          : "w-2 bg-[#c3daf2] hover:bg-[#93c5fd]"
                       }`}
                       title={`Trang ${idx + 1}`}
                     />
@@ -676,7 +676,7 @@ export default function KanbanContainer({
                     className={`px-3 py-1.5 rounded-xl border text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
                       carouselIndex === 0
                         ? "bg-white/40 text-slate-300 border-white/60 cursor-not-allowed"
-                        : "bg-white text-slate-700 border-white/80 hover:bg-white hover:text-indigo-600 shadow-2xs active:scale-95"
+                        : "bg-white/85 text-[#1e3a5f] border-[#dce8f5] hover:bg-white hover:text-[#0052cc] hover:border-[#93c5fd] shadow-2xs active:scale-95"
                     }`}
                     title="Xem các giai đoạn trước"
                   >
@@ -691,7 +691,7 @@ export default function KanbanContainer({
                     className={`px-3 py-1.5 rounded-xl border text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer ${
                       carouselIndex >= maxCarouselIndex
                         ? "bg-white/40 text-slate-300 border-white/60 cursor-not-allowed"
-                        : "bg-white text-slate-700 border-white/80 hover:bg-white hover:text-indigo-600 shadow-2xs active:scale-95"
+                        : "bg-white/85 text-[#1e3a5f] border-[#dce8f5] hover:bg-white hover:text-[#0052cc] hover:border-[#93c5fd] shadow-2xs active:scale-95"
                     }`}
                     title="Xem các giai đoạn tiếp theo"
                   >
@@ -707,13 +707,13 @@ export default function KanbanContainer({
 
       {!selectedJobId ? (
         /* Empty State Placeholder when No Position Selected */
-        <div className="w-full bg-white/20 border-2 border-slate-300/80 shadow-xl rounded-3xl p-16 flex flex-col items-center justify-center text-center space-y-4 backdrop-blur-md">
-          <div className="w-16 h-16 rounded-3xl bg-blue-500/10 border border-blue-200/60 flex items-center justify-center text-[#3B82F6] shadow-2xs">
+        <div className="w-full bg-white/55 border border-white/85 shadow-lg rounded-3xl p-16 flex flex-col items-center justify-center text-center space-y-4 backdrop-blur-md">
+          <div className="w-16 h-16 rounded-3xl bg-[#eff8ff] border border-[#c3daf2] flex items-center justify-center text-[#0052cc] shadow-2xs">
             <Briefcase size={32} />
           </div>
           <div className="max-w-md space-y-1.5">
-            <h3 className="text-lg font-black text-slate-900">Vui lòng chọn Vị trí tuyển dụng</h3>
-            <p className="text-xs font-semibold text-slate-500 leading-relaxed">
+            <h3 className="text-lg font-extrabold text-[#0b1f3a]">Vui lòng chọn Vị trí tuyển dụng</h3>
+            <p className="text-xs font-semibold text-[#5b728a] leading-relaxed">
               Bảng Kanban hiển thị ứng viên và quy trình phỏng vấn theo từng vị trí cụ thể của phòng ban. Vui lòng chọn vị trí ở bộ lọc trên.
             </p>
           </div>
@@ -750,8 +750,8 @@ export default function KanbanContainer({
                 onClick={handlePrev}
                 className={`absolute left-2.5 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full backdrop-blur-md shadow-lg border flex items-center justify-center transition-all cursor-pointer group ${
                   edgeActive === "left"
-                    ? "bg-indigo-600 text-white border-indigo-400 scale-125 shadow-xl shadow-indigo-500/50 ring-4 ring-indigo-200"
-                    : "bg-white/95 text-gray-700 border-gray-200 hover:text-indigo-600 hover:scale-110 active:scale-95"
+                    ? "tc-brand-gradient text-white border-sky-300 scale-125 shadow-xl shadow-[#0284c7]/45 ring-4 ring-sky-200"
+                    : "bg-white/95 text-[#1e3a5f] border-[#dce8f5] hover:text-[#0052cc] hover:scale-110 active:scale-95"
                 }`}
                 title="Giai đoạn trước"
               >
@@ -766,8 +766,8 @@ export default function KanbanContainer({
                 onClick={handleNext}
                 className={`absolute right-2.5 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full backdrop-blur-md shadow-lg border flex items-center justify-center transition-all cursor-pointer group ${
                   edgeActive === "right"
-                    ? "bg-indigo-600 text-white border-indigo-400 scale-125 shadow-xl shadow-indigo-500/50 ring-4 ring-indigo-200"
-                    : "bg-white/95 text-gray-700 border-gray-200 hover:text-indigo-600 hover:scale-110 active:scale-95"
+                    ? "tc-brand-gradient text-white border-sky-300 scale-125 shadow-xl shadow-[#0284c7]/45 ring-4 ring-sky-200"
+                    : "bg-white/95 text-[#1e3a5f] border-[#dce8f5] hover:text-[#0052cc] hover:scale-110 active:scale-95"
                 }`}
                 title="Giai đoạn sau"
               >
@@ -905,7 +905,7 @@ export default function KanbanContainer({
         <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4">
           {/* Backdrop full viewport covering entire screen including navbar and sidebar */}
           <div
-            className="fixed inset-0 bg-slate-950/50 backdrop-blur-sm transition-opacity animate-in fade-in duration-200"
+            className="fixed inset-0 bg-[#0b1f3a]/35 backdrop-blur-sm transition-opacity animate-in fade-in duration-200"
             onClick={() => {
               setBackwardMoveTarget(null);
               setBackwardReason("");
@@ -913,19 +913,19 @@ export default function KanbanContainer({
           />
 
           {/* Modal Card */}
-          <div className="relative w-full max-w-lg bg-white rounded-2xl shadow-2xl z-10 overflow-hidden flex flex-col max-h-[90vh] animate-in zoom-in-95 duration-200 text-slate-900 border border-slate-100">
+          <div className="relative w-full max-w-lg glass-modal rounded-3xl z-10 overflow-hidden flex flex-col max-h-[90vh] animate-in zoom-in-95 duration-200 text-[#0b1f3a]">
             {/* Modal Header */}
-            <div className="px-6 pt-6 pb-4 flex items-start justify-between border-b border-slate-100 bg-amber-50/50">
+            <div className="px-6 pt-6 pb-4 flex items-start justify-between border-b border-[#dce8f5]/80 bg-amber-50/50">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
                   <RotateCcw size={20} />
                 </div>
                 <div>
-                  <h3 className="text-lg font-bold text-slate-900 tracking-tight">
+                  <h3 className="text-lg font-extrabold text-[#0b1f3a] tracking-tight">
                     Xác nhận chuyển lùi giai đoạn
                   </h3>
-                  <p className="text-xs font-semibold text-slate-500 mt-0.5">
-                    Hồ sơ: <span className="text-slate-800 font-bold">{backwardMoveTarget.candidateName}</span>
+                  <p className="text-xs font-semibold text-[#5b728a] mt-0.5">
+                    Hồ sơ: <span className="text-[#0b1f3a] font-bold">{backwardMoveTarget.candidateName}</span>
                   </p>
                 </div>
               </div>
@@ -935,7 +935,7 @@ export default function KanbanContainer({
                   setBackwardMoveTarget(null);
                   setBackwardReason("");
                 }}
-                className="p-1.5 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-xl transition-colors cursor-pointer"
+                className="p-1.5 text-[#5b728a] hover:text-[#0b1f3a] hover:bg-[#eff8ff] rounded-xl transition-colors cursor-pointer"
               >
                 <X size={18} />
               </button>
@@ -943,20 +943,20 @@ export default function KanbanContainer({
 
             {/* Modal Content */}
             <div className="p-6 space-y-4">
-              <p className="text-sm text-slate-600 leading-relaxed">
+              <p className="text-sm text-[#3b526b] leading-relaxed">
                 Bạn có chắc chắn muốn chuyển ứng viên{" "}
-                <span className="font-semibold text-slate-900">{backwardMoveTarget.candidateName}</span> từ giai đoạn{" "}
-                <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-indigo-50 text-indigo-700 border border-indigo-200">
+                <span className="font-bold text-[#0b1f3a]">{backwardMoveTarget.candidateName}</span> từ giai đoạn{" "}
+                <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-bold bg-[#eff8ff] text-[#0052cc] border border-[#c3daf2]">
                   "{backwardMoveTarget.fromStageName}"
                 </span>{" "}
                 về{" "}
-                <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-amber-50 text-amber-700 border border-amber-200">
+                <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-bold bg-amber-50 text-amber-700 border border-amber-200">
                   "{backwardMoveTarget.toStageName}"
                 </span>?
               </p>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                <label className="block text-xs font-bold text-[#1e3a5f] uppercase tracking-wider mb-1.5">
                   Lý do chuyển lùi (Ghi vào nhật ký hồ sơ)
                 </label>
                 <textarea
@@ -964,20 +964,20 @@ export default function KanbanContainer({
                   onChange={(e) => setBackwardReason(e.target.value)}
                   placeholder="Nhập lý do chuyển lùi giai đoạn (ví dụ: Cần đánh giá lại kỹ thuật, bổ sung vòng phỏng vấn)..."
                   rows={3}
-                  className="w-full text-sm border border-slate-200 rounded-xl p-3 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 focus:outline-none transition-all placeholder:text-slate-400"
+                  className="w-full text-sm bg-white/85 border border-[#dce8f5] rounded-xl p-3 focus:ring-3 focus:ring-[#0284c7]/15 focus:border-[#0284c7] focus:outline-none transition-all placeholder:text-[#5b728a]/70 text-[#0b1f3a]"
                 />
               </div>
             </div>
 
             {/* Modal Footer */}
-            <div className="px-6 py-4 bg-slate-50 border-t border-slate-100 flex justify-end gap-3">
+            <div className="px-6 py-4 bg-white/60 border-t border-[#dce8f5]/80 flex justify-end gap-3">
               <button
                 type="button"
                 onClick={() => {
                   setBackwardMoveTarget(null);
                   setBackwardReason("");
                 }}
-                className="px-4 py-2 text-sm font-semibold text-slate-600 hover:text-slate-800 bg-white border border-slate-200 hover:bg-slate-50 rounded-xl transition-colors cursor-pointer shadow-sm"
+                className="px-4 py-2 text-xs font-bold text-[#3b526b] hover:text-[#0b1f3a] bg-white/85 border border-[#dce8f5] hover:bg-white rounded-xl transition-colors cursor-pointer shadow-2xs"
               >
                 Hủy bỏ
               </button>
@@ -990,7 +990,7 @@ export default function KanbanContainer({
                   setBackwardReason("");
                   await executeMoveStage(target.appId, target.targetStageId, reason);
                 }}
-                className="px-4 py-2 text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl transition-colors cursor-pointer shadow-sm shadow-indigo-500/20"
+                className="tc-btn-primary px-4 py-2 text-xs font-bold rounded-xl cursor-pointer"
               >
                 Xác nhận chuyển
               </button>

@@ -511,9 +511,9 @@ export default function InterviewsManager({
 
       {/* Main Content Area (Full Width) */}
       {isLoading ? (
-        <div className="py-20 space-y-3 text-center border bg-white/20 border-white/60 rounded-3xl">
-          <Loader2 size={32} className="animate-spin text-[#3B82F6] mx-auto" />
-          <p className="text-xs font-medium text-slate-500">Đang tải danh sách phỏng vấn...</p>
+        <div className="py-20 space-y-3 text-center border bg-white/55 border-white/80 rounded-3xl">
+          <Loader2 size={32} className="animate-spin text-[#0052cc] mx-auto" />
+          <p className="text-xs font-medium text-[#5b728a]">Đang tải danh sách phỏng vấn...</p>
         </div>
       ) : viewMode === 'list' ? (
         /* LIST VIEW MODE */

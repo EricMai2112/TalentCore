@@ -31,7 +31,7 @@ export default function KanbanStageSelectPill({
     visibility: "hidden",
   });
 
-  const stageColor = accentColor || currentStage?.color || "#6366f1";
+  const stageColor = accentColor || currentStage?.color || "#0052cc";
   const stageName = currentStage?.name || "Chưa xác định";
   const currentKey = currentStage?._id || currentStage?.name || "";
   const isInteractive = !disabled && stages.length > 1;
@@ -136,7 +136,7 @@ export default function KanbanStageSelectPill({
           isInteractive
             ? "cursor-pointer hover:brightness-95 active:scale-[0.98]"
             : "cursor-default opacity-80"
-        } ${isOpen ? "ring-2 ring-indigo-500/25" : ""}`}
+        } ${isOpen ? "ring-2 ring-[#0284c7]/25" : ""}`}
       >
         <span
           className="w-2 h-2 rounded-full shrink-0"
@@ -166,7 +166,7 @@ export default function KanbanStageSelectPill({
             {stages.map((stage) => {
               const key = stage._id || stage.name;
               const isSelected = key === currentKey;
-              const itemColor = stage.color || "#6366f1";
+              const itemColor = stage.color || "#0052cc";
 
               return (
                 <button
@@ -180,8 +180,8 @@ export default function KanbanStageSelectPill({
                   }}
                   className={`w-full px-2.5 py-2 rounded-xl text-left text-xs font-semibold flex items-center justify-between gap-2 transition-colors cursor-pointer ${
                     isSelected
-                      ? "bg-indigo-50/90 text-indigo-700 font-bold"
-                      : "text-slate-700 hover:bg-slate-100/80"
+                      ? "bg-[#eff8ff] text-[#0052cc] font-bold"
+                      : "text-[#1e3a5f] hover:bg-[#eff8ff]/70"
                   }`}
                 >
                   <span className="flex items-center gap-2 min-w-0">
@@ -192,7 +192,7 @@ export default function KanbanStageSelectPill({
                     <span className="truncate">{stage.name}</span>
                   </span>
                   {isSelected && (
-                    <Check size={14} className="text-indigo-600 shrink-0" />
+                    <Check size={14} className="text-[#0052cc] shrink-0" />
                   )}
                 </button>
               );

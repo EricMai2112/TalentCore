@@ -42,15 +42,15 @@ export default function InterviewsFilterToolbar({
   onResetFilters,
 }: InterviewsFilterToolbarProps) {
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3">
+    <div className="flex flex-wrap items-center justify-between gap-2.5">
       {/* Left: Filter Controls Group */}
-      <div className="flex flex-wrap items-center gap-2.5 flex-1 min-w-0">
+      <div className="flex flex-wrap items-center gap-2 flex-1 min-w-0">
         {/* Search Input for Candidate & Position & Interviewer */}
-        <div className="w-full sm:w-60 lg:w-64">
+        <div className="w-full sm:w-56 lg:w-60">
           <CustomInput
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Tìm theo ứng viên, người phỏng vấn..."
+            placeholder="Tìm ứng viên, interviewer..."
             icon={<Search size={15} />}
             className="!py-1.5 !rounded-xl text-xs"
           />
@@ -67,7 +67,7 @@ export default function InterviewsFilterToolbar({
           disabled={isDeptManager || isEmployee}
           icon={<Building2 size={14} />}
           size="sm"
-          className="w-full sm:w-auto"
+          className="w-full sm:w-44"
           placeholder="Tất cả phòng ban"
           options={[
             ...(!isDeptManager && !isEmployee ? [{ value: 'ALL', label: 'Tất cả phòng ban' }] : []),
@@ -84,7 +84,7 @@ export default function InterviewsFilterToolbar({
           onChange={(val) => setPositionFilter(val)}
           icon={<Briefcase size={14} />}
           size="sm"
-          className="w-full sm:w-auto"
+          className="w-full sm:w-44"
           placeholder="Tất cả vị trí"
           options={[
             { value: 'ALL', label: 'Tất cả vị trí' },
@@ -101,7 +101,7 @@ export default function InterviewsFilterToolbar({
           onChange={(val) => setStatusFilter(val)}
           icon={<Filter size={14} />}
           size="sm"
-          className="w-full sm:w-auto"
+          className="w-full sm:w-44"
           placeholder="Tất cả trạng thái"
           options={[
             { value: 'ALL', label: 'Tất cả trạng thái' },
@@ -118,23 +118,23 @@ export default function InterviewsFilterToolbar({
         <button
           type="button"
           onClick={onResetFilters}
-          className="px-3 py-1.5 rounded-xl border border-white/80 bg-white/60 hover:bg-white text-slate-600 hover:text-rose-600 text-xs font-semibold flex items-center gap-1.5 shadow-2xs transition-all cursor-pointer shrink-0"
+          className="px-3 py-1.5 rounded-xl border border-[#dce8f5] bg-white/85 hover:bg-white text-[#1e3a5f] hover:text-[#0052cc] hover:border-[#93c5fd] text-xs font-bold flex items-center gap-1.5 shadow-2xs transition-all cursor-pointer shrink-0 whitespace-nowrap"
           title="Đặt lại tất cả bộ lọc"
         >
-          <RotateCcw size={14} />
+          <RotateCcw size={13} className="text-[#0052cc]" />
           <span>Đặt lại</span>
         </button>
       </div>
 
       {/* Right: View Mode Toggle Pill (Aligned Far Right) */}
-      <div className="flex items-center gap-1 bg-white/40 border border-white/60 p-1 rounded-xl shadow-2xs backdrop-blur-md shrink-0 ml-auto">
+      <div className="tc-segmented-control shrink-0 ml-auto">
         <button
           type="button"
           onClick={() => setViewMode('list')}
-          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+          className={`flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
             viewMode === 'list'
-              ? 'bg-[#3B82F6] text-white shadow-md shadow-blue-500/20'
-              : 'text-slate-600 hover:text-slate-900 hover:bg-white/40'
+              ? 'tc-brand-gradient text-white shadow-xs'
+              : 'text-[#1e3a5f] hover:text-[#0052cc] hover:bg-white/75'
           }`}
         >
           <List size={14} />
@@ -143,10 +143,10 @@ export default function InterviewsFilterToolbar({
         <button
           type="button"
           onClick={() => setViewMode('calendar')}
-          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+          className={`flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
             viewMode === 'calendar'
-              ? 'bg-[#3B82F6] text-white shadow-md shadow-blue-500/20'
-              : 'text-slate-600 hover:text-slate-900 hover:bg-white/40'
+              ? 'tc-brand-gradient text-white shadow-xs'
+              : 'text-[#1e3a5f] hover:text-[#0052cc] hover:bg-white/75'
           }`}
         >
           <CalendarIcon size={14} />

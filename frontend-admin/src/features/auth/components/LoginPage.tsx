@@ -22,19 +22,19 @@ export default function LoginPage() {
       </div>
 
       {/* ── RIGHT: Form card — Ultra Frosted Glass Panel ── */}
-      <GlassCard className="w-full md:w-[460px] shrink-0 rounded-3xl p-8 sm:p-10 flex flex-col shadow-2xl shadow-purple-500/10 bg-white/80 backdrop-blur-2xl border border-white/90">
+      <GlassCard variant="strong" className="w-full md:w-[460px] shrink-0 rounded-3xl p-8 sm:p-10 flex flex-col">
         {/* Logo + greeting */}
         <div className="mb-6 text-center">
-          <div className="flex justify-center mb-3">
-            <Image src={logo} alt="TalentCore" width={175} className="h-auto object-contain" />
+          <div className="flex justify-center mb-3.5">
+            <Image src={logo} alt="TalentCore" width={178} className="h-auto object-contain" />
           </div>
-          <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-gradient-to-r from-[#8B5CF6]/12 via-[#3B82F6]/12 to-[#06B6D4]/12 backdrop-blur-md border border-[#8B5CF6]/25 rounded-full shadow-2xs mb-2.5">
-            <PartyPopper size={13} className="text-[#8B5CF6] shrink-0" />
-            <span className="text-[11px] font-black uppercase tracking-wider bg-gradient-to-r from-[#8B5CF6] via-[#3B82F6] to-[#06B6D4] bg-clip-text text-transparent">
+          <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-[#eff8ff] border border-[#d5e8fa] rounded-full shadow-2xs mb-2.5">
+            <PartyPopper size={13} className="text-[#0052cc] shrink-0" />
+            <span className="tc-text-gradient text-[11px] font-extrabold uppercase tracking-[0.08em]">
               Hệ Thống Quản Trị Tuyển Dụng
             </span>
           </div>
-          <p className="text-xs font-semibold text-[#64748B]">
+          <p className="text-xs font-semibold text-[#5b728a]">
             Đăng nhập để quản lý ứng viên và lịch phỏng vấn
           </p>
         </div>
@@ -43,7 +43,7 @@ export default function LoginPage() {
         <LoginForm />
 
         {/* Footer */}
-        <p className="mt-8 text-center text-[11px] font-medium text-slate-400">
+        <p className="mt-8 text-center text-[11px] font-medium text-[#5b728a]">
           © {new Date().getFullYear()} TalentCore Platform — All rights reserved
         </p>
       </GlassCard>

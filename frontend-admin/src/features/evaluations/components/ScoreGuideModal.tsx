@@ -30,16 +30,16 @@ export const SCORE_LEVELS = [
   {
     score: 3,
     label: '3/5 - Đạt yêu cầu / Khá',
-    badgeClass: 'bg-blue-500/10 text-blue-700 border-blue-200/80',
-    numberClass: 'bg-[#3B82F6] text-white',
+    badgeClass: 'bg-[#eff8ff] text-[#0052cc] border-[#c3daf2]',
+    numberClass: 'bg-[#0052cc] text-white',
     description:
       'Đáp ứng đầy đủ các tiêu chí tiêu chuẩn cho vị trí tuyển dụng, có khả năng xử lý các công việc độc lập đúng tiến độ và chất lượng.'
   },
   {
     score: 4,
     label: '4/5 - Tốt / Vượt kỳ vọng',
-    badgeClass: 'bg-indigo-500/10 text-indigo-700 border-indigo-200/80',
-    numberClass: 'bg-indigo-600 text-white',
+    badgeClass: 'bg-[#e0f2fe] text-[#0284c7] border-[#bae6fd]',
+    numberClass: 'bg-[#0284c7] text-white',
     description:
       'Vượt kỳ vọng cơ bản, giải quyết tốt các bài toán/tình huống phức tạp, có tư duy chủ động cao và sẵn sàng hỗ trợ thành viên khác.'
   },
@@ -63,16 +63,16 @@ export default function ScoreGuideModal({ isOpen, onClose }: ScoreGuideModalProp
   if (!isOpen || !mounted) return null
 
   return createPortal(
-    <div className="fixed inset-0 z-[9999] bg-black/45 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-[9999] bg-[#0b1f3a]/35 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in duration-200">
       <div
-        className="relative w-full max-w-lg p-5 space-y-4 overflow-hidden duration-200 border shadow-2xl bg-white/95 backdrop-blur-3xl rounded-3xl border-white/80 sm:p-6 animate-in zoom-in-95"
+        className="relative w-full max-w-lg p-5 space-y-4 overflow-hidden duration-200 glass-modal rounded-3xl sm:p-6 animate-in zoom-in-95"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header Icon & Title */}
-        <div className="flex items-start justify-between border-b border-slate-100 pb-3.5">
+        <div className="flex items-start justify-between border-b border-[#dce8f5] pb-3.5">
           <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-2xl bg-blue-500/10 border border-blue-400/30 flex items-center justify-center text-[#3B82F6] shadow-xs shrink-0">
-              <HelpCircle size={22} className="text-[#3B82F6]" />
+            <div className="w-11 h-11 rounded-2xl bg-[#eff8ff] border border-[#c3daf2] flex items-center justify-center text-[#0052cc] shadow-xs shrink-0">
+              <HelpCircle size={22} className="text-[#0052cc]" />
             </div>
             <div>
               <h3 className="text-base font-extrabold text-slate-900 tracking-tight flex items-center gap-1.5">

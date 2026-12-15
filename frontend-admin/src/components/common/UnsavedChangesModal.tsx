@@ -46,20 +46,20 @@ export default function UnsavedChangesModal({
   }
 
   return createPortal(
-    <div className="fixed inset-0 z-[9999] bg-black/45 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in duration-200">
+    <div className="fixed inset-0 z-[9999] bg-[#0b1f3a]/35 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in duration-200">
       <div
-        className="relative bg-white/95 backdrop-blur-3xl rounded-3xl w-full max-w-md shadow-2xl shadow-rose-950/20 overflow-hidden border border-white/80 p-6 sm:p-7 space-y-5 animate-in zoom-in-95 duration-200"
+        className="relative glass-modal rounded-3xl w-full max-w-md overflow-hidden p-6 sm:p-7 space-y-5 animate-in zoom-in-95 duration-200"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header Icon & Close Button */}
         <div className="flex items-start justify-between pt-1">
-          <div className="w-13 h-13 rounded-2xl bg-amber-500/10 border border-amber-400/30 flex items-center justify-center text-amber-500 shadow-xs shrink-0">
+          <div className="w-13 h-13 rounded-2xl bg-amber-500/12 border border-amber-400/35 flex items-center justify-center text-amber-500 shadow-xs shrink-0">
             <AlertTriangle size={26} className="text-amber-500 stroke-[2.25]" />
           </div>
           <button
             type="button"
             onClick={handleClose}
-            className="p-2 text-slate-400 hover:text-slate-700 hover:bg-slate-100/80 rounded-xl transition-all cursor-pointer border border-transparent hover:border-slate-200/60"
+            className="p-2 text-[#5b728a] hover:text-[#0b1f3a] hover:bg-[#eff8ff] rounded-xl transition-all cursor-pointer border border-transparent hover:border-[#dce8f5]"
             title="Đóng"
           >
             <X size={18} />
@@ -68,22 +68,22 @@ export default function UnsavedChangesModal({
 
         {/* Title & Description */}
         <div className="space-y-2">
-          <h3 className="text-xl font-extrabold text-slate-900 tracking-tight">
+          <h3 className="text-xl font-extrabold text-[#0b1f3a] tracking-tight">
             {title}
           </h3>
-          <p className="text-xs sm:text-sm font-medium text-slate-600 leading-relaxed">
+          <p className="text-xs sm:text-sm font-medium text-[#3b526b] leading-relaxed">
             {description}
           </p>
         </div>
 
         {/* Action Buttons */}
-        <div className="flex items-center gap-3 border-t border-slate-100 pt-4.5">
+        <div className="flex items-center gap-3 border-t border-[#dce8f5]/80 pt-4.5">
           <button
             type="button"
             onClick={handleClose}
-            className="flex-1 py-2.5 px-4 bg-white hover:bg-slate-50 text-slate-700 font-bold text-xs sm:text-sm rounded-2xl border border-slate-200/90 shadow-2xs hover:shadow-xs transition-all cursor-pointer flex items-center justify-center gap-1.5"
+            className="flex-1 py-2.5 px-4 bg-white/85 hover:bg-white text-[#1e3a5f] font-bold text-xs sm:text-sm rounded-2xl border border-[#dce8f5] shadow-2xs hover:shadow-xs transition-all cursor-pointer flex items-center justify-center gap-1.5"
           >
-            <ArrowLeft size={16} className="text-slate-400" />
+            <ArrowLeft size={16} className="text-[#0284c7]" />
             <span>{cancelText}</span>
           </button>
           <button
