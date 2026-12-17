@@ -169,43 +169,37 @@ export const OffersManager: React.FC<OffersManagerProps> = ({
     switch (status) {
       case OfferStatus.DRAFT:
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-2xs font-bold bg-[#f2f7fc] text-[#3b526b] border border-[#dce8f5] whitespace-nowrap">
-            <Clock className="w-3 h-3 shrink-0" />
+          <span className="inline-flex items-center px-2.5 py-1 rounded-full text-2xs font-bold bg-[#f2f7fc] text-[#3b526b] border border-[#dce8f5] whitespace-nowrap">
             Bản nháp
           </span>
         )
       case OfferStatus.SENT:
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-2xs font-bold bg-amber-50 text-amber-700 border border-amber-200/80 whitespace-nowrap">
-            <Send className="w-3 h-3 shrink-0" />
+          <span className="inline-flex items-center px-2.5 py-1 rounded-full text-2xs font-bold bg-amber-50 text-amber-700 border border-amber-200/80 whitespace-nowrap">
             Chờ phản hồi
           </span>
         )
       case OfferStatus.ACCEPTED:
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-2xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/80 whitespace-nowrap">
-            <CheckCircle2 className="w-3 h-3 shrink-0" />
+          <span className="inline-flex items-center px-2.5 py-1 rounded-full text-2xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/80 whitespace-nowrap">
             Đã đồng ý
           </span>
         )
       case OfferStatus.DECLINED:
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-2xs font-bold bg-rose-50 text-rose-700 border border-rose-200/80 whitespace-nowrap">
-            <XCircle className="w-3 h-3 shrink-0" />
+          <span className="inline-flex items-center px-2.5 py-1 rounded-full text-2xs font-bold bg-rose-50 text-rose-700 border border-rose-200/80 whitespace-nowrap">
             Đã từ chối
           </span>
         )
       case OfferStatus.CANCELLED:
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-2xs font-bold bg-slate-100 text-[#5b728a] border border-slate-200/70 whitespace-nowrap">
-            <Ban className="w-3 h-3 shrink-0" />
+          <span className="inline-flex items-center px-2.5 py-1 rounded-full text-2xs font-bold bg-slate-100 text-[#5b728a] border border-slate-200/70 whitespace-nowrap">
             Đã thu hồi
           </span>
         )
       case OfferStatus.EXPIRED:
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-2xs font-bold bg-orange-50 text-orange-700 border border-orange-200/80 whitespace-nowrap">
-            <Clock className="w-3 h-3 shrink-0" />
+          <span className="inline-flex items-center px-2.5 py-1 rounded-full text-2xs font-bold bg-orange-50 text-orange-700 border border-orange-200/80 whitespace-nowrap">
             Đã quá hạn
           </span>
         )
@@ -346,7 +340,7 @@ export const OffersManager: React.FC<OffersManagerProps> = ({
               const menuItems: CustomActionMenuItem[] = [
                 {
                   id: 'view',
-                  label: 'Xem chi tiết',
+                  label: 'Xem chi tiết Offer',
                   icon: <Eye className="w-4 h-4" />,
                   onClick: () => handleOpenDetail(offer)
                 }

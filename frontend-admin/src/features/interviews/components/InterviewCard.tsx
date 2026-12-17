@@ -217,7 +217,7 @@ export default function InterviewCard({
             items={[
               {
                 id: 'candidate_detail',
-                label: 'Xem chi tiết',
+                label: 'Xem chi tiết ứng viên',
                 icon: <Eye size={14} />,
                 variant: 'primary',
                 hidden: !onOpenCandidateDetailModal,

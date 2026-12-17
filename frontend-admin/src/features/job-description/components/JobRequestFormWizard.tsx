@@ -121,6 +121,15 @@ export default function JobRequestFormWizard({
 
   const [step, setStep] = useState(1)
   const [error, setError] = useState<string | null>(null)
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({})
+  const clearFieldError = (field: string) => {
+    setFieldErrors((prev) => {
+      if (!prev[field]) return prev
+      const next = { ...prev }
+      delete next[field]
+      return next
+    })
+  }
   const [isSubmitting, setIsSubmitting] = useState(false)
 
   // Unsaved changes state & refs
@@ -684,9 +693,12 @@ export default function JobRequestFormWizard({
   const handleNextStep = (e?: React.MouseEvent) => {
     if (e) e.preventDefault()
     setError(null)
+    setFieldErrors({})
     if (step === 1) {
+      const nextErrors: Record<string, string> = {}
       if (salaryError) {
-        return setError(salaryError)
+        nextErrors.minimumSalary = salaryError
+        nextErrors.maximumSalary = salaryError
       }
       const result = jobRequestStep1Schema.safeParse({
         title,
@@ -704,7 +716,16 @@ export default function JobRequestFormWizard({
         criteria
       })
       if (!result.success) {
-        return setError(result.error.issues[0]?.message || 'Thông tin bước 1 chưa hợp lệ')
+        for (const issue of result.error.issues) {
+          const key = String(issue.path[0] || '')
+          if (key && !nextErrors[key]) {
+            nextErrors[key] = issue.message
+          }
+        }
+      }
+      if (Object.keys(nextErrors).length > 0) {
+        setFieldErrors(nextErrors)
+        return
       }
       setStep(2)
     } else if (step === 2) {
@@ -714,7 +735,15 @@ export default function JobRequestFormWizard({
         benefits
       })
       if (!result.success) {
-        return setError(result.error.issues[0]?.message || 'Thông tin bước 2 chưa hợp lệ')
+        const nextErrors: Record<string, string> = {}
+        for (const issue of result.error.issues) {
+          const key = String(issue.path[0] || '')
+          if (key && !nextErrors[key]) {
+            nextErrors[key] = issue.message
+          }
+        }
+        setFieldErrors(nextErrors)
+        return
       }
       setStep(3)
     }
@@ -723,6 +752,7 @@ export default function JobRequestFormWizard({
   const handlePrevStep = (e?: React.MouseEvent) => {
     if (e) e.preventDefault()
     setError(null)
+    setFieldErrors({})
     if (step > 1) setStep(step - 1)
   }
 
@@ -977,10 +1007,12 @@ export default function JobRequestFormWizard({
   // Common save execution function (supports direct saving in edit mode or complete submit)
   const executeSave = async () => {
     setError(null)
+    setFieldErrors({})
 
+    const nextErrors: Record<string, string> = {}
     if (salaryError) {
-      setStep(1)
-      return setError(salaryError)
+      nextErrors.minimumSalary = salaryError
+      nextErrors.maximumSalary = salaryError
     }
 
     const validation = jobRequestFullSchema.safeParse({
@@ -1005,8 +1037,17 @@ export default function JobRequestFormWizard({
     })
 
     if (!validation.success) {
-      const issue = validation.error.issues[0]
-      const path = issue.path[0] as string
+      for (const issue of validation.error.issues) {
+        const key = String(issue.path[0] || '')
+        if (key && !nextErrors[key]) {
+          nextErrors[key] = issue.message
+        }
+      }
+    }
+
+    if (Object.keys(nextErrors).length > 0) {
+      setFieldErrors(nextErrors)
+      const firstKey = Object.keys(nextErrors)[0]
       if (
         [
           'title',
@@ -1019,16 +1060,17 @@ export default function JobRequestFormWizard({
           'headcount',
           'priority',
           'experienceLevel',
+          'applicationDeadline',
           'criteria'
-        ].includes(path)
+        ].includes(firstKey)
       ) {
         setStep(1)
-      } else if (['description', 'requirements', 'benefits'].includes(path)) {
+      } else if (['description', 'requirements', 'benefits'].includes(firstKey)) {
         setStep(2)
       } else {
         setStep(3)
       }
-      return setError(issue.message)
+      return
     }
 
     const payload = {
@@ -1103,14 +1145,6 @@ export default function JobRequestFormWizard({
 
   return (
     <div className="flex flex-col justify-between flex-1 w-full space-y-4">
-      {/* Error alert banner */}
-      {error && (
-        <div className="p-3.5 bg-rose-500/10 border border-rose-300/40 rounded-2xl flex items-center gap-3 text-rose-700 text-xs font-semibold shadow-2xs">
-          <AlertTriangle size={18} className="shrink-0 text-rose-500" />
-          <span>{error}</span>
-        </div>
-      )}
-
       {/* Main Form Container filling layout */}
       <form
         onSubmit={handleFormSubmit}
@@ -1209,7 +1243,11 @@ export default function JobRequestFormWizard({
                     label="Phòng ban"
                     required
                     value={departmentId}
-                    onChange={(val) => handleDepartmentChange(val)}
+                    error={fieldErrors.departmentId}
+                    onChange={(val) => {
+                      clearFieldError('departmentId')
+                      handleDepartmentChange(val)
+                    }}
                     isLocked={isDeptManager}
                     disabled={isDeptManager}
                     placeholder="-- Chọn phòng ban --"
@@ -1226,7 +1264,11 @@ export default function JobRequestFormWizard({
                     label="Vị trí tuyển dụng"
                     required
                     value={positionId}
-                    onChange={(val) => handlePositionChange(val)}
+                    error={fieldErrors.positionId}
+                    onChange={(val) => {
+                      clearFieldError('positionId')
+                      handlePositionChange(val)
+                    }}
                     disabled={!departmentId}
                     placeholder="-- Chọn vị trí từ danh mục --"
                     options={[
@@ -1243,7 +1285,11 @@ export default function JobRequestFormWizard({
                       label="Kinh nghiệm yêu cầu"
                       required
                       value={experienceLevel}
-                      onChange={(val) => handleExperienceLevelChange(val)}
+                      error={fieldErrors.experienceLevel}
+                      onChange={(val) => {
+                        clearFieldError('experienceLevel')
+                        handleExperienceLevelChange(val)
+                      }}
                       disabled={!positionId}
                       placeholder="-- Chọn cấp độ kinh nghiệm --"
                       options={[
@@ -1282,7 +1328,11 @@ export default function JobRequestFormWizard({
                     required
                     placeholder="VD: Senior Frontend Developer (ReactJS / Next.js)"
                     value={title}
-                    onChange={(e) => setTitle(e.target.value)}
+                    error={fieldErrors.title}
+                    onChange={(e) => {
+                      clearFieldError('title')
+                      setTitle(e.target.value)
+                    }}
                   />
 
                   <CustomInput
@@ -1290,13 +1340,21 @@ export default function JobRequestFormWizard({
                     required
                     placeholder="VD: Hà Nội, TP. Hồ Chí Minh"
                     value={location}
-                    onChange={(e) => setLocation(e.target.value)}
+                    error={fieldErrors.location}
+                    onChange={(e) => {
+                      clearFieldError('location')
+                      setLocation(e.target.value)
+                    }}
                   />
 
                   <CustomSelect
                     label="Hình thức làm việc"
                     value={employmentType}
-                    onChange={(val) => setEmploymentType(val as EmploymentType)}
+                    error={fieldErrors.employmentType}
+                    onChange={(val) => {
+                      clearFieldError('employmentType')
+                      setEmploymentType(val as EmploymentType)
+                    }}
                     options={[
                       { value: EmploymentType.FULL_TIME, label: 'Full-time' },
                       { value: EmploymentType.PART_TIME, label: 'Part-time' },
@@ -1312,7 +1370,11 @@ export default function JobRequestFormWizard({
                     type="number"
                     min={1}
                     value={headcount}
-                    onChange={(e) => setHeadcount(Number(e.target.value))}
+                    error={fieldErrors.headcount}
+                    onChange={(e) => {
+                      clearFieldError('headcount')
+                      setHeadcount(Number(e.target.value))
+                    }}
                   />
                 </div>
 
@@ -1324,12 +1386,13 @@ export default function JobRequestFormWizard({
                     type="number"
                     min={0}
                     placeholder="VD: 15000000"
-                    helperText={salaryError ? undefined : "Nhập 0 ở cả 2 để hiển thị Thỏa thuận"}
-                    error={salaryError}
+                    helperText={salaryError || fieldErrors.minimumSalary ? undefined : "Nhập 0 ở cả 2 để hiển thị Thỏa thuận"}
+                    error={salaryError || fieldErrors.minimumSalary}
                     value={minimumSalary}
-                    onChange={(e) =>
+                    onChange={(e) => {
+                      clearFieldError('minimumSalary')
                       setMinimumSalary(e.target.value === '' ? '' : Number(e.target.value))
-                    }
+                    }}
                   />
 
                   <CustomInput
@@ -1338,12 +1401,13 @@ export default function JobRequestFormWizard({
                     type="number"
                     min={0}
                     placeholder="VD: 25000000"
-                    helperText={salaryError ? undefined : "Nhập 0 ở cả 2 để hiển thị Thỏa thuận"}
-                    error={salaryError}
+                    helperText={salaryError || fieldErrors.maximumSalary ? undefined : "Nhập 0 ở cả 2 để hiển thị Thỏa thuận"}
+                    error={salaryError || fieldErrors.maximumSalary}
                     value={maximumSalary}
-                    onChange={(e) =>
+                    onChange={(e) => {
+                      clearFieldError('maximumSalary')
                       setMaximumSalary(e.target.value === '' ? '' : Number(e.target.value))
-                    }
+                    }}
                   />
 
                   {/* Application Deadline */}
@@ -1353,9 +1417,15 @@ export default function JobRequestFormWizard({
                     </label>
                     <CustomDatePicker
                       value={applicationDeadline}
-                      onChange={(val) => setApplicationDeadline(val)}
+                      onChange={(val) => {
+                        clearFieldError('applicationDeadline')
+                        setApplicationDeadline(val)
+                      }}
                       placeholder="dd/mm/yyyy"
                     />
+                    {fieldErrors.applicationDeadline && (
+                      <p className="text-xs font-medium text-rose-600">{fieldErrors.applicationDeadline}</p>
+                    )}
                   </div>
 
                   <CustomSelect
@@ -1717,7 +1787,11 @@ export default function JobRequestFormWizard({
                 rows={7}
                 placeholder="Mô tả chi tiết nhiệm vụ hàng ngày, quy trình làm việc, sản phẩm phát triển..."
                 value={description}
-                onChange={(e) => setDescription(e.target.value)}
+                error={fieldErrors.description}
+                onChange={(e) => {
+                  clearFieldError('description')
+                  setDescription(e.target.value)
+                }}
               />
 
               {/* Requirements */}
@@ -1727,7 +1801,11 @@ export default function JobRequestFormWizard({
                 rows={7}
                 placeholder="Kinh nghiệm chuyên môn tối thiểu, bằng cấp, ngoại ngữ, kỹ năng làm việc nhóm..."
                 value={requirements}
-                onChange={(e) => setRequirements(e.target.value)}
+                error={fieldErrors.requirements}
+                onChange={(e) => {
+                  clearFieldError('requirements')
+                  setRequirements(e.target.value)
+                }}
               />
 
               {/* Benefits */}
@@ -1737,7 +1815,11 @@ export default function JobRequestFormWizard({
                 rows={6}
                 placeholder="Lương thưởng hấp dẫn, bảo hiểm sức khỏe, máy tính làm việc, du lịch hàng năm..."
                 value={benefits}
-                onChange={(e) => setBenefits(e.target.value)}
+                error={fieldErrors.benefits}
+                onChange={(e) => {
+                  clearFieldError('benefits')
+                  setBenefits(e.target.value)
+                }}
               />
             </div>
           )}
@@ -1765,7 +1847,11 @@ export default function JobRequestFormWizard({
                   label="Mẫu Quy trình phỏng vấn"
                   required
                   value={selectedPipelineTemplateId}
-                  onChange={(val) => handlePipelineTemplateChange(val)}
+                  error={fieldErrors.pipelineTemplateId}
+                  onChange={(val) => {
+                    clearFieldError('pipelineTemplateId')
+                    handlePipelineTemplateChange(val)
+                  }}
                   placeholder="-- Chọn Mẫu Pipeline --"
                   options={[
                     { value: '', label: '-- Chọn Mẫu Pipeline --' },

@@ -51,17 +51,15 @@ export function CandidateStageBadge({
           borderColor: `${stageColor}40`,
           color: stageColor,
         }}
-        className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold border inline-flex items-center gap-1.5 whitespace-nowrap backdrop-blur-xs shadow-2xs ${className}`}
+        className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold border inline-flex items-center whitespace-nowrap backdrop-blur-xs shadow-2xs ${className}`}
       >
-        <span style={{ backgroundColor: stageColor }} className="w-1.5 h-1.5 rounded-full" />
         <span>{s}</span>
       </span>
     )
   }
 
   return (
-    <GlassBadge variant={variant} size={size} className={`gap-1.5 ${className}`}>
-      <span className={`w-1.5 h-1.5 rounded-full ${dotColor}`} />
+    <GlassBadge variant={variant} size={size} className={className}>
       <span>{s}</span>
     </GlassBadge>
   )

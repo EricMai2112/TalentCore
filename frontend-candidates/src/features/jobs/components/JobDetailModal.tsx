@@ -2,7 +2,9 @@
 
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { X, MapPin, Banknote, Briefcase, Calendar, CheckCircle2, Building2, Send, Sparkles, Gift } from "lucide-react";
+import { X, MapPin, Banknote, Briefcase, Calendar, CheckCircle2, Building2, Send, Sparkles, Gift, Clock } from "lucide-react";
+import { toast } from "react-toastify";
+import { useAuth } from "@/src/providers/AuthProvider";
 import { CandidateJob, EmploymentType } from "../types/job.types";
 import { formatJobSalary } from "../utils/salary.utils";
 
@@ -19,6 +21,7 @@ export default function JobDetailModal({
   job,
   onApply,
 }: JobDetailModalProps) {
+  const { user } = useAuth();
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -29,6 +32,7 @@ export default function JobDetailModal({
 
   const deptName = typeof job.departmentId === "object" ? job.departmentId?.name : "Công nghệ";
   const pipeline = typeof job.pipelineTemplateId === "object" ? job.pipelineTemplateId : null;
+  const expired = Boolean(job.applicationDeadline && new Date() > new Date(job.applicationDeadline));
 
   const getEmploymentLabel = (type: EmploymentType) => {
     switch (type) {
@@ -190,14 +194,24 @@ export default function JobDetailModal({
           </button>
           <button
             type="button"
+            disabled={expired}
             onClick={() => {
+              if (expired) return;
+              if (!user) {
+                toast.warning("Vui lòng đăng nhập để ứng tuyển vị trí này.");
+                return;
+              }
               onClose();
               onApply(job);
             }}
-            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm transition-all shadow-md shadow-blue-500/20 active:scale-95 cursor-pointer"
+            className={
+              expired
+                ? "inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-slate-200 text-slate-500 font-bold text-sm cursor-not-allowed"
+                : "inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm transition-all shadow-md shadow-blue-500/20 active:scale-95 cursor-pointer"
+            }
           >
-            <Send size={16} />
-            <span>Ứng tuyển ngay</span>
+            {expired ? <Clock size={16} /> : <Send size={16} />}
+            <span>{expired ? "Đã quá hạn" : "Ứng tuyển ngay"}</span>
           </button>
         </div>
       </div>
