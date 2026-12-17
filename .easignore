@@ -1,0 +1,23 @@
+# Loai bo cac thu muc khong lien quan khi upload len EAS (mobile-admin va mobile-candidates deu duoc giu lai)
+/.git
+/.github
+/.kiro
+/assets
+/backend
+/frontend-admin
+/frontend-candidates
+
+**/node_modules
+**/.expo
+**/dist
+**/web-build
+**/.next
+/mobile-candidates/ios
+/mobile-candidates/android
+**/*.jks
+**/*.p8
+**/*.p12
+**/*.pem
+**/*.mobileprovision
+
+# Khong ignore .env de build doc duoc EXPO_PUBLIC_API_URL

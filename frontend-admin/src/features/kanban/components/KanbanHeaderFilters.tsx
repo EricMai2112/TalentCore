@@ -161,7 +161,7 @@ export default function KanbanHeaderFilters({
             title="Bật/Tắt hiển thị hồ sơ đã từ chối"
           >
             <UserX size={14} className={showRejected ? 'text-rose-500' : 'text-[#5b728a]'} />
-            <span>{showRejected ? 'Đang hiện đơn từ chối' : 'Hiện đơn từ chối'}</span>
+            <span>Hiện đơn từ chối</span>
           </button>
         )}
 
