@@ -519,14 +519,9 @@ Bắt buộc chỉ trả về duy nhất một đối tượng JSON thuần túy
   }
 
   private async checkAndCompleteExpiredJobs(): Promise<void> {
-    const now = new Date();
-    await this.jobDescriptionModel.updateMany(
-      {
-        status: { $in: [JobStatus.JD_CREATED, JobStatus.APPROVED, JobStatus.PENDING] },
-        applicationDeadline: { $exists: true, $ne: null, $lt: now },
-      },
-      { $set: { status: JobStatus.COMPLETED } },
-    );
+    // Hết hạn applicationDeadline chỉ đóng nhận hồ sơ mới (được kiểm tra tại ApplicationService),
+    // không tự động chuyển JD sang COMPLETED vì các vòng phỏng vấn và offer vẫn có thể đang diễn ra.
+    return;
   }
 
   async findAll(): Promise<JobDescriptionDocument[]> {

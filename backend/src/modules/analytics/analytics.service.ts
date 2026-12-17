@@ -485,6 +485,11 @@ export class AnalyticsService {
     const stages = sortedStages.map((s, idx) => {
       const stageOrder = s.order;
       const countAtOrAfter = apps.filter((a) => {
+        // A rejected application is recorded at the stage where the candidate exited.
+        // Exclude it from later funnel stages even though its currentStageId is that stage.
+        if (a.status === ApplicationStatus.REJECTED && a.currentStageId?.toString() === s._id.toString()) {
+          return false;
+        }
         const order = stageOrderMap[a.currentStageId ? a.currentStageId.toString() : ''] || 0;
         return order >= stageOrder;
       }).length;

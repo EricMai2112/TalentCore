@@ -160,7 +160,7 @@ export default function JobRequestTable({
   const getPriorityConfig = (priority: JobPriority) => {
     switch (priority) {
       case JobPriority.HIGH:
-        return { label: '▲ Gấp', style: 'bg-rose-500/15 text-rose-700 border-rose-300/50' }
+        return { label: 'Gấp', style: 'bg-rose-500/15 text-rose-700 border-rose-300/50' }
       case JobPriority.LOW:
         return { label: 'Thấp', style: 'bg-[#f2f7fc] text-[#5b728a] border-[#dce8f5]' }
       case JobPriority.MEDIUM:
@@ -422,10 +422,7 @@ export default function JobRequestTable({
                               label: 'Đánh dấu Hoàn thành',
                               icon: <CheckCircle2 size={15} />,
                               variant: 'primary',
-                              hidden:
-                                !isHrAdmin ||
-                                (job.status !== JobStatus.APPROVED &&
-                                  job.status !== JobStatus.JD_CREATED),
+                              hidden: !isHrAdmin || job.status !== JobStatus.JD_CREATED,
                               onClick: () => onComplete(job)
                             },
                             {
