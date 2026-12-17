@@ -254,8 +254,8 @@ export default function CandidateRediscoverySection({
               </p>
             </div>
           ) : (
-            /* 4 columns layout on xl screen, responsive grid */
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5 pt-1">
+            /* 3 columns layout on lg/xl screen so badges and names stay on a single line */
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 pt-1">
               {candidates.map((cand) => {
                 const inv = cand.invitation
                 const isPending = inv?.status === InvitationStatus.PENDING
@@ -273,32 +273,32 @@ export default function CandidateRediscoverySection({
                   >
                     <div>
                       {/* Top Tier Medalist Badge & Interview Score */}
-                      <div className="flex items-center justify-between pb-2 mb-2 border-b border-slate-100">
+                      <div className="flex flex-wrap items-center justify-between gap-1.5 pb-2 mb-2 border-b border-slate-100">
                         {isOfferTier ? (
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/80 shadow-2xs">
-                            <Award size={12} className="text-emerald-600" />
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200/80 shadow-2xs whitespace-nowrap shrink-0">
+                            <Award size={12} className="text-emerald-600 shrink-0" />
                             {cand.stageBadgeTitle || 'Từng nhận Offer'}
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[11px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200/80 shadow-2xs">
-                            <Award size={12} className="text-indigo-600" />
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[11px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200/80 shadow-2xs whitespace-nowrap shrink-0">
+                            <Award size={12} className="text-indigo-600 shrink-0" />
                             {cand.stageBadgeTitle || 'Phỏng vấn tốt'}
                           </span>
                         )}
 
                         {cand.interviewScore && (
                           <span
-                            className="text-[11px] font-bold text-slate-700 inline-flex items-center gap-1 bg-amber-50/80 px-1.5 py-0.5 rounded-md border border-amber-200/60"
+                            className="text-[11px] font-bold text-slate-700 inline-flex items-center gap-1 bg-amber-50/80 px-2 py-0.5 rounded-md border border-amber-200/60 whitespace-nowrap shrink-0"
                             title={
                               cand.interviewRecommendationLabel
                                 ? `Đề xuất: ${cand.interviewRecommendationLabel}`
                                 : undefined
                             }
                           >
-                            <Star size={11} className="text-amber-500 fill-amber-400" />
-                            {cand.interviewScore}/5.0
+                            <Star size={11} className="text-amber-500 fill-amber-400 shrink-0" />
+                            <span>{cand.interviewScore}/5.0</span>
                             {cand.interviewRecommendationLabel && (
-                              <span className="text-[9px] font-semibold text-amber-700 hidden sm:inline">
+                              <span className="text-[10px] font-semibold text-amber-700 whitespace-nowrap">
                                 ({cand.interviewRecommendationLabel})
                               </span>
                             )}

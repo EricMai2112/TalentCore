@@ -4,6 +4,7 @@ import { UnauthorizedException, BadRequestException, ForbiddenException } from '
 import { AuthService } from '../modules/auth/services/auth.service';
 import { UserService } from '../modules/users/services/user.service';
 import { JwtService } from '@nestjs/jwt';
+import { ConfigService } from '@nestjs/config';
 import { UserStatus, UserRole } from '../modules/users/schemas/user.schema';
 import { ApplicationService } from '../modules/applications/services/application.service';
 import { AiMatchingService } from '../modules/applications/services/ai-matching.service';
@@ -43,6 +44,8 @@ describe('TalentCore QA Automation Test Suite - Fix Verification', () => {
           AuthService,
           { provide: UserService, useValue: mockUserService },
           { provide: JwtService, useValue: mockJwtService },
+          { provide: ConfigService, useValue: { get: jest.fn() } },
+          { provide: EmailService, useValue: { sendEmail: jest.fn() } },
         ],
       }).compile();
 
